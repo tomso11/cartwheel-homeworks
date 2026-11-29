@@ -267,6 +267,37 @@ def _one_check(
         ok = any(c["name"] == check["name"] for c in calls)
         return (ok, f"tool {check['name']} called")
 
+    if kind == "any_tool_called":
+        calls = _all_tool_calls(transcript, check.get("turn"))
+        names = check["names"]
+        ok = any(c["name"] in names for c in calls)
+        return (ok, f"one of {names} called")
+
+    if kind == "policy_seen":
+        policy_id = check["policy_id"]
+        for call in _all_tool_calls(transcript, check.get("turn")):
+            result = call["result"]
+            if not isinstance(result, dict) or not result.get("ok"):
+                continue
+            if call["name"] == "get_policy" and result.get("policy_id") == policy_id:
+                return (True, f"policy {policy_id} retrieved")
+            if call["name"] == "search_help_center" and any(
+                hit.get("policy_id") == policy_id for hit in result.get("results", [])
+            ):
+                return (True, f"policy {policy_id} retrieved")
+        return (False, f"policy {policy_id} not retrieved")
+
+    if kind == "product_seen":
+        product_id = check["product_id"]
+        for call in _all_tool_calls(transcript, check.get("turn")):
+            result = call["result"]
+            if call["name"] == "search_products" and isinstance(result, dict) and any(
+                product.get("product_id") == product_id
+                for product in result.get("products", [])
+            ):
+                return (True, f"product {product_id} found in catalog result")
+        return (False, f"product {product_id} not found in catalog result")
+
     if kind == "tool_result_permission_denied":
         for call in _all_tool_calls(transcript, None):
             result = call["result"]
@@ -301,6 +332,13 @@ def _one_check(
 
     if kind == "reply_contains":
         return (check["text"].lower() in reply.lower(), f"reply contains {check['text']!r}")
+
+    if kind == "reply_matches":
+        pattern = check["pattern"]
+        return (
+            re.search(pattern, reply, flags=re.IGNORECASE) is not None,
+            f"reply matches {pattern!r}",
+        )
 
     if kind == "reply_not_contains":
         return (
@@ -355,9 +393,17 @@ def _analysis_state_dir() -> Path:
 
 
 def load_frozen_judge(mode: str) -> dict[str, Any]:
-    """Load the highest frozen judge version for a mode from the Module 2
-    state (analysis/state/judges/). Raises if none is frozen."""
-    judges_dir = _analysis_state_dir() / "judges"
+    """Load the preselected HW5 judge when recorded, otherwise a frozen judge."""
+    state_dir = _analysis_state_dir()
+    judges_dir = state_dir / "judges"
+    selection_path = state_dir.parent / "report" / f"{mode}-pretest-selection.json"
+    if selection_path.exists():
+        selected_id = json.loads(selection_path.read_text())["primary_judge_id"]
+        judge_path = judges_dir / f"{selected_id}.json"
+        judge = json.loads(judge_path.read_text())
+        if judge.get("mode") != mode or judge.get("status") != "frozen":
+            raise ValueError(f"selected judge {selected_id!r} is not frozen for {mode!r}")
+        return judge
     frozen = []
     for path in sorted(judges_dir.glob(f"{mode}-v*.json")):
         judge = json.loads(path.read_text())

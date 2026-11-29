@@ -75,6 +75,9 @@ or credential changes, and anything outside Cartwheel.
 When you are unsure, or an action is above your authority (for example a
 refund above the auto-approval threshold), call escalate_to_human and tell
 the user a human will follow up.
+Account changes of any kind, including email or credential changes, always
+require escalation: call escalate_to_human rather than only directing the
+user to support or account settings.
 
 ## Tone
 Plain and warm. No legalese.
@@ -406,9 +409,11 @@ def search_products(
 
 
 @function_tool
-def list_my_orders(wrapper: RunContextWrapper[AuthContext]) -> dict[str, Any]:
-    """List the caller's recent orders (shopper) or their store's recent orders (merchant)."""
-    return _call(wrapper, hw_tools.list_my_orders)
+def list_my_orders(
+    wrapper: RunContextWrapper[AuthContext], product_name: str | None = None
+) -> dict[str, Any]:
+    """List authorized orders with product names; optionally search by product name."""
+    return _call(wrapper, hw_tools.list_my_orders, product_name)
 
 
 @function_tool
@@ -423,8 +428,16 @@ def cancel_order(
 def find_order(
     wrapper: RunContextWrapper[AuthContext], query: str
 ) -> dict[str, Any]:
-    """Search your orders by product name (fuzzy match)."""
+    """Find authorized orders by product name, returning order and product names."""
     return _call(wrapper, hw_tools.find_order, query)
+
+
+@function_tool
+def get_order_product_details(
+    wrapper: RunContextWrapper[AuthContext], order_id: int
+) -> dict[str, Any]:
+    """Show the purchased product's full catalog details for an authorized order."""
+    return _call(wrapper, hw_tools.get_order_product_details, order_id)
 
 
 # Progressive disclosure: a session exposes only the tools its role can use.
@@ -439,6 +452,7 @@ _COMMON_TOOLS = [
     issue_refund,
     cancel_order,
     escalate_to_human,
+    get_order_product_details,
 ]
 TOOLS_BY_ROLE = {
     "shopper": _COMMON_TOOLS + [list_my_orders, find_order],

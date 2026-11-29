@@ -70,7 +70,7 @@ Successful results contain `ok: true` and the result fields. Expected failures c
 | TOOL-2 | `get_policy` | policy identifier | none | read |
 | TOOL-3 | `search_products` | query, optional store and price ceiling, result limit | none | read |
 | TOOL-4 | `get_order` | order identifier | none | read |
-| TOOL-5 | `list_my_orders` | none | none | read |
+| TOOL-5 | `list_my_orders` | optional product name | none | read |
 | TOOL-6 | `find_order` | natural-language product description | none | read |
 | TOOL-7 | `issue_refund` | order identifier, amount, reason | creates a refund record; marks the order refunded only for an automatically approved refund | write |
 | TOOL-8 | `cancel_order` | order identifier, reason | marks an eligible order cancelled | write |
@@ -84,11 +84,35 @@ Successful results contain `ok: true` and the result fields. Expected failures c
 | `get_policy` | `policy_id`, `title`, `audience`, and the full `body` of the requested policy. | `not_found` for an unknown policy identifier. |
 | `search_products` | `products` and `count`, filtered and sorted by price, then product identifier. Each product includes its identifier, store identifier, title, and price. The result limit is clamped to 1 through 25. No matches yields an empty list and count zero. | `invalid_argument` for an empty query or a nonpositive price ceiling; `not_found` for an unknown store. |
 | `get_order` | An authorized `order` record, including dates, status, store name, and refund eligibility. | `not_found` for an unknown order; `permission_denied` for an order outside the caller's scope. |
-| `list_my_orders` | `orders` and `count` for the shopper's own orders or the merchant's store, newest first, with at most 20 records. No orders yields an empty list and count zero. | `invalid_argument` for a support caller; execution exception if the database query fails. |
-| `find_order` | Up to five fuzzy product-name matches in `orders`, scoped to the shopper, merchant store, or authorized support caller. No matches yields an empty list. | Execution exception if search or database access fails. |
+| `list_my_orders` | `orders` and `count` for the shopper's own orders or the merchant's store, newest first, with at most 20 records. Each record includes the product title. An optional product-name query searches the full authorized scope before limiting the results. No orders yields an empty list and count zero. | `invalid_argument` for a support caller or a blank product-name query; execution exception if the database query fails. |
+| `find_order` | Up to five fuzzy product-name matches in `orders`, scoped to the shopper, merchant store, or authorized support caller. Each match includes the complete public order record, product title, and store name. No matches yields an empty list. | Execution exception if search or database access fails. |
 | `issue_refund` | `refund_id`, `order_id`, `amount_usd`, and `status`. Status is `auto_approved` at or below the threshold and `queued_for_approval` above it. | `invalid_argument` for a nonpositive amount or an amount above the order total; `not_found` for an unknown order; `permission_denied` for an unauthorized caller; `not_eligible` for an ineligible order; `paused` when refunds are disabled. |
 | `cancel_order` | `order_id` and `status: cancelled` after updating an authorized order whose current status is `placed`. | `not_found` for an unknown order; `permission_denied` for an unauthorized caller; `not_eligible` when the order is no longer `placed`; `paused` when cancellations are disabled. |
 | `escalate_to_human` | `ticket_id` and `sla_hours` after creating the support ticket. | Execution exception if ticket creation fails. |
+
+**EFF-1.** Use read-only tools purposefully. Once a tool result supplies the
+record or policy evidence needed to answer, do not repeat an equivalent search
+or fetch or make an unrelated read-only call before responding. If a result
+leaves a material gap, a retry should change the query, filter, or tool in a
+way that could resolve that gap. A necessary check for a store-specific
+override or conflicting evidence is not redundant. When one authorized tool
+can provide both the order and the requested product details, avoid a separate
+preliminary order lookup that adds no needed information.
+
+**POL-1.** Before deciding a return deadline, return fee, or refund
+eligibility for an order from a specific store, check the store's own policy
+page for an applicable override. Do this even when the order appears outside
+the platform default window or its current eligibility flag is false. If no
+store policy is found, say so and explain which platform policy is being used.
+Cite the relevant policy identifiers as required by RESP-1.
+
+**LOOK-1.** When a requested answer depends on a product or order record and
+the caller has supplied enough detail for an authorized tool lookup, perform
+that lookup before saying the record is unavailable or deferring the answer.
+Check returned matches against the caller's material details, including any
+specified order ID, product, store, and approximate date. If the available
+records do not match, state the mismatch and show the authorized alternatives
+instead of treating a different record as the requested one.
 
 ## 5. Escalation policy
 
