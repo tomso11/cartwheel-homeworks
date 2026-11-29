@@ -96,7 +96,14 @@ Student answers:
 The dashboard is created. GitHub Actions has the Langfuse secrets, the
 OpenRouter secret, and the `LANGFUSE_HOST` variable. The repository-scoped
 `cartwheel-hw7-tomas-macbook-pro` runner is installed as a macOS launchd
-service and was verified online with the `hw7-monitor` label. The workflow
-targets that label. It has not yet been published or manually verified; the
-scheduled run will make paid judge calls whenever recent eligible traces exist.
+service and was verified online with the `hw7-monitor` label. The published
+workflow targets that label and is scheduled daily at 06:17 UTC. Its successful
+[manual run](https://github.com/tomso11/cartwheel-homeworks/actions/runs/46279634457)
+on November 29 processed 76 traces from 50 conversations, selected 10 random
+and 21 multi-turn conversations, made 29 judge calls, wrote 32 Langfuse scores,
+and uploaded the history, chart, and result JSON as an artifact. The rolling
+window's raw random flag rate was 0.20 and its corrected estimate was 0.00
+(95% bootstrap interval 0.00–0.3118). This rolling window overlaps the
+`after` comparison period; it is not a third independent comparison period.
+Future scheduled runs make paid judge calls whenever eligible traces exist.
 The final video remains pending.
