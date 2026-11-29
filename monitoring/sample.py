@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import random
 from typing import Any, Callable
 
 
@@ -43,8 +44,25 @@ def select_traces(
     Raises:
         ValueError: if random_rate is outside (0, 1] or a trace has no "id".
     """
-    ### YOUR CODE HERE (hw7)
-    raise NotImplementedError("hw7: implement select_traces")
+    if not 0 < random_rate <= 1:
+        raise ValueError("random_rate must be in (0, 1]")
+    if any(not trace.get("id") for trace in traces):
+        raise ValueError("every trace needs an id")
+
+    count = max(1, round(random_rate * len(traces))) if traces else 0
+    base = random.Random(seed).sample(traces, count)
+    risks = {
+        name: [trace for trace in traces if predicate(trace)]
+        for name, predicate in risk_groups.items()
+    }
+    union: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for trace in [*base, *(trace for group in risks.values() for trace in group)]:
+        trace_id = str(trace["id"])
+        if trace_id not in seen:
+            seen.add(trace_id)
+            union.append(trace)
+    return {"random": base, "risk_groups": risks, "to_judge": union}
 
 
 # Each function identifies one risk group in the Cartwheel traces.

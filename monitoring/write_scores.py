@@ -70,8 +70,38 @@ def build_score_records(
         A list of score record dicts with keys: score_id, name, value,
         data_type, trace_id, comment (comment is None for verdicts).
     """
-    ### YOUR CODE HERE (hw7)
-    raise NotImplementedError("hw7: implement build_score_records")
+    records: list[dict[str, Any]] = []
+    for name, kind, verdicts in (
+        (f"{mode}_verdict", "verdict", random_verdicts),
+        (f"{mode}_risk_verdict", "risk_verdict", risk_verdicts),
+    ):
+        for trace_id, verdict in verdicts.items():
+            if verdict not in (0, 1):
+                raise ValueError("verdicts must be 0 or 1")
+            records.append(
+                {
+                    "score_id": _stable_id(mode, kind, trace_id),
+                    "name": name,
+                    "value": float(verdict),
+                    "data_type": "NUMERIC",
+                    "trace_id": trace_id,
+                    "comment": None,
+                }
+            )
+    records.append(
+        {
+            "score_id": _stable_id(mode, "prevalence", batch_label),
+            "name": f"{mode}_corrected_prevalence",
+            "value": estimate["corrected"],
+            "data_type": "NUMERIC",
+            "trace_id": None,
+            "comment": (
+                f"95% CI {estimate['ci_low']}-{estimate['ci_high']}, "
+                f"raw {estimate['raw']}, n={estimate['n_sample']}"
+            ),
+        }
+    )
+    return records
 
 
 # ---------------------------------------------------------------------------
@@ -94,19 +124,24 @@ def post_scores(records: list[dict[str, Any]]) -> int:
             "to write scores; the offline path only builds score records"
         )
     from langfuse import get_client
+    from langfuse.api.resources.score.types.create_score_request import CreateScoreRequest
 
     client = get_client()
     for record in records:
         kwargs: dict[str, Any] = {
+            "id": record["score_id"],
             "name": record["name"],
-            "value": record["value"],
-            "data_type": record["data_type"],
-            "score_id": record["score_id"],
+            "value": float(record["value"]),
+            "dataType": record["data_type"],
         }
         if record.get("trace_id") is not None:
-            kwargs["trace_id"] = record["trace_id"]
+            kwargs["traceId"] = record["trace_id"]
+        else:
+            # Langfuse requires a trace, session, or dataset run target. A
+            # stable synthetic session keeps the period-level estimate separate
+            # from any one sampled conversation.
+            kwargs["sessionId"] = f"cartwheel-monitor-period-{record['score_id']}"
         if record.get("comment"):
             kwargs["comment"] = record["comment"]
-        client.create_score(**kwargs)
-    client.flush()
+        client.api.score.create(request=CreateScoreRequest(**kwargs))
     return len(records)

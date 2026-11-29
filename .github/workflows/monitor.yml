@@ -1,0 +1,32 @@
+name: Cartwheel daily monitor
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    # Langfuse is hosted on the Mac registered for this monitor.
+    runs-on: [self-hosted, hw7-monitor]
+    env:
+      LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+      LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+      LANGFUSE_HOST: ${{ vars.LANGFUSE_HOST }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - name: Judge the previous 24 hours
+        run: uv run python -m monitoring.run --last-hours 24
+      - name: Upload monitoring output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cartwheel-monitor-${{ github.run_id }}
+          path: |
+            monitoring/history.jsonl
+            monitoring/prevalence.svg
+            monitoring/results/
+          if-no-files-found: warn

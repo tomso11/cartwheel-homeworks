@@ -1,0 +1,23 @@
+{
+  "judge_id": "missed_available_record-v0",
+  "judge_mode": "missed_available_record",
+  "model": "openrouter/mistralai/ministral-3b-2512",
+  "random_rate": 0.2,
+  "risk_groups": ["multi_turn"],
+  "threshold": 0.15,
+  "periods": [
+    {
+      "label": "before",
+      "source": "hw3_export",
+      "archive_path": "traces/support_traces.json",
+      "from": "2026-11-19T19:47:49Z",
+      "to": "2026-11-20T01:21:42Z"
+    },
+    {
+      "label": "after",
+      "source": "langfuse",
+      "from": "2026-11-29T06:05:44Z",
+      "to": "2026-11-29T06:09:05Z"
+    }
+  ]
+}

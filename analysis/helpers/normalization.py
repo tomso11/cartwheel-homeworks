@@ -194,12 +194,15 @@ def _flatten(messages: list[dict[str, Any]]) -> str:
     parts: list[str] = []
     for message in messages:
         role = str(message.get("role") or "step")
+        name = message.get("name")
+        heading = f"{role} {name}" if name else role
         if role == "tool_call":
             content = _text(message.get("arguments"))
         else:
             content = _text(message.get("text", message.get("content")))
         if content:
-            parts.append(f"{role}: {content}")
+            note = message.get("note")
+            parts.append(f"{heading}: {content}" + (f"\nNote: {note}" if note else ""))
     return "\n".join(parts)
 
 
