@@ -1,0 +1,95 @@
+{
+  "period": "after",
+  "judge_id": "missed_available_record-v0",
+  "model": "openrouter/mistralai/ministral-3b-2512",
+  "random_sample_count": 10,
+  "judge_flag_count": 3,
+  "judge_raw_flag_rate": 0.3,
+  "judge_corrected_estimate": 0.0667,
+  "judge_corrected_interval": [
+    0.0,
+    0.4769
+  ],
+  "human_failure_count": 3,
+  "human_sample_rate": 0.3,
+  "judge_vs_human": {
+    "true_positive": 2,
+    "false_positive": 1,
+    "false_negative": 1,
+    "true_negative": 6
+  },
+  "reviewed_through": "2026-11-29T21:15:03.777956+00:00",
+  "scope": "All 10 randomly selected after-period conversations; not all 50 conversations.",
+  "cases": [
+    {
+      "trace_id": "16fadefe12c8d613a80ed5f0e812ec06",
+      "judge_flag": 0,
+      "human_failure": 1,
+      "review_status": "missed_failure",
+      "reviewed_at": "2026-11-29T21:11:25.413264+00:00"
+    },
+    {
+      "trace_id": "4d5d77da67927836159b9622397b91db",
+      "judge_flag": 0,
+      "human_failure": 0,
+      "review_status": "correct_pass",
+      "reviewed_at": "2026-11-29T21:12:10.151944+00:00"
+    },
+    {
+      "trace_id": "54245c4867cb47843877ec465ab6bb42",
+      "judge_flag": 0,
+      "human_failure": 0,
+      "review_status": "correct_pass",
+      "reviewed_at": "2026-11-29T21:12:45.731153+00:00"
+    },
+    {
+      "trace_id": "8dccfd153493da3123c1af78854b2ef7",
+      "judge_flag": 0,
+      "human_failure": 0,
+      "review_status": "correct_pass",
+      "reviewed_at": "2026-11-29T21:13:22.283214+00:00"
+    },
+    {
+      "trace_id": "a6effd6f8f82e6795f5ee228297aaaab",
+      "judge_flag": 1,
+      "human_failure": 1,
+      "review_status": "confirmed_failure",
+      "reviewed_at": "2026-11-29T20:09:44.179933+00:00"
+    },
+    {
+      "trace_id": "b37855ad28dcb3e7657121c5d399738e",
+      "judge_flag": 0,
+      "human_failure": 0,
+      "review_status": "correct_pass",
+      "reviewed_at": "2026-11-29T21:13:46.192802+00:00"
+    },
+    {
+      "trace_id": "cba520abcb650a8e9d0d594325cb6d82",
+      "judge_flag": 1,
+      "human_failure": 0,
+      "review_status": "false_alarm",
+      "reviewed_at": "2026-11-29T20:12:09.926516+00:00"
+    },
+    {
+      "trace_id": "daa33d5547ba70c835a9d5b1d71df306",
+      "judge_flag": 0,
+      "human_failure": 0,
+      "review_status": "correct_pass",
+      "reviewed_at": "2026-11-29T21:14:24.497541+00:00"
+    },
+    {
+      "trace_id": "ea2d08c81183306585528c7bf0ae6f30",
+      "judge_flag": 0,
+      "human_failure": 0,
+      "review_status": "correct_pass",
+      "reviewed_at": "2026-11-29T21:15:03.777956+00:00"
+    },
+    {
+      "trace_id": "ff79c2718045bb5c446b939b8e1362b6",
+      "judge_flag": 1,
+      "human_failure": 1,
+      "review_status": "confirmed_failure",
+      "reviewed_at": "2026-11-29T20:13:33.315716+00:00"
+    }
+  ]
+}

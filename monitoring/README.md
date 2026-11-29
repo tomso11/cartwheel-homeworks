@@ -73,9 +73,38 @@ additional $0.0205 of usage across the two batches. The observed scores are:
 | after | 3 | 3 | 0.3000 | 0.0667 | 0.0000–0.4769 |
 
 The data and chart are recorded in `history.jsonl` and `prevalence.svg`.
-Langfuse contains 20 random verdict scores, 42 risk verdict scores, and two
-period prevalence scores. Reposting the `after` scores left those counts
-unchanged.
+The two comparison runs created 20 random verdict scores, 42 risk verdict
+scores, and two period prevalence scores. Reposting the `after` scores left
+those counts unchanged; later daily runs may add or update scores for recent
+conversations.
+
+### Separate human audit of the after random sample
+
+After the judge run, the student reviewed all 10 randomly selected `after`
+conversations in the local HW7 reviewer. The reproducible summary is in
+`human_audit.json`; regenerate it with `uv run python -m monitoring.human_audit`
+after any review changes. The audit leaves the original judge scores and
+`history.jsonl` intact.
+
+| Measure | When calculated | Result | What it is used for |
+| --- | --- | ---: | --- |
+| HW5 judge failure sensitivity | Before HW7, on held-out human labels | 12/12 = 100% | Error correction for the frozen judge |
+| HW5 judge pass specificity | Before HW7, on held-out human labels | 27/36 = 75% | Error correction for the frozen judge |
+| HW7 `after` raw judge flag rate | When the judge checked 10 random conversations | 3/10 = 30% | Input to the corrected estimate |
+| HW7 `after` corrected estimate | When HW7 applied the HW5 error rates | 6.7% | Homework's estimated failure rate and threshold comparison |
+| HW7 `after` human sample rate | After the student reviewed those same 10 conversations | 3/10 = 30% | Direct audit of this sample, not a replacement for the frozen-judge result |
+
+The student found two judge flags that were real failures, one false alarm,
+one failure the judge missed, and six correct passes in the random sample.
+The judge and human totals both equal 3/10 by coincidence; they disagree on
+two individual conversations. This small audit suggests the HW5 error rates
+may not carry over unchanged to these new conversations. It does not establish
+the failure rate of all 50 conversations precisely. Two additional risk-only
+flags were reviewed, but they do not enter either overall rate.
+
+HW7 requires the already frozen v0 judge for the monitor. Creating or testing
+a v1 judge is a separate follow-on exercise: it would need a new held-out
+validation before replacing v0. No v1 model calls were made for HW7.
 
 The Langfuse dashboard is at
 `http://localhost:3000/project/cartwheel-dev/dashboards/cmx1zlnsf000cn6066o93ect5`.
