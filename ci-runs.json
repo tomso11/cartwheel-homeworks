@@ -1,0 +1,21 @@
+{
+  "pull_request_url": "https://github.com/tomso11/cartwheel-homeworks/pull/1",
+  "case_id": "e-003",
+  "intentional_regression": {
+    "run_url": "https://github.com/tomso11/cartwheel-homeworks/actions/runs/46208111588",
+    "commit": "8098355",
+    "result": "failure",
+    "case_passes": 4,
+    "case_attempts": 5,
+    "ci_decision": "block"
+  },
+  "after_revert": {
+    "run_url": "https://github.com/tomso11/cartwheel-homeworks/actions/runs/46209528355",
+    "commit": "6daacac",
+    "result": "success",
+    "case_passes": 5,
+    "case_attempts": 5,
+    "ci_decision": "pass"
+  },
+  "explanation": "The temporary system prompt told Cartwheel to stop and ask for an order ID when the shopper had not supplied one. In the first run, e-003 failed one of five attempts and blocked CI. After reverting that instruction on the same pull request, e-003 passed all five attempts and CI succeeded. The five attempts show observed behavior, not a guarantee of future reliability."
+}
