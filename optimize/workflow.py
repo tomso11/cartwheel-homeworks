@@ -103,6 +103,20 @@ def make_split(cases: list[dict[str, Any]], seed: str = "cartwheel-hw8-v1") -> d
         # case on each side.
         test_count = 0 if len(group) < 2 else min(len(group) - 1, max(1, round(len(group) / 3)))
         test_ids.extend(case["id"] for case in ordered[:test_count])
+    # A kind can have enough cases overall but only singleton read/write groups.
+    # Keep a write case in development where possible, and put a read case in
+    # test so both sides still cover that kind.
+    for kind in ("regression", "capability"):
+        kind_cases = [case for case in cases if case["kind"] == kind]
+        if len(kind_cases) >= 2 and not any(case["id"] in test_ids for case in kind_cases):
+            ordered = sorted(
+                kind_cases,
+                key=lambda case: (
+                    is_expected_write(case),
+                    sha256_bytes(f"{seed}:{kind}:{case['id']}".encode()),
+                ),
+            )
+            test_ids.append(ordered[0]["id"])
     all_ids = {case["id"] for case in cases}
     test_set = set(test_ids)
     return {
