@@ -149,4 +149,4 @@ window's raw random flag rate was 0.20 and its corrected estimate was 0.00
 (95% bootstrap interval 0.00–0.3118). This rolling window overlaps the
 `after` comparison period; it is not a third independent comparison period.
 Future scheduled runs make paid judge calls whenever eligible traces exist.
-The final video remains pending.
+The student chose not to record the final video.
