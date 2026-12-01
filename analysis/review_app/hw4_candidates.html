@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW4 candidate review</title>
+<style>
+:root{font:15px system-ui;color:#182436;background:#f2f5f8}*{box-sizing:border-box}body{margin:0}
+header{background:#183756;color:white;padding:15px 22px}h1{font-size:20px;margin:0 0 6px}header a{color:#d5e3ee}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:white;padding:10px 18px;position:sticky;top:0;z-index:3;border-bottom:1px solid #cbd5e1}
+button,select,textarea{font:inherit}button,select{border:1px solid #9cb0c4;border-radius:6px;padding:7px;background:white;color:#183756}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button.primary{background:#235b82;color:white;border-color:#235b82}#picker{max-width:min(650px,90vw)}
+main{max-width:1600px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,2fr) minmax(340px,1fr);gap:16px}
+.panel{background:white;border:1px solid #d3dce5;border-radius:9px;padding:18px;min-width:0}aside{position:sticky;top:75px;max-height:calc(100vh - 90px);overflow:auto;align-self:start}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px}.muted{color:#53697d;font-size:13px}.turn{border-top:2px solid #d8e1e9;margin:18px 0;padding-top:10px}.turn.selected{border-color:#235b82}.turn.evidence{background:#fffdf3}
+.msg{padding:10px 12px;border-left:4px solid #8697a7;background:#f5f7f9;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{border-color:#187b87;background:#eefafa}.msg.assistant{border-color:#426ab5;background:#f0f4ff}.msg.tool_call,.msg.tool_result{border-color:#a86629;background:#fff8ed}
+.msg b{display:block;font-size:12px;text-transform:uppercase;margin-bottom:5px}.pair{border:1px solid #e3d3bd;border-radius:6px;padding:3px 8px;margin:8px 0}.pair .msg{margin:5px 0}
+.proposal{background:#eef4ff;border-left:4px solid #426ab5;padding:10px;margin:10px 0}.human{background:#eefafa;border-left:4px solid #187b87;padding:10px;margin:12px 0;white-space:pre-wrap}
+label.choice{display:block;padding:7px;margin:5px 0;border:1px solid #d3dce5;border-radius:6px}textarea{display:block;width:100%;min-height:80px;padding:8px;margin:8px 0;border:1px solid #9cb0c4;border-radius:6px}
+.save-msg{font-size:13px}.empty{padding:25px;text-align:center}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+@media(max-width:850px){main{display:block}aside{position:static;max-height:none;margin-top:16px}.toolbar{position:static}}
+</style></head>
+<body><header><h1>HW4 · Check candidate groups</h1><a href="/hw4">Open coding</a> · <a href="/hw4/labels">Final present/absent labels</a></header>
+<div class="toolbar"><button id="prev">← Previous</button><select id="modeFilter" aria-label="Filter group"><option value="">All groups</option></select><select id="statusFilter" aria-label="Filter decisions"><option value="pending">Needs a decision</option><option value="all">All cases</option><option value="done">Decided cases</option></select><select id="picker" aria-label="Choose case"></select><button id="next">Next →</button><span id="progress" class="muted"></span></div>
+<main><section class="panel"><div id="trace"><p role="status">Loading candidate chats…</p></div></section><aside class="panel"><div id="case"><p>Loading group definitions…</p></div></aside></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>typeof x==='string'?x:JSON.stringify(x,null,2);
+let cases=[],sessions=[],visible=[],index=0,dirty=false;
+async function request(url,opts){let r=await fetch(url,opts),d=await r.json();if(!r.ok)throw Error(d.error||r.statusText);return d}
+function message(m){let role=m.role||'observation',v=m.text??m.content??m.arguments??m;return '<div class="msg '+esc(role)+'"><b>'+esc(role.replaceAll('_',' '))+(m.name?' · '+esc(m.name):'')+'</b><pre>'+esc(fmt(v))+'</pre></div>'}
+function describe(c){let s=sessions.find(x=>x.session_id===c.session_id),first=s?.turns?.[0]?.trace?.find(m=>m.role==='user');return (first?.text||c.review?.note||c.trace_id).replace(/\s+/g,' ').slice(0,75)}
+function setView(focus){let old=focus||visible[index],mode=$('modeFilter').value,status=$('statusFilter').value;
+ visible=cases.filter(c=>(!mode||c.mode===mode)&&(status==='all'||(status==='pending'?!c.decision:!!c.decision)));
+ index=Math.max(0,visible.findIndex(c=>old&&c.mode===old.mode&&c.trace_id===old.trace_id));
+ $('picker').innerHTML=visible.map((c,i)=>'<option value="'+i+'">'+esc(c.mode.replaceAll('_',' '))+' · '+esc(c.batch)+' '+esc(c.number||'')+' · '+esc(describe(c))+'</option>').join('');
+ render()}
+function render(){let c=visible[index],done=cases.filter(x=>x.decision).length;$('progress').textContent=done+' / '+cases.length+' candidate decisions saved';
+ $('prev').disabled=index<=0;$('next').disabled=index>=visible.length-1;
+ if(!c){$('trace').innerHTML='<p class="empty">No cases in this view.</p>';$('case').innerHTML='';return}
+ $('picker').value=String(index);dirty=false;
+ let s=sessions.find(x=>x.session_id===c.session_id),evidence=new Set(c.evidence_trace_ids||[]);
+ $('trace').innerHTML='<h2>Full chat</h2><p class="muted">'+esc(c.batch)+' '+esc(c.number||'')+' · Session '+esc(c.session_id)+'</p>'+
+ (s?s.turns.map((t,i)=>{let parts=[];for(let j=0;j<t.trace.length;j++){let m=t.trace[j];if(m.role==='tool_call'&&t.trace[j+1]?.role==='tool_result')parts.push('<div class="pair">'+message(m)+message(t.trace[++j])+'</div>');else parts.push(message(m))}
+ return '<div class="turn '+(t.trace_id===c.trace_id?'selected ':'')+(evidence.has(t.trace_id)?'evidence':'')+'"><h3>Turn '+(i+1)+(t.trace_id===c.trace_id?' · sampled trace':'')+(evidence.has(t.trace_id)?' · proposed evidence':'')+'</h3><p class="muted">'+esc(t.trace_id)+'</p>'+parts.join('')+'</div>'}).join(''):'<p>Chat unavailable in current trace source.</p>');
+ let decision=c.decision;
+ $('case').innerHTML='<h2>'+esc(c.mode.replaceAll('_',' '))+'</h2><p>'+esc(c.definition)+'</p><p class="muted"><strong>Boundary:</strong> '+esc(c.boundary)+'</p><p class="muted">SPEC: '+esc(c.requirement_ids.join(', '))+'</p>'+
+ '<div class="proposal"><strong>AI proposal:</strong> '+esc(c.proposal)+'. This is not a final trace label.'+(c.proposal_reason?'<br><strong>Why this case:</strong> '+esc(c.proposal_reason):'')+'</div>'+
+ '<div class="human"><strong>Your original review:</strong> '+esc(c.review?.status||'not recorded')+'\n'+esc(c.review?.note||'(no note)')+'</div>'+
+ (decision?'<p><strong>Saved candidate decision:</strong> '+esc(decision.decision.replaceAll('_',' '))+(decision.note?' — '+esc(decision.note):'')+'</p>':'')+
+ '<h3>Your decision for this group and chat</h3>'+
+ ['fits','does_not_fit','needs_revision'].map((v,i)=>'<label class="choice"><input type="radio" name="decision" value="'+v+'" '+(decision?.decision===v?'checked':'')+'> '+['Fits this group','Does not fit this group','Rule needs revision'][i]+'</label>').join('')+
+ '<label>Note or boundary correction<textarea id="note" placeholder="Optional for fits/does not fit; required for a rule revision">'+esc(decision?.note||'')+'</textarea></label>'+
+ '<button class="primary" id="save">Save candidate decision</button> <span id="saveMsg" class="save-msg" role="status"></span>';
+ document.querySelectorAll('input[name="decision"]').forEach(x=>x.onchange=markDirty);$('note').oninput=markDirty;$('save').onclick=save}
+function markDirty(){dirty=true;$('saveMsg').textContent='Unsaved changes'}
+function go(n){if(n<0||n>=visible.length)return;if(dirty&&!confirm('Discard unsaved candidate decision?'))return;index=n;render();window.scrollTo(0,0)}
+async function save(){let c=visible[index],choice=document.querySelector('input[name="decision"]:checked')?.value,note=$('note').value;
+ if(!choice){$('saveMsg').textContent='Choose a decision.';return}if(choice==='needs_revision'&&!note.trim()){$('saveMsg').textContent='Describe the needed revision.';return}
+ $('save').disabled=true;try{await request('/api/hw4/candidates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:c.mode,trace_id:c.trace_id,decision:choice,note})});
+ c.decision={decision:choice,note};dirty=false;let next=cases.find(x=>!x.decision&&(!$('modeFilter').value||x.mode===$('modeFilter').value));if(!next)$('statusFilter').value='all';setView(next||c);
+ $('saveMsg').textContent=next?'Saved. Next undecided case.':'Saved candidate decision.'}
+ catch(e){$('saveMsg').textContent='Could not save: '+e.message;$('save').disabled=false}}
+ $('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);$('picker').onchange=e=>go(Number(e.target.value));
+ $('modeFilter').onchange=()=>{if(dirty&&!confirm('Discard unsaved candidate decision?'))return;setView()};
+ $('statusFilter').onchange=()=>{if(dirty&&!confirm('Discard unsaved candidate decision?'))return;setView()};
+ window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+ (async()=>{try{let [sampleData,candidateData]=await Promise.all([request('/api/hw4/candidate-sessions'),request('/api/hw4/candidates')]);sessions=sampleData.samples;cases=candidateData.cases;
+ let modes=[...new Set(cases.map(c=>c.mode))];$('modeFilter').innerHTML='<option value="">All groups</option>'+modes.map(x=>'<option value="'+esc(x)+'">'+esc(x.replaceAll('_',' '))+'</option>').join('');
+ let q=new URLSearchParams(location.search),trace=q.get('trace'),mode=q.get('mode');let focus=cases.find(c=>c.trace_id===trace&&(!mode||c.mode===mode));if(focus){$('statusFilter').value='all';$('modeFilter').value=focus.mode}setView(focus)}
+ catch(e){$('trace').textContent='Could not load cases: '+e.message}})();
+</script></body></html>

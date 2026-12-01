@@ -85,6 +85,7 @@ def test_hw1_list_my_orders(world: dict) -> None:
     assert shopper["ok"] is True
     assert [o["order_id"] for o in shopper["orders"]] == expected_user
     assert shopper["count"] == len(expected_user)
+    assert all(o["product_title"] for o in shopper["orders"])
 
     merchant = tools.list_my_orders(MERCHANT_STORE_1)
     assert merchant["ok"] is True
@@ -867,6 +868,26 @@ def test_hw1_find_order_roles_and_old_matches(order_search_cases, ctx, scope):
     result = tools.find_order(ctx, title)
     assert result["ok"] is True
     with db.connection() as conn:
-        wanted = [db.get_order(conn, order_id).to_public_dict() for order_id in expected[scope][:5]]
+        wanted = []
+        for order_id in expected[scope][:5]:
+            order = db.get_order(conn, order_id)
+            store = db.get_store(conn, order.store_id)
+            wanted.append({**order.to_public_dict(), "product_title": title,
+                           "store_name": store.name})
     assert result["orders"] == wanted
     assert tools.find_order(ctx, "zzzznonexistent9999") == {"ok": True, "orders": []}
+
+
+@hw(1, "list_my_orders")
+def test_hw1_list_my_orders_product_search_reaches_old_orders(order_search_cases):
+    title, expected = order_search_cases
+    for ctx, scope in ((SHOPPER_1, "shopper"),
+                       (AuthContext(user_id=9002, role="merchant", store_id=2), "merchant")):
+        result = tools.list_my_orders(ctx, product_name=title)
+        assert result["ok"] is True
+        assert [o["order_id"] for o in result["orders"]] == expected[scope]
+        assert all(o["product_title"] == title for o in result["orders"])
+    assert tools.list_my_orders(SHOPPER_1, product_name=" ")["error"] == "invalid_argument"
+    assert tools.list_my_orders(SHOPPER_1, product_name="zzzznonexistent9999") == {
+        "ok": True, "orders": [], "count": 0,
+    }

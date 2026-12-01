@@ -115,12 +115,25 @@ labels.
 
 Student answers:
 
-1. Did the corrected failure estimate move between the periods? Pending student interpretation.
-2. Do the intervals support a conclusion? Pending student interpretation.
-3. What did the risk group reveal? Pending student interpretation.
-4. What happens after a threshold crossing? Review flagged traces, confirm
-   failures, perform error analysis, and add confirmed failures as Homework 6
-   evaluation cases.
+1. **Did the corrected estimate move?** It went from 0% in the earlier run to
+   6.7% in the later run. So it moved up, but I don't think this small sample
+   is enough to say Cartwheel actually got worse.
+2. **Do the intervals support a conclusion?** I don't think so. The later
+   judge-based range is 0% to 47.69%, which covers both below and above our
+   15% line. We only picked 10 random conversations from each run. The earlier
+   0% to 0% range looks exact, but that's just how this calculation behaves
+   when the judge flags none of the 10; it doesn't mean there were no failures.
+   These ranges were calculated before I reviewed the conversations myself.
+3. **What did the risk group reveal?** I don't think it told us how common the
+   problem is, but it did help us dig deeper. We looked at conversations with
+   follow-up messages because they can be more complicated. That turned up one
+   real failure outside the random sample and one false alarm from the judge.
+4. **What happens after a threshold crossing?** If the corrected estimate
+   reaches 15%, we should look at the flagged conversations, check which ones
+   are real failures, look for a pattern, and add confirmed mistakes to the
+   Homework 6 checks. We didn't cross the line this time, but we looked anyway
+   because the range was wide, the sample was small, and my review found real
+   failures and a mistake the judge missed.
 
 The dashboard is created. GitHub Actions has the Langfuse secrets, the
 OpenRouter secret, and the `LANGFUSE_HOST` variable. The repository-scoped

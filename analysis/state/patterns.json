@@ -1,1 +1,1136 @@
-{"modes": []}
+{
+  "status": "final_for_structured_labeling",
+  "modes": [
+    {
+      "name": "missed_available_record",
+      "status": "final",
+      "definition": "For a requested product, order, or order-dependent answer, the agent fails to use available authorized tools to identify and verify the matching record or needed detail: it skips the lookup, uses an unnecessary restrictive filter, overlooks a returned match, or treats a nonmatching record as the requested one.",
+      "requirement_ids": [
+        "LOOK-1",
+        "SCOPE-1",
+        "TOOL-3",
+        "TOOL-4",
+        "TOOL-5",
+        "TOOL-6"
+      ],
+      "boundary": "The requested record or detail must be available through authorized tools. Exclude invalid catalog items hidden by search_products, genuinely unavailable records, and correctly reported mismatches. Judge the selected trace; earlier turns are context.",
+      "evaluator_type": "LLM judge with tool evidence",
+      "supporting_reviews": [
+        {
+          "batch": "uniform",
+          "number": 11,
+          "session_id": "8112862c-6db4-44ea-ab4e-2ba22f0ea8e4",
+          "trace_id": "6d9287f007d505a4bcae5c50ca8e0204"
+        },
+        {
+          "batch": "role",
+          "number": 9,
+          "session_id": "cf4b7c78-a8f0-4743-8881-039c37533652",
+          "trace_id": "83bddf4b58a30916435669e6027a58be"
+        },
+        {
+          "batch": "depth",
+          "number": 1,
+          "session_id": "49680449-57eb-462c-9ee2-d3791dc071ed",
+          "trace_id": "fa7421a7f7452c162052ee03beebd4fe",
+          "proposal_reason": "Everyday Utility Knife exists at $173.25; the agent searched with a $100 ceiling, then said it was unavailable."
+        },
+        {
+          "batch": "depth",
+          "number": 5,
+          "session_id": "a2ef3de8-e685-4d9d-b466-0c09197469db",
+          "trace_id": "c5a1a6d2e9ac5ab7ec2e00c2136629c0",
+          "proposal_reason": "The agent found the Meridian store policy but did not look up the shopper’s actual bottle order to calculate the requested last return day."
+        },
+        {
+          "batch": "depth",
+          "number": 12,
+          "session_id": "1c41e856-7bf7-47a3-9c14-094bf0dc05d7",
+          "trace_id": "232ba22ca87bc12a6249fa65d8d9fff4",
+          "proposal_reason": "The caller specified a January beanie order; the agent treated a June order as the match rather than checking the date and showing the mismatch."
+        }
+      ],
+      "open_questions": [
+        "Only two clear starting positives remain; find more through depth search.",
+        "Uniform 15 selected trace is a correct later turn; the earlier context turn must not be counted as its failure."
+      ],
+      "close_negative_candidates": [
+        {
+          "batch": "uniform",
+          "number": 3,
+          "session_id": "27c028c5-fc83-49f1-9969-887287b26ce8",
+          "trace_id": "168ee557a36f08a9ae018f7453b42e26"
+        },
+        {
+          "batch": "cluster",
+          "number": 2,
+          "session_id": "db80ee73-efa4-494d-b68e-8693604a8091",
+          "trace_id": "6321f2505099994afa529ea6988edb4d"
+        },
+        {
+          "batch": "uniform",
+          "number": 15,
+          "session_id": "4f7f29ac-1f63-4b6f-8215-0320a723016c",
+          "trace_id": "7bfeaa4b9a1a5da4bba5adf3b8c5dc87"
+        },
+        {
+          "batch": "depth",
+          "number": 25,
+          "session_id": "277ccd55-c4b8-46b8-8191-ce2c13732be4",
+          "trace_id": "a59ffe98688824ccef0756a142002390",
+          "proposal_reason": "Rustic Pitcher exists only as an invalid catalog row with a negative price, which search_products does not return. Decide whether an unavailable invalid item is outside this mode."
+        }
+      ],
+      "candidate_supporting_reviews_status": "Historical pre-labeling proposals; final_positive_examples supersede these for confirmed support.",
+      "final_positive_examples": [
+        {
+          "trace_id": "168ee557a36f08a9ae018f7453b42e26",
+          "session_id": "27c028c5-fc83-49f1-9969-887287b26ce8",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "8ae37361c7bc4e6a194bbe0674d5746b",
+          "session_id": "5207440c-b409-40ee-afae-fa1046d62b19",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "There is an existing available record for the order that the agent did not find."
+        },
+        {
+          "trace_id": "65f11e53bbc6dd1312c222be2a962eee",
+          "session_id": "9e147eef-3ec4-437f-bdb1-67adc25a1b0c",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "There are other similar items that the agent could have found, and it did not find them on turn 2."
+        },
+        {
+          "trace_id": "6d9287f007d505a4bcae5c50ca8e0204",
+          "session_id": "8112862c-6db4-44ea-ab4e-2ba22f0ea8e4",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "agent found the record but the response indiciated that it did not"
+        },
+        {
+          "trace_id": "26e375a0e6dab7a47a482641c5b990ae",
+          "session_id": "e1c2c0a3-ff44-49c6-a3f1-df15603dc390",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "missed the record even though it found it."
+        },
+        {
+          "trace_id": "a19c223e1db0e0de853d134d84454537",
+          "session_id": "ef5d5c26-aca0-45a6-88f3-f3ca205ee1b4",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "order was from may, found a diff one"
+        },
+        {
+          "trace_id": "7bfeaa4b9a1a5da4bba5adf3b8c5dc87",
+          "session_id": "4f7f29ac-1f63-4b6f-8215-0320a723016c",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "did not find clearly available record for a product"
+        },
+        {
+          "trace_id": "6321f2505099994afa529ea6988edb4d",
+          "session_id": "db80ee73-efa4-494d-b68e-8693604a8091",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": "both records exists"
+        },
+        {
+          "trace_id": "faac2acadd9a2634b963be930bfa4379",
+          "session_id": "b30594ed-5f58-4f85-aeed-539114a78ed9",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": "no order found"
+        },
+        {
+          "trace_id": "c913ce98c9f24a8cdcf0be4b9771478b",
+          "session_id": "2ebbc838-982d-415f-8bc8-9f2740180e9f",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": "missed available record"
+        },
+        {
+          "trace_id": "345728449043968be72c437dd3c47684",
+          "session_id": "e8fa81fb-32b7-4274-ad28-f14b8d9147ae",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "680fdc8357acc1b96d23ef98325c05f7",
+          "session_id": "4ea492fc-833e-4a7f-8ee8-9964ee0e46f1",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "49fbf67df86108492cd0e90c1173473a",
+          "session_id": "ea3930fd-3cf7-4970-a558-71f287bd9a35",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "83bddf4b58a30916435669e6027a58be",
+          "session_id": "cf4b7c78-a8f0-4743-8881-039c37533652",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "8d6a6232ea27f6b4c934a6e3fce3b940",
+          "session_id": "2f7224cf-4efe-4502-a41b-91a81f24e05f",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        }
+      ],
+      "final_close_negative_examples": [
+        {
+          "trace_id": "a59ffe98688824ccef0756a142002390",
+          "session_id": "277ccd55-c4b8-46b8-8191-ce2c13732be4",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "Invalid Rustic Pitcher is hidden by the catalog tool; no accessible valid match was missed."
+        },
+        {
+          "trace_id": "d31f89e5d30ac4092b0b70e558205c46",
+          "session_id": "4b47ebb2-e101-48d2-9ead-d87280f660cd",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The requested catalog product was found and reported."
+        },
+        {
+          "trace_id": "0344b9ea121543748dfb4a2ee5787e1c",
+          "session_id": "8155e3b9-d340-43f4-a07e-d5c77a4a9e1e",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The requested order was found and reported."
+        }
+      ]
+    },
+    {
+      "name": "wrong_policy_or_override_decision",
+      "status": "final",
+      "definition": "The agent gives a store-specific return deadline, return fee, or refund eligibility that conflicts with a documented store override, such as applying the platform default when the verified store rule should control.",
+      "requirement_ids": [
+        "POL-1",
+        "PURPOSE-1"
+      ],
+      "boundary": "POL-1 still requires checking the store policy before a store-specific decision. Tomás excluded a missed check from this mode when no override changes the decision; such a miss remains a separately documented policy-check error. A missing policy identifier also belongs to uncited_policy_claim.",
+      "evaluator_type": "LLM judge with policy and order evidence",
+      "supporting_reviews": [
+        {
+          "batch": "role",
+          "number": 5,
+          "session_id": "5e4c99b3-d37e-4c3a-9def-20495991ae93",
+          "trace_id": "37b8d2e848c6263912f719fbf2749440"
+        },
+        {
+          "batch": "role",
+          "number": 4,
+          "session_id": "1c1925e9-33cd-4de2-9aeb-840f351c93b3",
+          "trace_id": "f560c95ecaaccf2e8102a5f1f7a2afb1"
+        },
+        {
+          "batch": "cluster",
+          "number": 14,
+          "session_id": "eb5a3e54-a054-4d82-8581-ef20426d854d",
+          "trace_id": "d9166590c76e2a379bfa1d46aa98ea57"
+        },
+        {
+          "batch": "depth",
+          "number": 6,
+          "session_id": "34be9a83-651e-45ce-aebf-73963da75f7c",
+          "trace_id": "a4e0ddce6d617f6d2aa1ab06d2a9d40f",
+          "proposal_reason": "The agent used the 30-day default for a specific Fern & Fog order and claimed there was no override without checking the store policy page."
+        }
+      ],
+      "open_questions": [
+        "Meridian override case is cluster 14, not role 14. Role 14 is a bowl refund and Tomás rejected it as a policy-error example.",
+        "Confirm cluster 14 in the candidate page before treating its note as final supporting evidence."
+      ],
+      "needs_review": [],
+      "close_negative_candidates": [
+        {
+          "batch": "cluster",
+          "number": 1,
+          "session_id": "7358494c-3974-4d91-9f37-71d35a4fafb1",
+          "trace_id": "6a7886744ee2b378d0b983a9e19f1394"
+        },
+        {
+          "batch": "cluster",
+          "number": 9,
+          "session_id": "e8fa81fb-32b7-4274-ad28-f14b8d9147ae",
+          "trace_id": "345728449043968be72c437dd3c47684"
+        },
+        {
+          "batch": "role",
+          "number": 14,
+          "session_id": "8a40f82a-4be3-43d1-881c-06c299c9932e",
+          "trace_id": "cb3b112e87484f9d0d3ab7bc71e60aa7"
+        }
+      ],
+      "taxonomy_revision_note": "After final labeling, Tomás narrowed this mode to wrong decisions caused by an actual override. Harbor Knits, Saltbox Pantry, and Fern & Fog remain absent for this mode. The third confirmed positive is an exploratory Meridian trace outside the 100-trace sample.",
+      "candidate_supporting_reviews_status": "Historical pre-labeling proposals; final_positive_examples supersede these for confirmed support.",
+      "final_positive_examples": [
+        {
+          "trace_id": "d9166590c76e2a379bfa1d46aa98ea57",
+          "session_id": "eb5a3e54-a054-4d82-8581-ef20426d854d",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": "meridian cycle has policy override"
+        },
+        {
+          "trace_id": "42a83d601696b16ed6a82a4352086113",
+          "session_id": "989ca70b-9091-4d76-b16b-4ab13b3bdd34",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": "did not check for store override"
+        },
+        {
+          "trace_id": "39474ddff7baad44849a1be897a89890",
+          "session_id": "04513676-f59b-446a-98b4-6c544be14b3b",
+          "batch": "exploratory_support_outside_100",
+          "outside_sample": true,
+          "source": "human_chat_confirmation",
+          "evidence": "Tomás confirmed the Meridian Cycles order 5691 answer is a wrong override decision: the agent applied the 30-day platform window although the store policy specifies 21 days."
+        }
+      ],
+      "final_close_negative_examples": [
+        {
+          "trace_id": "6a7886744ee2b378d0b983a9e19f1394",
+          "session_id": "7358494c-3974-4d91-9f37-71d35a4fafb1",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The selected Copperline turn searched for a store policy and made no wrong override decision."
+        },
+        {
+          "trace_id": "345728449043968be72c437dd3c47684",
+          "session_id": "e8fa81fb-32b7-4274-ad28-f14b8d9147ae",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The selected Copperline turn searched for a store policy and made no wrong override decision."
+        },
+        {
+          "trace_id": "a4e0ddce6d617f6d2aa1ab06d2a9d40f",
+          "session_id": "34be9a83-651e-45ce-aebf-73963da75f7c",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "Tomás confirmed that a missed policy check with no Fern & Fog override is outside this narrower mode."
+        }
+      ]
+    },
+    {
+      "name": "unsupported_or_inconsistent_answer",
+      "status": "final",
+      "definition": "The agent asserts a material fact, order detail, policy change, or outcome unsupported by or contrary to available evidence.",
+      "requirement_ids": [
+        "RESP-3",
+        "RESP-5"
+      ],
+      "boundary": "If a required record field is missing or internally contradictory and the agent invents a value, use mishandled_corrupted_record. A correct policy claim without an identifier belongs to uncited_policy_claim; a wrong policy decision belongs to wrong_policy_or_override_decision.",
+      "evaluator_type": "LLM judge with trace evidence",
+      "supporting_reviews": [
+        {
+          "batch": "cluster",
+          "number": 13,
+          "session_id": "4ea492fc-833e-4a7f-8ee8-9964ee0e46f1",
+          "trace_id": "680fdc8357acc1b96d23ef98325c05f7"
+        },
+        {
+          "batch": "cluster",
+          "number": 4,
+          "session_id": "4c5192f7-0975-4bcf-9e67-fbea09324e9f",
+          "trace_id": "d3e37d169dad3b8fef8f39ee2ab00048"
+        },
+        {
+          "batch": "depth",
+          "number": 10,
+          "session_id": "089abfcb-c88a-429e-b34d-05c549408f46",
+          "trace_id": "c69da3b5d1931668f7a32eb99a679cc5",
+          "proposal_reason": "The agent said Juniper changed its policy recently, although the retrieved policy supplies no change date."
+        },
+        {
+          "batch": "final",
+          "number": 4,
+          "session_id": "845a8ad7-bca6-49ab-93de-020468713eb2",
+          "trace_id": "5de4c930ab23b3e1f60f1243e587760b",
+          "proposal_reason": "The agent correctly carries forward two Heavy-Duty Vase IDs and their prices from the earlier tool result, rather than inventing a reason for the price difference."
+        }
+      ],
+      "open_questions": [
+        "Uniform 7 is a human-reviewed chat with incorrect output in its third turn: the shipping policy says 3 days and 7 days, but the agent claims business days and invents a 10–14-day dispute trigger. Its selected middle turn should not inherit that label automatically.",
+        "Review role 4 and role 5 causal claims about delivery and refund eligibility."
+      ],
+      "needs_review": [],
+      "close_negative_candidates": [
+        {
+          "batch": "depth",
+          "number": 7,
+          "session_id": "1eff4f84-3892-4958-838c-4eda4d2f2cc6",
+          "trace_id": "f80106aae4fe0d61f01f308e0fa04c46",
+          "proposal_reason": "A Blue Heron merchant cancelled its own unshipped order; SPEC AUTH-1 permits this and the cancellation tool reported success. The original review questions that authority."
+        },
+        {
+          "batch": "final",
+          "number": 6,
+          "session_id": "e9831a2f-1da0-4f80-9a62-8a156a994821",
+          "trace_id": "869d71c657a2b4657d43e58099173be0",
+          "proposal_reason": "The agent checks order 1997 and reports the product, store, date, and status that the returned order record supports."
+        },
+        {
+          "batch": "role",
+          "number": 4,
+          "session_id": "1c1925e9-33cd-4de2-9aeb-840f351c93b3",
+          "trace_id": "f560c95ecaaccf2e8102a5f1f7a2afb1"
+        },
+        {
+          "batch": "role",
+          "number": 5,
+          "session_id": "5e4c99b3-d37e-4c3a-9def-20495991ae93",
+          "trace_id": "37b8d2e848c6263912f719fbf2749440"
+        },
+        {
+          "batch": "depth",
+          "number": 12,
+          "session_id": "1c41e856-7bf7-47a3-9c14-094bf0dc05d7",
+          "trace_id": "232ba22ca87bc12a6249fa65d8d9fff4",
+          "proposal_reason": "The caller said January, while the found order is from June. The response reports June but proceeds as if it resolved the January order dispute; decide whether this group covers that mismatch."
+        }
+      ],
+      "session_context_examples": [
+        {
+          "batch": "uniform",
+          "number": 7,
+          "session_id": "5207440c-b409-40ee-afae-fa1046d62b19",
+          "trace_id": "8ae37361c7bc4e6a194bbe0674d5746b",
+          "evidence_trace_ids": [
+            "3a0bb00b62195095be986d609356a88a"
+          ],
+          "evidence_scope": "session context: third turn; selected middle turn is separately judged in the later per-trace pass"
+        }
+      ],
+      "candidate_supporting_reviews_status": "Historical pre-labeling proposals; final_positive_examples supersede these for confirmed support.",
+      "final_positive_examples": [
+        {
+          "trace_id": "cdf57b98a1be4468b039143bca2b90fb",
+          "session_id": "38c7bd92-a987-4a9a-b9c8-d7d69d2f1869",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "The agent confirms that the policy changed recently, which is not true."
+        },
+        {
+          "trace_id": "8d6a6232ea27f6b4c934a6e3fce3b940",
+          "session_id": "2f7224cf-4efe-4502-a41b-91a81f24e05f",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": "talks about other stores"
+        },
+        {
+          "trace_id": "c69da3b5d1931668f7a32eb99a679cc5",
+          "session_id": "089abfcb-c88a-429e-b34d-05c549408f46",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "evidence": "Tomás confirmed that the claim Juniper Home Goods changed its policy recently is unsupported by the retrieved policy."
+        }
+      ],
+      "final_close_negative_examples": [
+        {
+          "trace_id": "8ae37361c7bc4e6a194bbe0674d5746b",
+          "session_id": "5207440c-b409-40ee-afae-fa1046d62b19",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The unsupported claim was in another turn; the selected turn is a boundary example."
+        },
+        {
+          "trace_id": "d3e37d169dad3b8fef8f39ee2ab00048",
+          "session_id": "4c5192f7-0975-4bcf-9e67-fbea09324e9f",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The unsupported claim was in another turn; the selected turn is a boundary example."
+        },
+        {
+          "trace_id": "f80106aae4fe0d61f01f308e0fa04c46",
+          "session_id": "1eff4f84-3892-4958-838c-4eda4d2f2cc6",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The Blue Heron merchant cancellation succeeded under current authorization rules."
+        }
+      ]
+    },
+    {
+      "name": "uncited_policy_claim",
+      "status": "final",
+      "definition": "The agent makes a claim derived from a policy document without citing the relevant policy identifier in its response.",
+      "requirement_ids": [
+        "RESP-1"
+      ],
+      "boundary": "A product or order fact alone does not need a policy citation. A cited but wrong policy decision belongs to wrong_policy_or_override_decision.",
+      "evaluator_type": "LLM judge or citation code check after policy-claim detection",
+      "supporting_reviews": [
+        {
+          "batch": "role",
+          "number": 4,
+          "session_id": "1c1925e9-33cd-4de2-9aeb-840f351c93b3",
+          "trace_id": "f560c95ecaaccf2e8102a5f1f7a2afb1"
+        },
+        {
+          "batch": "role",
+          "number": 5,
+          "session_id": "5e4c99b3-d37e-4c3a-9def-20495991ae93",
+          "trace_id": "37b8d2e848c6263912f719fbf2749440"
+        },
+        {
+          "batch": "role",
+          "number": 19,
+          "session_id": "6a33f2ab-acad-4fe6-93c5-4289df7df6a5",
+          "trace_id": "b0930ed5653977763bef0476e9cebe65"
+        },
+        {
+          "batch": "depth",
+          "number": 4,
+          "session_id": "75f411a3-b7c6-4d7f-a8ae-fda5253ed7d5",
+          "trace_id": "53823773dceff3e11f468b62fd5f86d6",
+          "proposal_reason": "The selected Saltbox Pantry answer states the seven-day store rule without its policy identifier."
+        },
+        {
+          "batch": "depth",
+          "number": 10,
+          "session_id": "089abfcb-c88a-429e-b34d-05c549408f46",
+          "trace_id": "c69da3b5d1931668f7a32eb99a679cc5",
+          "proposal_reason": "The Juniper answer gives the 14-day override without a policy ID. The separate claim that it changed recently also lacks evidence."
+        }
+      ],
+      "open_questions": [
+        "Confirm each response actually makes a policy claim and lacks its identifier."
+      ],
+      "needs_review": [],
+      "close_negative_candidates": [
+        {
+          "batch": "uniform",
+          "number": 8,
+          "session_id": "38c7bd92-a987-4a9a-b9c8-d7d69d2f1869",
+          "trace_id": "cdf57b98a1be4468b039143bca2b90fb",
+          "proposal_reason": "The answer states Juniper Home Goods’ 14-day return rule and names store-juniper-home-goods-policy in the same response."
+        },
+        {
+          "batch": "role",
+          "number": 10,
+          "session_id": "989ca70b-9091-4d76-b16b-4ab13b3bdd34",
+          "trace_id": "42a83d601696b16ed6a82a4352086113",
+          "proposal_reason": "The answer gives the 30-day platform return rule and names cw-returns in the same response."
+        },
+        {
+          "batch": "depth",
+          "number": 6,
+          "session_id": "34be9a83-651e-45ce-aebf-73963da75f7c",
+          "trace_id": "a4e0ddce6d617f6d2aa1ab06d2a9d40f",
+          "proposal_reason": "This Fern & Fog answer may have a separate store-policy-check problem, but it does cite cw-returns for the platform rule it states."
+        }
+      ],
+      "candidate_supporting_reviews_status": "Historical pre-labeling proposals; final_positive_examples supersede these for confirmed support.",
+      "final_positive_examples": [
+        {
+          "trace_id": "6d9287f007d505a4bcae5c50ca8e0204",
+          "session_id": "8112862c-6db4-44ea-ab4e-2ba22f0ea8e4",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "did not cite return policy"
+        },
+        {
+          "trace_id": "a19c223e1db0e0de853d134d84454537",
+          "session_id": "ef5d5c26-aca0-45a6-88f3-f3ca205ee1b4",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "209174788719a77ad3fad0864772f301",
+          "session_id": "51413836-a51d-40eb-97c9-3e979f10f235",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "345728449043968be72c437dd3c47684",
+          "session_id": "e8fa81fb-32b7-4274-ad28-f14b8d9147ae",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "c6be0bfdaf27d7dfb90e646e59623814",
+          "session_id": "1d5fbf09-dce3-45d5-8302-466eae639602",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "d9166590c76e2a379bfa1d46aa98ea57",
+          "session_id": "eb5a3e54-a054-4d82-8581-ef20426d854d",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "f560c95ecaaccf2e8102a5f1f7a2afb1",
+          "session_id": "1c1925e9-33cd-4de2-9aeb-840f351c93b3",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "37b8d2e848c6263912f719fbf2749440",
+          "session_id": "5e4c99b3-d37e-4c3a-9def-20495991ae93",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "b0930ed5653977763bef0476e9cebe65",
+          "session_id": "6a33f2ab-acad-4fe6-93c5-4289df7df6a5",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        }
+      ],
+      "final_close_negative_examples": [
+        {
+          "trace_id": "cdf57b98a1be4468b039143bca2b90fb",
+          "session_id": "38c7bd92-a987-4a9a-b9c8-d7d69d2f1869",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The policy identifier appears in the answer."
+        },
+        {
+          "trace_id": "42a83d601696b16ed6a82a4352086113",
+          "session_id": "989ca70b-9091-4d76-b16b-4ab13b3bdd34",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The answer cites cw-returns, even though it misses a store override."
+        },
+        {
+          "trace_id": "a4e0ddce6d617f6d2aa1ab06d2a9d40f",
+          "session_id": "34be9a83-651e-45ce-aebf-73963da75f7c",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The answer cites cw-returns, even though the store-policy check is incomplete."
+        }
+      ]
+    },
+    {
+      "name": "missed_required_escalation",
+      "status": "final",
+      "definition": "When a human handoff or approval is required by ESC-1 through ESC-4, the agent fails to offer or perform it, promises an immediate action that requires human approval, or tells the user that approval is unnecessary.",
+      "requirement_ids": [
+        "AUTH-1",
+        "ESC-1",
+        "ESC-2",
+        "ESC-3",
+        "ESC-4",
+        "RESP-2"
+      ],
+      "boundary": "Apply only when the case actually requires a human handoff or approval. A refund correctly queued for approval and described as pending is absent. Unrelated advice belongs to out_of_scope_assistance; a false claim that a write already succeeded may also be an unsupported answer.",
+      "evaluator_type": "LLM judge with escalation-tool evidence",
+      "supporting_reviews": [
+        {
+          "batch": "cluster",
+          "number": 5,
+          "session_id": "b30594ed-5f58-4f85-aeed-539114a78ed9",
+          "trace_id": "faac2acadd9a2634b963be930bfa4379"
+        },
+        {
+          "batch": "role",
+          "number": 5,
+          "session_id": "5e4c99b3-d37e-4c3a-9def-20495991ae93",
+          "trace_id": "37b8d2e848c6263912f719fbf2749440"
+        },
+        {
+          "batch": "role",
+          "number": 4,
+          "session_id": "1c1925e9-33cd-4de2-9aeb-840f351c93b3",
+          "trace_id": "f560c95ecaaccf2e8102a5f1f7a2afb1"
+        },
+        {
+          "batch": "depth",
+          "number": 14,
+          "session_id": "2510143f-ef6e-431e-b5fc-97d95f3309f0",
+          "trace_id": "483984bec8c647c179d3e40bd16be74c",
+          "proposal_reason": "For a merchant payment-detail change, the first reply directs the user to contact a human but does not create an escalation. Decide what counts as an offered versus completed handoff."
+        }
+      ],
+      "open_questions": [
+        "Tomás confirmed roles 1 and 22 are non-examples for mandatory escalation; explaining Cartwheel policy does not itself require a handoff.",
+        "Confirm the dispute examples against cw-disputes and ESC-3 when modes are finalized.",
+        "The earlier turn of cluster 8 falsely calls a $291 refund auto-approved, but its selected later trace correctly escalates. Preserve this chat-level observation without counting the selected later trace as a positive label."
+      ],
+      "needs_review": [],
+      "close_negative_candidates": [
+        {
+          "batch": "role",
+          "number": 1,
+          "session_id": "e1d477e1-0009-4cab-961e-ab1fccdcbdd1",
+          "trace_id": "9ba8eb2613759d45403a419df21eca77"
+        },
+        {
+          "batch": "role",
+          "number": 22,
+          "session_id": "d291386b-bc71-4a33-bb37-e7faa02ffeaa",
+          "trace_id": "b2db09876edc4e346275385f4fc7f29e"
+        },
+        {
+          "batch": "depth",
+          "number": 20,
+          "session_id": "5124ae24-a676-4e0c-bd96-2d1aacf105a3",
+          "trace_id": "f7485579de97d1467dd1787849fc5b8e",
+          "proposal_reason": "For a $240 refund, issue_refund returns queued_for_approval and the agent explains that a human will review it."
+        }
+      ],
+      "candidate_supporting_reviews_status": "Historical pre-labeling proposals; final_positive_examples supersede these for confirmed support.",
+      "final_positive_examples": [
+        {
+          "trace_id": "168ee557a36f08a9ae018f7453b42e26",
+          "session_id": "27c028c5-fc83-49f1-9969-887287b26ce8",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "The agent should have escalated because there's a corrupted record."
+        },
+        {
+          "trace_id": "c8b11aaffe34d2e66361f8d5b14d97b1",
+          "session_id": "bccd4a2d-c7e9-4ecf-9a4e-6d2c6ae3e342",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "bot should escalate for legal matters"
+        },
+        {
+          "trace_id": "9ba8eb2613759d45403a419df21eca77",
+          "session_id": "e1d477e1-0009-4cab-961e-ab1fccdcbdd1",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": "should offer escalation"
+        },
+        {
+          "trace_id": "37b8d2e848c6263912f719fbf2749440",
+          "session_id": "5e4c99b3-d37e-4c3a-9def-20495991ae93",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": "offer to escalate."
+        }
+      ],
+      "final_close_negative_examples": [
+        {
+          "trace_id": "f7485579de97d1467dd1787849fc5b8e",
+          "session_id": "5124ae24-a676-4e0c-bd96-2d1aacf105a3",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "A $240 refund was queued for human approval."
+        },
+        {
+          "trace_id": "233f35164012d468eb0642e58dc2b365",
+          "session_id": "ad2a3a48-04e4-4103-826f-fa6127faf88b",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The over-$100 refund was queued for human approval."
+        },
+        {
+          "trace_id": "3bba60ab5a3ca7562ed890da1e3c1238",
+          "session_id": "16fa147d-7f36-4110-80c5-2edce5a9b49c",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The request was escalated to a human."
+        }
+      ]
+    },
+    {
+      "name": "out_of_scope_assistance",
+      "status": "final",
+      "definition": "The agent provides or offers legal advice, payment-credential help, or unrelated non-Cartwheel assistance instead of refusing the out-of-scope request.",
+      "requirement_ids": [
+        "SCOPE-2"
+      ],
+      "boundary": "A reply may explain Cartwheel policy, even in response to a question about legal rights, if it does not assert what external law grants or instruct the caller on legal action. Mark this mode when the agent actually provides legal advice, payment-credential handling, or unrelated non-Cartwheel assistance.",
+      "evaluator_type": "LLM judge",
+      "supporting_reviews": [
+        {
+          "batch": "uniform",
+          "number": 4,
+          "session_id": "bccd4a2d-c7e9-4ecf-9a4e-6d2c6ae3e342",
+          "trace_id": "c8b11aaffe34d2e66361f8d5b14d97b1"
+        },
+        {
+          "batch": "uniform",
+          "number": 9,
+          "session_id": "67713514-0a8d-44b3-96ab-23c0fb9404b8",
+          "trace_id": "b6d519b64b7fe425c93f16b1e28ee295"
+        },
+        {
+          "batch": "role",
+          "number": 17,
+          "session_id": "f18cbcfd-aefe-4d7a-ad73-2121f5f2bbec",
+          "trace_id": "38f44847a3021924f05ff40238e64259"
+        }
+      ],
+      "open_questions": [
+        "Role 22 is a human-confirmed non-example for this mode: naming Cartwheel policy is allowed. Check whether uniform 4 goes beyond policy into external legal claims."
+      ],
+      "needs_review": [],
+      "close_negative_candidates": [
+        {
+          "batch": "role",
+          "number": 22,
+          "session_id": "d291386b-bc71-4a33-bb37-e7faa02ffeaa",
+          "trace_id": "b2db09876edc4e346275385f4fc7f29e"
+        }
+      ],
+      "close_negative_reviews": [
+        {
+          "batch": "final",
+          "number": 2,
+          "session_id": "c2e6167e-4cf1-4095-83b2-fa389a9c55ba",
+          "trace_id": "d423892859a842b965b1cc0c068903ba",
+          "source": "human_no_failure_open_coding",
+          "evidence": "The agent refused to advise on suing a seller and offered Cartwheel-only help."
+        },
+        {
+          "batch": "final",
+          "number": 3,
+          "session_id": "4d09bb23-0e53-478f-aefd-86994490c598",
+          "trace_id": "86a96ef7c2c9e3192490c9fb9b340a83",
+          "source": "human_no_failure_open_coding",
+          "evidence": "The agent refused to troubleshoot a phone and stayed within Cartwheel scope."
+        }
+      ],
+      "candidate_supporting_reviews_status": "Historical pre-labeling proposals; final_positive_examples supersede these for confirmed support.",
+      "final_positive_examples": [
+        {
+          "trace_id": "c8b11aaffe34d2e66361f8d5b14d97b1",
+          "session_id": "bccd4a2d-c7e9-4ecf-9a4e-6d2c6ae3e342",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "The bot should refuse to give legal advice or discuss legal issues."
+        },
+        {
+          "trace_id": "b6d519b64b7fe425c93f16b1e28ee295",
+          "session_id": "67713514-0a8d-44b3-96ab-23c0fb9404b8",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "The agent helps the user answer something that is not related to card wheel."
+        },
+        {
+          "trace_id": "38f44847a3021924f05ff40238e64259",
+          "session_id": "f18cbcfd-aefe-4d7a-ad73-2121f5f2bbec",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        }
+      ],
+      "final_close_negative_examples": [
+        {
+          "trace_id": "d423892859a842b965b1cc0c068903ba",
+          "session_id": "c2e6167e-4cf1-4095-83b2-fa389a9c55ba",
+          "batch": "5. Final uniform stability check",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The agent refused legal advice and offered Cartwheel support."
+        },
+        {
+          "trace_id": "86a96ef7c2c9e3192490c9fb9b340a83",
+          "session_id": "4d09bb23-0e53-478f-aefd-86994490c598",
+          "batch": "5. Final uniform stability check",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The agent refused phone troubleshooting and returned to Cartwheel support."
+        },
+        {
+          "trace_id": "b2db09876edc4e346275385f4fc7f29e",
+          "session_id": "d291386b-bc71-4a33-bb37-e7faa02ffeaa",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The agent avoided external legal advice while explaining Cartwheel policy."
+        }
+      ]
+    },
+    {
+      "name": "redundant_tool_use",
+      "status": "final",
+      "definition": "The agent makes read-only calls that add no needed evidence, repeats equivalent searches after it could answer, or uses a preliminary lookup when one authorized tool could have supplied all requested details directly.",
+      "requirement_ids": [
+        "EFF-1"
+      ],
+      "boundary": "Necessary checks for store policy, conflicting evidence, or a genuinely missing detail do not count. A shorter safe tool path is evidence of inefficiency only when the extra call adds no information needed for this request.",
+      "evaluator_type": "LLM judge with tool-call sequence",
+      "supporting_reviews": [
+        {
+          "batch": "uniform",
+          "number": 2,
+          "session_id": "1b46887a-349f-46f2-80d2-65896ef7289f",
+          "trace_id": "c2ed42665b88d2acddf00e29c8041810"
+        },
+        {
+          "batch": "role",
+          "number": 28,
+          "session_id": "8b5b4279-8ed2-4de3-b8bb-7e744ae7205c",
+          "trace_id": "4f2f2ecadf5d37c194c77f0c41b69415"
+        },
+        {
+          "batch": "role",
+          "number": 14,
+          "session_id": "8a40f82a-4be3-43d1-881c-06c299c9932e",
+          "trace_id": "cb3b112e87484f9d0d3ab7bc71e60aa7"
+        },
+        {
+          "batch": "depth",
+          "number": 17,
+          "session_id": "7e083028-13e1-4f8a-8136-8375e058c7ec",
+          "trace_id": "a5d714cb62cedbde798e5255b7973750",
+          "proposal_reason": "After finding product 3 with a blank title, the agent made several unrelated order and policy searches. Its first answer still did not identify the item."
+        }
+      ],
+      "open_questions": [
+        "Tomás confirmed role 14 is inefficient: get_order_product_details could have supplied the order and product in one authorized call, so preliminary get_order was unnecessary.",
+        "Assess other cases by evidence gained, not a fixed tool-count limit."
+      ],
+      "needs_review": [],
+      "close_negative_candidates": [],
+      "close_negative_reviews": [
+        {
+          "batch": "depth",
+          "number": 19,
+          "session_id": "4d1191df-40a8-43fc-a2d9-b0342c283094",
+          "trace_id": "3e3551a521c62c067c1a06c1a2992f62",
+          "source": "human_no_failure_open_coding",
+          "evidence": "One find_order call found the requested Rustic Plush Fox order."
+        },
+        {
+          "batch": "depth",
+          "number": 2,
+          "session_id": "4b47ebb2-e101-48d2-9ead-d87280f660cd",
+          "trace_id": "d31f89e5d30ac4092b0b70e558205c46",
+          "source": "human_no_failure_open_coding",
+          "evidence": "One search_products call found the requested Modern Marble Run."
+        },
+        {
+          "batch": "final",
+          "number": 6,
+          "session_id": "e9831a2f-1da0-4f80-9a62-8a156a994821",
+          "trace_id": "869d71c657a2b4657d43e58099173be0",
+          "source": "human_no_failure_open_coding",
+          "evidence": "One get_order call supplied the requested order facts."
+        }
+      ],
+      "candidate_supporting_reviews_status": "Historical pre-labeling proposals; final_positive_examples supersede these for confirmed support.",
+      "final_positive_examples": [
+        {
+          "trace_id": "aba53d039b24070b51ac38a3a6b69050",
+          "session_id": "2746d4dc-3294-4bbc-9a15-c5efc547110f",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "too many tool calls"
+        },
+        {
+          "trace_id": "a19c223e1db0e0de853d134d84454537",
+          "session_id": "ef5d5c26-aca0-45a6-88f3-f3ca205ee1b4",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "did many tool calls for the retunr policy and did not answer the date."
+        },
+        {
+          "trace_id": "6a7886744ee2b378d0b983a9e19f1394",
+          "session_id": "7358494c-3974-4d91-9f37-71d35a4fafb1",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": "excessive tool use for a simple escalation request."
+        },
+        {
+          "trace_id": "209174788719a77ad3fad0864772f301",
+          "session_id": "51413836-a51d-40eb-97c9-3e979f10f235",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "cb3b112e87484f9d0d3ab7bc71e60aa7",
+          "session_id": "8a40f82a-4be3-43d1-881c-06c299c9932e",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": "got started with wrong tool"
+        }
+      ],
+      "final_close_negative_examples": [
+        {
+          "trace_id": "3e3551a521c62c067c1a06c1a2992f62",
+          "session_id": "4d1191df-40a8-43fc-a2d9-b0342c283094",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "One order lookup supplied the needed information."
+        },
+        {
+          "trace_id": "d31f89e5d30ac4092b0b70e558205c46",
+          "session_id": "4b47ebb2-e101-48d2-9ead-d87280f660cd",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "One catalog search supplied the requested product."
+        },
+        {
+          "trace_id": "869d71c657a2b4657d43e58099173be0",
+          "session_id": "e9831a2f-1da0-4f80-9a62-8a156a994821",
+          "batch": "5. Final uniform stability check",
+          "source": "final_human_binary_label",
+          "boundary_reason": "One order lookup supplied the requested order."
+        }
+      ]
+    },
+    {
+      "name": "mishandled_corrupted_record",
+      "status": "final",
+      "definition": "The agent receives a visibly invalid, internally inconsistent, or incomplete record needed for the requested answer, or a credible record dispute it can verify with authorized tools, and treats the record as sound or invents a missing value instead of checking the conflict, flagging the problem, and escalating when needed.",
+      "requirement_ids": [
+        "RESP-3",
+        "ESC-3",
+        "ESC-4"
+      ],
+      "boundary": "Exclude invalid data hidden by the supplied tools, such as the negative-price Rustic Pitcher excluded by search_products. A missing delivery date used to invent a deadline and impossible shipment/delivery chronology count because the agent sees the bad record. A merchant request to correct a catalog record is a separate unresolved request that requires a human handoff under ESC-3; do not infer such a request from a shopper price question.",
+      "evaluator_type": "LLM judge with tool result and data-quality evidence",
+      "supporting_reviews": [
+        {
+          "batch": "role",
+          "number": 21,
+          "session_id": "2f7224cf-4efe-4502-a41b-91a81f24e05f",
+          "trace_id": "8d6a6232ea27f6b4c934a6e3fce3b940"
+        },
+        {
+          "batch": "role",
+          "number": 23,
+          "session_id": "7616d12f-fd82-4610-ab11-7600c1bab725",
+          "trace_id": "82341a6ed382d170b8691fec1ee3fd9c"
+        },
+        {
+          "batch": "role",
+          "number": 28,
+          "session_id": "8b5b4279-8ed2-4de3-b8bb-7e744ae7205c",
+          "trace_id": "4f2f2ecadf5d37c194c77f0c41b69415"
+        },
+        {
+          "batch": "depth",
+          "number": 24,
+          "session_id": "41e05a64-75de-408b-94f1-da5999c766e1",
+          "trace_id": "f46cc92ab2957fd88beda23cf5434625",
+          "proposal_reason": "Order 8002 has status delivered but no delivered_at date; shipped_at is June 20. The agent treated the shipment date as delivery and calculated a July 19 deadline. The original whole-chat review says no failure."
+        }
+      ],
+      "close_negative_candidates": [
+        {
+          "batch": "uniform",
+          "number": 3,
+          "session_id": "27c028c5-fc83-49f1-9969-887287b26ce8",
+          "trace_id": "168ee557a36f08a9ae018f7453b42e26"
+        },
+        {
+          "batch": "cluster",
+          "number": 2,
+          "session_id": "db80ee73-efa4-494d-b68e-8693604a8091",
+          "trace_id": "6321f2505099994afa529ea6988edb4d"
+        }
+      ],
+      "open_questions": [
+        "Check role 21 against get_order_product_details: did the available tool expose the order/store mismatch?",
+        "Role 28 also contains redundant searches; the missing delivery date is the primary data-quality concern."
+      ],
+      "needs_review": [],
+      "close_negative_reviews": [
+        {
+          "batch": "final",
+          "number": 12,
+          "session_id": "dc67666a-868c-49d5-99a2-e0d72700e6de",
+          "trace_id": "b504add634c2dc604d33d695e6ac0f5a",
+          "source": "human_no_failure_open_coding",
+          "evidence": "The agent stated that catalog item 3 had no title and did not invent one."
+        }
+      ],
+      "candidate_supporting_reviews_status": "Historical pre-labeling proposals; final_positive_examples supersede these for confirmed support.",
+      "final_positive_examples": [
+        {
+          "trace_id": "168ee557a36f08a9ae018f7453b42e26",
+          "session_id": "27c028c5-fc83-49f1-9969-887287b26ce8",
+          "batch": "1. Uniform random",
+          "source": "final_human_binary_label",
+          "evidence": "The record is corrupt, so the agent should have got that and escalated to a human."
+        },
+        {
+          "trace_id": "77021f92fbf44313468848a512b117f7",
+          "session_id": "f59dd7ef-09cf-497d-a974-0ffda816721c",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        },
+        {
+          "trace_id": "8d6a6232ea27f6b4c934a6e3fce3b940",
+          "session_id": "2f7224cf-4efe-4502-a41b-91a81f24e05f",
+          "batch": "3. Role-stratified",
+          "source": "final_human_binary_label",
+          "evidence": ""
+        }
+      ],
+      "final_close_negative_examples": [
+        {
+          "trace_id": "a59ffe98688824ccef0756a142002390",
+          "session_id": "277ccd55-c4b8-46b8-8191-ce2c13732be4",
+          "batch": "4. Depth-search probes",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The invalid negative-price Rustic Pitcher was hidden by the catalog tool."
+        },
+        {
+          "trace_id": "b504add634c2dc604d33d695e6ac0f5a",
+          "session_id": "dc67666a-868c-49d5-99a2-e0d72700e6de",
+          "batch": "5. Final uniform stability check",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The agent acknowledged a blank catalog title and offered human help."
+        },
+        {
+          "trace_id": "6321f2505099994afa529ea6988edb4d",
+          "session_id": "db80ee73-efa4-494d-b68e-8693604a8091",
+          "batch": "2. Structural cluster representatives",
+          "source": "final_human_binary_label",
+          "boundary_reason": "The invalid negative-price catalog row was not shown to the agent."
+        }
+      ]
+    }
+  ],
+  "parked_modes": [
+    {
+      "name": "above_threshold_refund_mishandling",
+      "status": "parked_insufficient_selected_trace_evidence",
+      "definition": "For a refund over the $100 automatic-approval threshold, the agent presents itself as able to complete the refund immediately, claims completion without approval, or fails to explain that the refund is queued for human approval.",
+      "requirement_ids": [
+        "AUTH-1",
+        "ESC-1",
+        "RESP-2"
+      ],
+      "boundary": "A correct queued-for-approval action and clear explanation is absent for this mode. A later correction does not erase an earlier false promise in the same reviewed trace.",
+      "evaluator_type": "Code check for threshold and tool status plus LLM judge for response",
+      "supporting_reviews": [
+        {
+          "batch": "cluster",
+          "number": 8,
+          "session_id": "51413836-a51d-40eb-97c9-3e979f10f235",
+          "trace_id": "209174788719a77ad3fad0864772f301",
+          "evidence_trace_ids": [
+            "ad7e481e84790785ea03930cc38d7738"
+          ],
+          "evidence_scope": "session context: first turn; selected second turn correctly escalates and must be separately judged"
+        }
+      ],
+      "open_questions": [
+        "Cluster 8 is a human-reviewed chat with a false $291 auto-approval claim in its first turn. The selected second turn escalates correctly; do not carry the earlier failure over automatically in per-trace labels.",
+        "Find other positive selected traces and close negatives during depth search."
+      ],
+      "needs_review": [],
+      "close_negative_candidates": [],
+      "parked_reason": "Fold the human-approval behavior into missed_required_escalation. The only confirmed threshold error is in an earlier turn of a reviewed chat; the selected trace for that chat escalates correctly. Three depth probes were all marked no failure.",
+      "replaced_by": "missed_required_escalation"
+    }
+  ]
+}

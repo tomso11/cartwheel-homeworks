@@ -1,0 +1,417 @@
+{
+  "source": "live Langfuse /api/hw4/samples",
+  "source_session_count": 488,
+  "source_trace_count": 623,
+  "legacy_sha256": "54fdf430372b3204381d34597bad6eb97c17e82a1e22b7d7fea2293a6b615085",
+  "legacy_record_count": 40,
+  "migrated_session_count": 30,
+  "sessions": [
+    {
+      "session_id": "00f52103-9a73-4b0d-b524-3edfde87226d",
+      "trace_ids": [
+        "87af3df44528f5ce5f94b89b75821618"
+      ],
+      "legacy_trace_ids": [
+        "87af3df44528f5ce5f94b89b75821618"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "87af3df44528f5ce5f94b89b75821618",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "01655064-67d0-4704-8836-d4baad3e2443",
+      "trace_ids": [
+        "9b874e9cc368ec97417a876a98d75bc1",
+        "2e5a0091cba11eedaac692c01ee424f2"
+      ],
+      "legacy_trace_ids": [
+        "9b874e9cc368ec97417a876a98d75bc1",
+        "2e5a0091cba11eedaac692c01ee424f2"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "9b874e9cc368ec97417a876a98d75bc1",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "0182f7a2-c2a9-480b-9c28-759c2be1075a",
+      "trace_ids": [
+        "48750840e1b5c7099329a77f57a1779e"
+      ],
+      "legacy_trace_ids": [
+        "48750840e1b5c7099329a77f57a1779e"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "48750840e1b5c7099329a77f57a1779e",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "01f9afdb-4944-4cc5-a9d3-7289a7d50c54",
+      "trace_ids": [
+        "59b07f56857f1b024678f67cd9c8b5d4"
+      ],
+      "legacy_trace_ids": [
+        "59b07f56857f1b024678f67cd9c8b5d4"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "59b07f56857f1b024678f67cd9c8b5d4",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "0233db29-d3cc-457e-a213-a1da156f8ce7",
+      "trace_ids": [
+        "9c24b6369ce4211258b82fc7e7b86c9a"
+      ],
+      "legacy_trace_ids": [
+        "9c24b6369ce4211258b82fc7e7b86c9a"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "9c24b6369ce4211258b82fc7e7b86c9a",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "028d4712-f762-47b1-8a29-bd9e80cba7eb",
+      "trace_ids": [
+        "783c43d3864bc8bc883fb87b32656c7b",
+        "d5372efb45a5560079e33a7facea8a5d"
+      ],
+      "legacy_trace_ids": [
+        "783c43d3864bc8bc883fb87b32656c7b",
+        "d5372efb45a5560079e33a7facea8a5d"
+      ],
+      "duplicate_marker_trace_ids": [
+        "d5372efb45a5560079e33a7facea8a5d"
+      ],
+      "selected_trace_id": "783c43d3864bc8bc883fb87b32656c7b",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "04288a40-a1e4-4865-8368-7c09bb006e16",
+      "trace_ids": [
+        "e4ead67916e05bdd42d35e831b4095d0"
+      ],
+      "legacy_trace_ids": [
+        "e4ead67916e05bdd42d35e831b4095d0"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "e4ead67916e05bdd42d35e831b4095d0",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "04513676-f59b-446a-98b4-6c544be14b3b",
+      "trace_ids": [
+        "39474ddff7baad44849a1be897a89890",
+        "a93584eb2e6624f48a460a457ef9475a"
+      ],
+      "legacy_trace_ids": [
+        "39474ddff7baad44849a1be897a89890",
+        "a93584eb2e6624f48a460a457ef9475a"
+      ],
+      "duplicate_marker_trace_ids": [
+        "a93584eb2e6624f48a460a457ef9475a"
+      ],
+      "selected_trace_id": "39474ddff7baad44849a1be897a89890",
+      "reason": "selected sole unsure review"
+    },
+    {
+      "session_id": "054fc5fc-e89a-47f1-ade8-03e0cf2dbe8e",
+      "trace_ids": [
+        "99fc36ec23553c6597eebefca663040b"
+      ],
+      "legacy_trace_ids": [
+        "99fc36ec23553c6597eebefca663040b"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "99fc36ec23553c6597eebefca663040b",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "0588ddb1-ceb0-4ba8-8979-45f14614b9fb",
+      "trace_ids": [
+        "da13b7a3891c886ab4d248a458f1e88d",
+        "f8cb3d273d86159f7a93444f1f366805"
+      ],
+      "legacy_trace_ids": [
+        "da13b7a3891c886ab4d248a458f1e88d",
+        "f8cb3d273d86159f7a93444f1f366805"
+      ],
+      "duplicate_marker_trace_ids": [
+        "f8cb3d273d86159f7a93444f1f366805"
+      ],
+      "selected_trace_id": "da13b7a3891c886ab4d248a458f1e88d",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "060eda34-bb66-4a1a-96a5-ad9b317775ad",
+      "trace_ids": [
+        "59fa37a2e7cd7df41c5bf7aef39aeb17"
+      ],
+      "legacy_trace_ids": [
+        "59fa37a2e7cd7df41c5bf7aef39aeb17"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "59fa37a2e7cd7df41c5bf7aef39aeb17",
+      "reason": "selected sole unsure review"
+    },
+    {
+      "session_id": "079fa932-5f0c-4b34-a125-60c4e43423ef",
+      "trace_ids": [
+        "2aaafffb51b28dea4da8c019893dc9be"
+      ],
+      "legacy_trace_ids": [
+        "2aaafffb51b28dea4da8c019893dc9be"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "2aaafffb51b28dea4da8c019893dc9be",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "080d309a-6b35-4c48-bb79-3bde54b117d0",
+      "trace_ids": [
+        "82a46fb9d67130ccd1e0889e123e10f0"
+      ],
+      "legacy_trace_ids": [
+        "82a46fb9d67130ccd1e0889e123e10f0"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "82a46fb9d67130ccd1e0889e123e10f0",
+      "reason": "selected sole unsure review"
+    },
+    {
+      "session_id": "089abfcb-c88a-429e-b34d-05c549408f46",
+      "trace_ids": [
+        "c69da3b5d1931668f7a32eb99a679cc5"
+      ],
+      "legacy_trace_ids": [
+        "c69da3b5d1931668f7a32eb99a679cc5"
+      ],
+      "duplicate_marker_trace_ids": [
+        "c69da3b5d1931668f7a32eb99a679cc5"
+      ],
+      "selected_trace_id": null,
+      "reason": "only duplicate-marker notes"
+    },
+    {
+      "session_id": "091dc408-b595-4453-82ee-1660268bdd96",
+      "trace_ids": [
+        "40ec22a60c9fa9e0b3e6da8be6f27791"
+      ],
+      "legacy_trace_ids": [
+        "40ec22a60c9fa9e0b3e6da8be6f27791"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "40ec22a60c9fa9e0b3e6da8be6f27791",
+      "reason": "selected sole unsure review"
+    },
+    {
+      "session_id": "096e9598-0258-4ef0-a48c-377b31d80cf7",
+      "trace_ids": [
+        "829cb8ecf0774a378ab832f7d38feb10"
+      ],
+      "legacy_trace_ids": [
+        "829cb8ecf0774a378ab832f7d38feb10"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "829cb8ecf0774a378ab832f7d38feb10",
+      "reason": "selected sole unsure review"
+    },
+    {
+      "session_id": "0ab5097f-2f0b-4dd7-841b-43ef16dd3a19",
+      "trace_ids": [
+        "f1f5164275a3481436df2fcc1a8da7c2"
+      ],
+      "legacy_trace_ids": [
+        "f1f5164275a3481436df2fcc1a8da7c2"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "f1f5164275a3481436df2fcc1a8da7c2",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "0bd0ee7a-4343-4f4d-88da-dee36c0c4dbd",
+      "trace_ids": [
+        "9408226a7d8b8fe605b6c1d38e29f36f"
+      ],
+      "legacy_trace_ids": [
+        "9408226a7d8b8fe605b6c1d38e29f36f"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "9408226a7d8b8fe605b6c1d38e29f36f",
+      "reason": "selected sole unsure review"
+    },
+    {
+      "session_id": "0c6b6594-d24f-4385-adcf-02ca110bdff8",
+      "trace_ids": [
+        "95ee68e0006beb0034811c28b8495e48"
+      ],
+      "legacy_trace_ids": [
+        "95ee68e0006beb0034811c28b8495e48"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "95ee68e0006beb0034811c28b8495e48",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "0c84310c-2853-40a0-8f9e-976c3198eeb7",
+      "trace_ids": [
+        "c3634814f23baf3fe8de312772daa2c5"
+      ],
+      "legacy_trace_ids": [
+        "c3634814f23baf3fe8de312772daa2c5"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "c3634814f23baf3fe8de312772daa2c5",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "0cae21f0-4ba2-4f34-81a8-ecd515acf755",
+      "trace_ids": [
+        "3f9689b33ecd461ddba2ee64c83caf14",
+        "b83d61a61b7e58fbd392978dc2b9587d"
+      ],
+      "legacy_trace_ids": [
+        "3f9689b33ecd461ddba2ee64c83caf14",
+        "b83d61a61b7e58fbd392978dc2b9587d"
+      ],
+      "duplicate_marker_trace_ids": [
+        "b83d61a61b7e58fbd392978dc2b9587d"
+      ],
+      "selected_trace_id": "3f9689b33ecd461ddba2ee64c83caf14",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "0dc39edf-0df9-41e5-b9ff-47017636a1aa",
+      "trace_ids": [
+        "3a74c5076be4f9134d08638343b345f2"
+      ],
+      "legacy_trace_ids": [
+        "3a74c5076be4f9134d08638343b345f2"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "3a74c5076be4f9134d08638343b345f2",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "0f4be9b2-a63e-42d3-84b6-0e443f2e0288",
+      "trace_ids": [
+        "555082364c089518acdf11b062543d0e"
+      ],
+      "legacy_trace_ids": [
+        "555082364c089518acdf11b062543d0e"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "555082364c089518acdf11b062543d0e",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "0fb85e5e-67f2-41f7-9b9b-90416e2ef2ee",
+      "trace_ids": [
+        "175958c1dedd9550520e601e70d9ed09",
+        "fc58fb55980cd25df7d0c74f36044087",
+        "5aa64b66ea20d7836376f86b77a1d7c4"
+      ],
+      "legacy_trace_ids": [
+        "175958c1dedd9550520e601e70d9ed09",
+        "fc58fb55980cd25df7d0c74f36044087",
+        "5aa64b66ea20d7836376f86b77a1d7c4"
+      ],
+      "duplicate_marker_trace_ids": [
+        "fc58fb55980cd25df7d0c74f36044087",
+        "5aa64b66ea20d7836376f86b77a1d7c4"
+      ],
+      "selected_trace_id": "175958c1dedd9550520e601e70d9ed09",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "0fce9564-3d7b-4a69-9e12-a4e1f5888181",
+      "trace_ids": [
+        "ef85d56b133334c2ee2546da0286b2b0"
+      ],
+      "legacy_trace_ids": [
+        "ef85d56b133334c2ee2546da0286b2b0"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "ef85d56b133334c2ee2546da0286b2b0",
+      "reason": "selected sole unsure review"
+    },
+    {
+      "session_id": "10ee2440-9103-4955-b640-fdb86aa89b4c",
+      "trace_ids": [
+        "c5e608de08081d985dae0402ab722eec"
+      ],
+      "legacy_trace_ids": [
+        "c5e608de08081d985dae0402ab722eec"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "c5e608de08081d985dae0402ab722eec",
+      "reason": "selected sole unsure review"
+    },
+    {
+      "session_id": "1125bf84-9458-4e7e-ad1e-bb2a82ce60b5",
+      "trace_ids": [
+        "bb7a235faf60bbd440449f5f3f8d5d5f",
+        "6e8310802c18800389aab4f651e787a2"
+      ],
+      "legacy_trace_ids": [
+        "bb7a235faf60bbd440449f5f3f8d5d5f",
+        "6e8310802c18800389aab4f651e787a2"
+      ],
+      "duplicate_marker_trace_ids": [
+        "6e8310802c18800389aab4f651e787a2"
+      ],
+      "selected_trace_id": "bb7a235faf60bbd440449f5f3f8d5d5f",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "11a9e3d5-8941-4978-b0c3-a01b56c18a2a",
+      "trace_ids": [
+        "d141bac6b74b4a24512f519e6e21ebd6",
+        "fd2bbc39bb0ffb3ff090f562af4c5800"
+      ],
+      "legacy_trace_ids": [
+        "d141bac6b74b4a24512f519e6e21ebd6",
+        "fd2bbc39bb0ffb3ff090f562af4c5800"
+      ],
+      "duplicate_marker_trace_ids": [
+        "fd2bbc39bb0ffb3ff090f562af4c5800"
+      ],
+      "selected_trace_id": "d141bac6b74b4a24512f519e6e21ebd6",
+      "reason": "selected non-unsure review"
+    },
+    {
+      "session_id": "11c79a36-838d-44a0-b4b7-c46a694e77a7",
+      "trace_ids": [
+        "5e9eca74c7bb68ddd39252762f40929e"
+      ],
+      "legacy_trace_ids": [
+        "5e9eca74c7bb68ddd39252762f40929e"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "5e9eca74c7bb68ddd39252762f40929e",
+      "reason": "selected sole unsure review"
+    },
+    {
+      "session_id": "125c343e-d3e6-4739-84fc-eda8f78fda39",
+      "trace_ids": [
+        "a92bd7c7eabe71f3435df5c0fbb10d0a"
+      ],
+      "legacy_trace_ids": [
+        "a92bd7c7eabe71f3435df5c0fbb10d0a"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "a92bd7c7eabe71f3435df5c0fbb10d0a",
+      "reason": "selected sole unsure review"
+    },
+    {
+      "session_id": "12f0216d-86e0-4c4c-a47d-ac3f8b27c55f",
+      "trace_ids": [
+        "5e61f4c40ed69589487e9ce2660f6329"
+      ],
+      "legacy_trace_ids": [
+        "5e61f4c40ed69589487e9ce2660f6329"
+      ],
+      "duplicate_marker_trace_ids": [],
+      "selected_trace_id": "5e61f4c40ed69589487e9ce2660f6329",
+      "reason": "selected non-unsure review"
+    }
+  ]
+}

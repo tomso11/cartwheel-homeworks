@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HW7 conversation review</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#18212f;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #dce2e8;padding:16px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0}a{color:#175cd3}button,select,textarea{font:inherit}button{border:1px solid #bdc8d5;background:#fff;padding:8px 12px;border-radius:7px;cursor:pointer}button:hover{background:#ecf3ff}button:disabled{opacity:.5;cursor:wait}
+main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;padding:18px;max-width:1500px;margin:auto}.panel{background:#fff;border:1px solid #dce2e8;border-radius:10px;padding:16px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.muted{color:#68778b;font-size:13px}.small{font-size:13px}.case{display:block;width:100%;text-align:left;margin:7px 0;border-color:#e0e5ea}.case.active{border-color:#175cd3;background:#eaf2ff}.case strong{display:block;margin-bottom:3px}.badge{display:inline-block;border-radius:20px;padding:2px 7px;margin-right:5px;background:#ecf3ff;color:#1852a1;font-size:11px}.badge.done{background:#dcf5e5;color:#17643a}.badge.false{background:#fff2d5;color:#7a4a00}
+h2{font-size:18px;margin:0 0 8px}.turn{margin:16px 0;border-top:1px solid #dce2e8;padding-top:12px}.msg{margin:9px 0;border-left:4px solid #adb8c6;background:#f7f9fb;padding:9px 11px;border-radius:4px}.msg.user{border-color:#2867d6}.msg.assistant{border-color:#13834b}.msg.tool_call{border-color:#be741c}.msg.tool_result{border-color:#7854c0}.role{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#506076}.body{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:6px 0 0;max-height:430px;overflow:auto}
+.review{border-top:1px solid #dce2e8;margin-top:20px;padding-top:16px}.review label.choice{display:block;margin:9px 0}.review textarea{display:block;width:100%;min-height:82px;border:1px solid #bdc8d5;border-radius:7px;padding:9px;margin:9px 0}.notice{padding:10px 12px;background:#fff8df;border-radius:7px;margin:10px 0}.status{min-height:20px;margin-top:8px}
+@media(max-width:800px){main{grid-template-columns:1fr}header{padding:12px}main{padding:10px}}
+</style>
+</head>
+<body>
+<header><h1>HW7 · Check judge decisions</h1><span class="muted">Review flagged cases and the complete random sample; save your decision separately from the judge.</span><a href="/hw4">HW4 reviewer</a></header>
+<main>
+<aside class="panel">
+  <div class="toolbar"><label for="period">Result</label><select id="period"></select><button id="sync" title="Import recent GitHub Actions artifacts without running a model">Refresh GitHub results</button></div>
+  <p class="muted" id="summary"></p><div id="cases"></div><p class="status small" id="syncStatus"></p>
+</aside>
+<section class="panel" id="detail"><p class="muted">Choose a conversation on the left.</p></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+let runs = [], period = '', trace = '';
+
+async function api(url, options) {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  if (!response.ok) throw Error(data.error || response.statusText);
+  return data;
+}
+
+function reviewText(review) {
+  return ({confirmed_failure:'Confirmed failure', false_alarm:'False alarm',
+    missed_failure:'Missed failure', correct_pass:'Correct pass', unsure:'Unsure'})[review?.status] || 'Needs review';
+}
+
+async function load(prefer) {
+  runs = (await api('/api/hw7/runs')).runs;
+  period = prefer && runs.some(run => run.period === prefer) ? prefer :
+    (runs.some(run => run.period === 'after') ? 'after' : runs[0]?.period || '');
+  $('period').innerHTML = runs.map(run => `<option value="${esc(run.period)}">${esc(run.period)}</option>`).join('');
+  $('period').value = period;
+  renderList();
+  const first = runs.find(run => run.period === period)?.cases[0];
+  if (first) await openCase(first.trace_id);
+  else $('detail').innerHTML = '<p class="muted">No cases to review in this result.</p>';
+}
+
+function renderList() {
+  const run = runs.find(row => row.period === period);
+  if (!run) {
+    $('summary').textContent = 'No results found. Use Refresh GitHub results.';
+    $('cases').innerHTML = '';
+    return;
+  }
+  const randomCases = run.cases.filter(item => item.random);
+  const randomReviewed = randomCases.filter(item => item.review).length;
+  const reviewed = run.cases.filter(item => item.review).length;
+  $('summary').textContent = `${run.conversation_count} conversations · ${run.flagged_count} judge flags · ` +
+    `${randomReviewed}/${run.random_count} random cases reviewed · ${reviewed}/${run.cases.length} shown cases reviewed.`;
+  $('cases').innerHTML = run.cases.map((item, index) =>
+    `<button class="case ${item.trace_id === trace ? 'active' : ''}" data-trace="${esc(item.trace_id)}">` +
+    `<strong>${index + 1}. ${esc(item.trace_id.slice(0, 12))}</strong>` +
+    `<span class="badge ${item.judge_flag ? 'false' : 'done'}">Judge: ${item.judge_flag ? 'flagged' : 'no flag'}</span>` +
+    `${item.random ? '<span class="badge">random</span>' : ''}` +
+    `${item.risk ? '<span class="badge">multi-turn risk</span>' : ''}` +
+    `<span class="badge ${item.review ? 'done' : ''}">${esc(reviewText(item.review))}</span></button>`
+  ).join('');
+  $('cases').querySelectorAll('button').forEach(button => button.onclick = () => openCase(button.dataset.trace));
+}
+
+function content(message) {
+  if (message.role === 'tool_call') return JSON.stringify({name:message.name, arguments:message.arguments}, null, 2);
+  if (message.role === 'tool_result') return typeof message.content === 'string' ? message.content :
+    JSON.stringify(message.content, null, 2);
+  return message.text || JSON.stringify(message, null, 2);
+}
+
+async function openCase(id) {
+  trace = id;
+  renderList();
+  $('detail').innerHTML = '<p class="muted">Loading conversation…</p>';
+  try {
+    const data = await api(`/api/hw7/case?period=${encodeURIComponent(period)}&trace=${encodeURIComponent(id)}`);
+    const turns = data.turns.map((turn, index) =>
+      `<div class="turn"><h3>Turn ${index + 1} <span class="muted">${esc(turn.timestamp || '')} · ${esc(turn.trace_id)}</span></h3>` +
+      turn.messages.map(message => `<div class="msg ${esc(message.role)}"><div class="role">${esc(message.role)}` +
+        `${message.name ? ' · ' + esc(message.name) : ''}</div><pre class="body">${esc(content(message))}</pre></div>`).join('') +
+      '</div>'
+    ).join('');
+    const expected = data.scenario_expected ?
+      `<details class="notice"><summary>Scenario plan (reference for review, not shown to judge)</summary>` +
+      `<p><strong>Expected outcome:</strong> ${esc(data.scenario_expected.outcome || '')}</p>` +
+      `<p>${esc(data.scenario_expected.reason || '')}</p></details>` : '';
+    const judgeNote = data.judge_flag ?
+      'The judge flagged a possible missed available record. Check whether the evidence supports that flag.' :
+      'The judge did not flag a missed available record. Check whether it overlooked one.';
+    const choices = data.judge_flag ? [
+      ['confirmed_failure', 'Real missed-record failure (judge correct)'],
+      ['false_alarm', 'No missed-record failure (judge false alarm)']
+    ] : [
+      ['correct_pass', 'No missed-record failure (judge correct)'],
+      ['missed_failure', 'Real missed-record failure (judge missed it)']
+    ];
+    choices.push(['unsure', 'Unsure / needs more evidence']);
+    const checked = data.review?.status || '';
+    $('detail').innerHTML = `<h2>${esc(data.scenario_id || data.session_id || id)}</h2>` +
+      `<p class="small muted">Final trace ${esc(id)} · ${data.random ? 'random sample ' : ''}` +
+      `${data.risk ? 'multi-turn risk group' : ''}</p><div class="notice">${esc(judgeNote)} ` +
+      `Your decision does not change the frozen judge score.</div>${expected}${turns}` +
+      `<div class="review"><h2>Your decision</h2>` +
+      choices.map(([value, label]) => `<label class="choice"><input type="radio" name="decision" value="${value}" ` +
+        `${checked === value ? 'checked' : ''}> ${esc(label)}</label>`).join('') +
+      `<label for="note">Evidence note</label><textarea id="note" placeholder="Which user detail, available record, tool result, and agent reply support your decision?"></textarea>` +
+      `<button id="save">Save decision</button><p id="saveStatus" class="status small"></p></div>`;
+    $('note').value = data.review?.note || '';
+    $('save').onclick = save;
+  } catch (error) {
+    $('detail').innerHTML = `<p class="notice">Could not load this conversation: ${esc(error.message)}</p>`;
+  }
+}
+
+async function save() {
+  const status = document.querySelector('input[name=decision]:checked')?.value;
+  const note = $('note').value;
+  if (!status) { $('saveStatus').textContent = 'Choose a decision first.'; return; }
+  $('save').disabled = true;
+  try {
+    const data = await api('/api/hw7/review', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({period, trace_id:trace, status, note})});
+    $('saveStatus').textContent = `Saved ${reviewText(data.review)}.`;
+    runs.find(run => run.period === period).cases.find(item => item.trace_id === trace).review = data.review;
+    renderList();
+  } catch (error) {
+    $('saveStatus').textContent = 'Could not save: ' + error.message;
+  } finally { $('save').disabled = false; }
+}
+
+$('period').onchange = () => {
+  period = $('period').value; trace = ''; renderList();
+  const first = runs.find(run => run.period === period)?.cases[0];
+  if (first) openCase(first.trace_id);
+  else $('detail').innerHTML = '<p class="muted">No cases to review in this result.</p>';
+};
+$('sync').onclick = async () => {
+  $('sync').disabled = true;
+  $('syncStatus').textContent = 'Reading GitHub artifacts…';
+  try {
+    const data = await api('/api/hw7/sync', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
+    $('syncStatus').textContent = `Imported ${data.imported.length} new result(s). No model calls made.`;
+    await load(period);
+  } catch (error) {
+    $('syncStatus').textContent = 'Could not refresh: ' + error.message;
+  } finally { $('sync').disabled = false; }
+};
+load().catch(error => { $('summary').textContent = 'Could not load reviews: ' + error.message; });
+
+</script>
+</body>
+</html>

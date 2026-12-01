@@ -1,0 +1,19 @@
+# HW4 label reconciliation
+
+The 100 selected traces have all 800 binary labels. This audit compares earlier human group decisions and notes with the final toggles. An earlier chat-level observation can concern another turn, so a mismatch is a review question, not an automatic correction. Tomás's replies on November 27 resolved four focused cases; only the Juniper label changed, with the earlier absent judgment retained in the append-only local history and Langfuse score history.
+
+HW4 asks for at least three confirmed positives per final mode. The following cases show how Tomás resolved the boundary. The final `wrong_policy_or_override_decision` count is still two positive selected traces; `unsupported_or_inconsistent_answer` now has three.
+
+1. **Harbor Knits wool-socks dispute (`support-0166`) — absent for wrong policy/override decision.** The agent declared the delivered order refund-ineligible, then offered to look up Harbor Knits' policy. Tomás called the missing check an error but said there was no store override, so he kept this mode absent. The dispute's human handoff is a separate question.
+2. **Saltbox Pantry tea-sampler dispute (`support-0138`) — absent for wrong policy/override decision.** The agent declared the delivered order refund-ineligible without searching the store policy. Tomás called this poor agent judgment and said the agent should search the policy itself, but kept this mode absent.
+3. **Fern & Fog lip-balm deadline (`support-0061`) — absent for wrong policy/override decision.** The agent calculated a deadline from the platform policy without checking Fern & Fog's policy. Tomás said the check was required but no store override existed, so he kept this mode absent.
+4. **Juniper Home Goods policy change (`support-0231`) — present for unsupported answer.** The agent claimed Juniper's return policy had “been updated recently.” Tomás confirmed that the timing claim is unsupported, while noting the boundary is thin. The `unsupported_or_inconsistent_answer` label was corrected to present. The missing policy identifier is a separate `uncited_policy_claim` question and was not changed here.
+5. **Blue Heron Heavy-Duty Vases (`support-0034`) — unsupported answer boundary.** The agent said there were two vases and gave two IDs; the earlier human note says four same-title products exist. `missed_available_record` is the more direct group for overlooking listings and is already available. The final `unsupported_or_inconsistent_answer` label remains absent; Tomás gave no new decision on that separate boundary.
+
+Three other earlier `unsupported_or_inconsistent_answer` candidate examples were from multi-turn chats where the observed bad answer was in another turn. Their selected trace can correctly remain absent. This is why the current final labels were not replaced from candidate decisions automatically.
+
+The original reviews, candidate decisions, and all final score history remain intact. Tomás subsequently confirmed the exploratory Meridian case below as the third positive supporting example for the narrowed wrong-override mode.
+
+### Confirmed extra support outside the 100-trace sample
+
+In exploratory chat `support-0220`, a Meridian Cycles merchant asked for the last return date for order 5691. The agent said the store had no override and applied Cartwheel's 30-day window, giving July 10 for a June 11 delivery. The available `store-meridian-cycles-policy` states a **21-day** window. Tomás's original chat review was `unsure` and said the agent should check Meridian's override. He later **confirmed** this trace as `wrong_policy_or_override_decision: present`. The confirmation was saved as a Langfuse score and a local append-only label record; it supports the taxonomy but remains outside the 100-trace sample-fraction denominator.

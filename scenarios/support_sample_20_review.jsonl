@@ -1,0 +1,20 @@
+{"scenario_id": "sample-0001", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0002", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0003", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0004", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0005", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0006", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0007", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0008", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0009", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0010", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0011", "decision": "revise", "reason": "the store owner would rarely name the store instead of saying \"my store\", i assume", "change": "make the first change have subtle wording where the agent has to pull more from context"}
+{"scenario_id": "sample-0012", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0013", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0014", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0015", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0016", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0017", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0018", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0019", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}
+{"scenario_id": "sample-0020", "decision": "accept", "reason": "Accepted as written after reviewing the user messages, source facts, and expected behavior.", "change": null}

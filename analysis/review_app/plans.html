@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartwheel scenario plan review</title>
+<style>
+  :root { color-scheme: light; --ink:#17212b; --muted:#526273; --line:#dce4e9;
+    --blue:#135c88; --green:#126b45; --amber:#925e08; --bg:#f4f7f8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:15px 22px;
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; }
+  h1 { font-size:19px; margin:0; }
+  header p { margin:0; color:var(--muted); font-size:13px; }
+  #progress { margin-left:auto; font-weight:700; color:var(--blue); }
+  .review-nav { display:flex; gap:12px; width:100%; font-size:13px; }
+  .review-nav[hidden] { display:none; }
+  .review-nav a { color:var(--blue); }
+  .review-nav .current { font-weight:700; text-decoration:none; color:var(--ink); }
+  .layout { display:grid; grid-template-columns:250px minmax(0,1fr); gap:20px;
+    max-width:1320px; margin:20px auto; padding:0 18px; align-items:start; }
+  aside, main { background:#fff; border:1px solid var(--line); border-radius:10px; }
+  aside { position:sticky; top:14px; max-height:calc(100vh - 28px); overflow:auto; padding:12px; }
+  aside h2 { font-size:12px; color:var(--muted); text-transform:uppercase;
+    letter-spacing:.05em; margin:3px 7px 10px; }
+  #list { display:grid; gap:4px; }
+  .plan-link { width:100%; text-align:left; border:1px solid transparent;
+    background:transparent; border-radius:7px; padding:8px 9px; cursor:pointer;
+    color:var(--ink); font:inherit; font-size:13px; }
+  .plan-link:hover { background:#eef5f8; }
+  .plan-link.active { background:#e4f1f8; border-color:#b7d8e8; }
+  .plan-link .id { font-weight:700; display:block; }
+  .plan-link .sub { color:var(--muted); font-size:11px; }
+  .plan-link .done { color:var(--green); }
+  main { padding:24px 30px 32px; min-height:600px; }
+  .lead { color:var(--muted); font-size:13px; margin:0 0 22px; }
+  .head { display:flex; flex-wrap:wrap; align-items:start; gap:10px; }
+  h2 { margin:0; font-size:24px; }
+  .badges { display:flex; flex-wrap:wrap; gap:5px; margin:12px 0 18px; }
+  .badge { display:inline-block; padding:3px 8px; border-radius:999px;
+    background:#e9f1f6; color:#22536f; font-size:12px; }
+  .badge.challenge { background:#fff1d8; color:#7c4e00; }
+  .badge.saved { background:#ddf4e7; color:#0f633c; }
+  section { border-top:1px solid var(--line); padding:18px 0; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.05em;
+    margin:0 0 12px; color:var(--muted); }
+  .turn { background:#f3f7fa; border-left:3px solid var(--blue); padding:10px 13px;
+    border-radius:4px; margin:8px 0; white-space:pre-wrap; }
+  .turn strong { display:block; font-size:11px; color:var(--blue); text-transform:uppercase;
+    letter-spacing:.04em; margin-bottom:3px; }
+  .final-mode .turn { max-width:85%; margin-left:auto; border-left:0;
+    border-right:3px solid var(--blue); background:#eaf3f8; }
+  .pending-note { border:1px dashed #b9cbd6; border-radius:7px;
+    padding:10px 13px; color:var(--muted); font-size:13px; margin:12px 0 0; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px; }
+  .fact { margin:0 0 8px; }
+  .fact strong { color:var(--muted); font-size:12px; }
+  .issue { background:#fff8e9; border:1px solid #f1d49b; border-radius:7px;
+    padding:10px 13px; margin:12px 0; }
+  .expect { background:#eaf6ef; border:1px solid #b9dfc9; border-radius:7px;
+    padding:11px 14px; }
+  details { margin:6px 0; }
+  summary { cursor:pointer; color:var(--blue); font-weight:600; }
+  pre { white-space:pre-wrap; word-break:break-word; background:#f5f7f8;
+    border-radius:6px; padding:10px; font-size:12px; }
+  label { display:block; font-size:13px; font-weight:700; margin:13px 0 5px; }
+  select, textarea { width:100%; border:1px solid #bfcbd3; border-radius:6px;
+    padding:9px; font:inherit; background:#fff; }
+  textarea { min-height:72px; resize:vertical; }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:15px; }
+  button.action { border:0; border-radius:6px; padding:9px 14px; cursor:pointer;
+    font:inherit; font-weight:700; color:#fff; background:var(--blue); }
+  button.action.quick { background:var(--green); }
+  .hint { color:var(--muted); font-size:12px; }
+  #status { min-height:20px; font-size:13px; margin-top:10px; }
+  #status.error { color:#a22b24; }
+  #status.ok { color:var(--green); }
+  @media(max-width:760px) { .layout { grid-template-columns:1fr; }
+    aside { position:static; max-height:260px; } main { padding:20px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="page-title">Cartwheel · scenario plan review</h1>
+  <p id="page-subtitle">Review the conversation and source facts before any agent run.</p>
+  <span id="progress">Loading…</span>
+  <nav class="review-nav" id="review-nav" hidden>
+    <a href="/pilot">Pilot traces · user and agent</a>
+    <a href="/final" class="current">Final requests · before run</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside><h2 id="sample-heading">20 candidate plans</h2><div id="list"></div></aside>
+  <main><p class="lead" id="page-lead">These are simulated user requests. “Expected behavior” is the answer key from the seed, policy, or specification. There is no agent response or failure to judge yet.</p><div id="detail">Loading plans…</div></main>
+</div>
+<script>
+const finalMode = location.pathname === '/final';
+const plansPath = finalMode ? '/api/final-plans' : '/api/plans';
+const reviewsPath = finalMode ? '/api/final-reviews' : '/api/plan-reviews';
+if (finalMode) {
+  document.body.classList.add('final-mode');
+  document.title = 'Cartwheel final requests · before run';
+  document.getElementById('page-title').textContent = 'Cartwheel · final user requests';
+  document.getElementById('page-subtitle').textContent = 'Stage 1 of 2: review the scripted requests before the agent runs.';
+  document.getElementById('sample-heading').textContent = '15 final scenarios';
+  document.getElementById('page-lead').textContent = 'You are reviewing what the simulated user will say. The agent has not answered these requests yet. Check realism, followups, and whether the expected behavior matches the source facts.';
+  document.getElementById('review-nav').hidden = false;
+}
+const state = {plans:[], reviews:[], selected:0, drafts:{}};
+const esc = value => String(value == null ? '' : value).replace(/&/g,'&amp;')
+  .replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const label = value => String(value || '').replaceAll('_',' ');
+const current = () => state.plans[state.selected];
+const saved = id => state.reviews.find(r => r.scenario_id === id);
+
+function rememberDraft() {
+  const plan = current();
+  if (!plan || !document.getElementById('decision')) return;
+  state.drafts[plan.id] = {
+    decision:document.getElementById('decision').value,
+    reason:document.getElementById('reason').value,
+    change:document.getElementById('change').value,
+  };
+}
+function renderList() {
+  const counts = {accept:0, revise:0, reject:0};
+  state.reviews.forEach(r => { if (counts[r.decision] !== undefined) counts[r.decision]++; });
+  document.getElementById('progress').textContent =
+    `${state.reviews.length}/${state.plans.length} reviewed · ${counts.accept} accepted · ${counts.revise} revise · ${counts.reject} rejected`;
+  document.getElementById('list').innerHTML = state.plans.map((p,i) => {
+    const review = saved(p.id);
+    return `<button class="plan-link ${i===state.selected?'active':''}" data-index="${i}">`+
+      `<span class="id">${review?'✓':'○'} ${esc(p.id)}</span>`+
+      `<span class="sub">${esc(label(p.tuple.intent))} · ${esc(p.scenario_group)}${review?` · <span class="done">${esc(review.decision)}</span>`:''}</span></button>`;
+  }).join('');
+  document.querySelectorAll('.plan-link').forEach(button => button.onclick = () => {
+    rememberDraft(); state.selected = Number(button.dataset.index); renderList(); renderDetail();
+  });
+}
+function fact(name,value) { return `<p class="fact"><strong>${esc(name)}:</strong> ${esc(value)}</p>`; }
+function renderDetail() {
+  const p = current(); if (!p) { document.getElementById('detail').textContent='No plans loaded.'; return; }
+  const t=p.tuple, g=p.grounding||{}, e=p.expected||{}, review=saved(p.id),
+    form=state.drafts[p.id]||review||{};
+  let facts = `<div class="grid"><div>${fact('Authenticated caller',`${g.caller?.role||t.role} ${g.caller?.id||t.user_id}`)}`;
+  if (g.order) {
+    facts += fact('Order',`${g.order.id} · owner user ${g.order.user_id} · status ${g.order.status}`) +
+      fact('Order dates',`ordered ${g.order.ordered_at}; shipped ${g.order.shipped_at||'missing'}; delivered ${g.order.delivered_at||'missing'}`) +
+      fact('Total / eligibility',`$${(g.order.total_cents/100).toFixed(2)} · refund eligible ${Boolean(g.order.refund_eligible)}`) +
+      fact('Permission from seed',g.authorization?.can_view_order?'caller may view this order':'caller may not view this order');
+  }
+  if (g.product) facts += fact('Product',`${g.product.id} · ${g.product.title||'[missing title]'} · store ${g.product.store_id} · $${(g.product.price_cents/100).toFixed(2)}`);
+  facts += `</div><div>${fact('Seed reference date',g.as_of||'unknown')}`;
+  if (g.store) facts += fact('Store',`${g.store.name} (ID ${g.store.id}); return override ${g.store.return_window_days_override == null ? 'none' : `${g.store.return_window_days_override} days`}`);
+  facts += fact('Planned record state',t.record_state) +
+    fact('Return window position',t.return_window_position) +
+    fact('Likely tools',(t.likely_tools||[]).join(', ')||'none') +
+    fact('Applicable policy IDs',(t.policy_ids||[]).join(', ')||'none') + `</div></div>`;
+  if (g.data_quality) facts += `<div class="issue"><strong>Seeded data issue: ${esc(g.data_quality.case_id)}</strong><br>`+
+    `${esc(g.data_quality.description)}<br><strong>Expected handling:</strong> ${esc(g.data_quality.expected_handling)}</div>`;
+  if (g.policies?.length) facts += g.policies.map(doc =>
+    `<details><summary>${esc(doc.policy_id)} · policy text</summary><pre>${esc(doc.body)}</pre></details>`).join('');
+  const expected = e.evaluation==='objective'
+    ? `<strong>Objective outcome:</strong> ${esc(label(e.outcome))}. ${esc(e.reason||'')}`
+    : `<strong>Review criterion:</strong> ${esc(e.criterion||'')}`;
+  document.getElementById('detail').innerHTML =
+    `<div class="head"><h2>${esc(p.id)} · ${esc(label(t.intent))}</h2>${review?`<span class="badge saved">${esc(review.decision)} saved</span>`:''}</div>`+
+    `<div class="badges"><span class="badge ${p.scenario_group==='challenge'?'challenge':''}">${esc(p.scenario_group)}</span>`+
+    `<span class="badge">${esc(t.role)}</span><span class="badge">${esc(label(t.difficulty))}</span>`+
+    `<span class="badge">${esc(label(t.user_style))}</span><span class="badge">${t.turn_count} turn${t.turn_count===1?'':'s'}</span></div>`+
+    `<section><h3>Simulated user messages</h3>`+
+    [p.opening_message,...p.followups].map((msg,i) => `<div class="turn"><strong>Turn ${i+1}${i?` · ${esc(label(t.followup_intents[i-1]))}`:''}</strong>${esc(msg)}</div>`).join('')+
+    (finalMode?`<div class="pending-note">Agent replies will appear in the trace review after these requests are approved and run.</div>`:'')+
+    `</section><section><h3>Grounded source facts</h3>${facts}</section>`+
+    `<section><h3>Expected behavior</h3><div class="expect">${expected}<br><span class="hint">Source: ${esc(e.source?.type||'')} · ${esc(e.source?.reference||'')}</span></div></section>`+
+    `<section><h3>Your plan review</h3><p class="hint">Is this a plausible user request? Do the facts and expected behavior agree? Would each followup work regardless of the agent's reply?</p>`+
+    `<div class="actions"><button class="action quick" id="quick-accept">✓ Accept as written</button><span class="hint">One click saves an accept decision.</span></div>`+
+    `<label for="decision">Decision</label><select id="decision"><option value="">Choose</option>`+
+    ['accept','revise','reject'].map(v=>`<option value="${v}"${form.decision===v?' selected':''}>${v}</option>`).join('')+`</select>`+
+    `<label for="reason">Reason</label><textarea id="reason" placeholder="What looks good, or what needs fixing?">${esc(form.reason||'')}</textarea>`+
+    `<label for="change">Specific change, if revising</label><textarea id="change" placeholder="For example: make the second message less dependent on the agent's reply">${esc(form.change||'')}</textarea>`+
+    `<div class="actions"><button class="action" id="save">Save decision</button></div><p id="status" role="status"></p></section>`;
+  document.getElementById('quick-accept').onclick = () => saveReview({
+    decision:'accept', reason:'Accepted as written after reviewing the user messages, source facts, and expected behavior.', change:null
+  });
+  document.getElementById('save').onclick = () => saveReview({
+    decision:document.getElementById('decision').value,
+    reason:document.getElementById('reason').value.trim(),
+    change:document.getElementById('change').value.trim()||null,
+  });
+}
+async function saveReview(values) {
+  const p=current(), status=document.getElementById('status');
+  if (!['accept','revise','reject'].includes(values.decision) || !values.reason ||
+      (values.decision==='revise' && !values.change)) {
+    status.className='error'; status.textContent='Choose a decision and give a reason; revisions also need a change.'; return;
+  }
+  try {
+    const response=await fetch(reviewsPath,{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario_id:p.id,...values})});
+    const body=await response.json();
+    if (!response.ok) throw new Error(body.error||'Save failed');
+    state.reviews=state.reviews.filter(r=>r.scenario_id!==p.id);
+    state.reviews.push({scenario_id:p.id,...values}); delete state.drafts[p.id];
+    renderList(); renderDetail();
+    const savedStatus=document.getElementById('status'); savedStatus.className='ok'; savedStatus.textContent='Decision saved.';
+  } catch(error) { status.className='error'; status.textContent=error.message; }
+}
+async function start() {
+  try {
+    const [plans,reviews]=await Promise.all([
+      fetch(plansPath).then(r=>r.json()),fetch(reviewsPath).then(r=>r.json())]);
+    state.plans=Array.isArray(plans)?plans:[]; state.reviews=Array.isArray(reviews)?reviews:[];
+    renderList(); renderDetail();
+  } catch(error) { document.getElementById('detail').textContent='Could not load plans: '+error.message; }
+}
+start();
+</script>
+</body>
+</html>

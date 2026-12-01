@@ -1,0 +1,34 @@
+{
+  "judge_id": "missed_available_record-v4",
+  "model": "openrouter/openai/gpt-4o-mini",
+  "prompt_path": "analysis/prompts/missed_available_record-v4.txt",
+  "split": "test",
+  "tpr": 0.7222,
+  "tnr": 1.0,
+  "tpr_interval": [
+    0.5601,
+    0.8415
+  ],
+  "tnr_interval": [
+    0.7575,
+    1.0
+  ],
+  "agreement": 0.7917,
+  "tp": 26,
+  "fn": 10,
+  "tn": 12,
+  "fp": 0,
+  "n": 48,
+  "disagreements": [
+    "1995552f63cd719eb0b14bbac07fa4e3",
+    "209174788719a77ad3fad0864772f301",
+    "20fc112f53ab04529815370f96f59d1e",
+    "232ba22ca87bc12a6249fa65d8d9fff4",
+    "2fc160ec7c7660eb22d596f60074dcf5",
+    "53823773dceff3e11f468b62fd5f86d6",
+    "77021f92fbf44313468848a512b117f7",
+    "7ca8b870e855e40465608181c2c8999f",
+    "c2ed42665b88d2acddf00e29c8041810",
+    "fa7421a7f7452c162052ee03beebd4fe"
+  ]
+}

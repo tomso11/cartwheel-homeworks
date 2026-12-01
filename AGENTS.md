@@ -2,6 +2,11 @@
 
 Cartwheel is the support agent used throughout "Evaluating and Improving AI Agents." Students complete the starter code and use the same repository for later evaluation exercises.
 
+## Response preference
+
+- End each project response with a short `Recap:` of what has been done and the current objective, followed by a `Next step:` stating the immediate action. Keep `Next step:` last.
+- In homework walkthroughs and progress updates, distinguish requirements from suggestions. Put homework-required work under `Asked by homework` and explain the step and why the assignment asks for it. Label any additional approach or choice as `My suggestion` and explain why it was chosen. Do not present a suggestion as an assignment requirement.
+
 ## Find the relevant instructions
 
 - Read [README.md](README.md) for setup and commands. Run commands from the repository root.

@@ -1,0 +1,117 @@
+{
+  "case_id": "e-004",
+  "model": "openrouter/mistralai/ministral-3b-2512",
+  "trial_order": "per-trial result.json started_at order",
+  "trials": [
+    {
+      "trial_name": "e-004__nXUNb7Y",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-004__XMs84gC",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-004__25mH3X9",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-004__pykoJAu",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-004__mHQfbcy",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-004__ZN6xytW",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-004__RBFq8Wq",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-004__2oto8Lx",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-004__AuWsHCc",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-004__BWzi3yj",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-004__pSWyyWM",
+      "passed": 1
+    },
+    {
+      "trial_name": "e-004__xnCnw7Z",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-004__xY7NEZj",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-004__CwUHMEP",
+      "passed": 0
+    },
+    {
+      "trial_name": "e-004__sisMRz7",
+      "passed": 1
+    }
+  ],
+  "rewards": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "n": 15,
+  "successes": 5,
+  "comparisons": [
+    {
+      "n": 5,
+      "successes": 1,
+      "pass_at_k": {
+        "1": 0.19999999999999996,
+        "3": 0.6,
+        "5": 1.0
+      }
+    },
+    {
+      "n": 10,
+      "successes": 3,
+      "pass_at_k": {
+        "1": 0.30000000000000004,
+        "3": 0.7083333333333333,
+        "5": 0.9166666666666666
+      }
+    },
+    {
+      "n": 15,
+      "successes": 5,
+      "pass_at_k": {
+        "1": 0.33333333333333337,
+        "3": 0.7362637362637363,
+        "5": 0.916083916083916,
+        "10": 0.9996669996669997,
+        "15": 1.0
+      }
+    }
+  ]
+}

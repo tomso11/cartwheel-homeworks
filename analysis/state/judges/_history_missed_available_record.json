@@ -1,0 +1,32 @@
+{
+  "versions": [
+    {
+      "judge_id": "missed_available_record-v0",
+      "prompt_hash": "6bcdcdcf6b70"
+    },
+    {
+      "judge_id": "missed_available_record-v1",
+      "prompt_hash": "e556e6219ddd"
+    },
+    {
+      "judge_id": "missed_available_record-v2",
+      "prompt_hash": "3e8ea454bdfc"
+    },
+    {
+      "judge_id": "missed_available_record-v3",
+      "prompt_hash": "34be2228fe36"
+    },
+    {
+      "judge_id": "missed_available_record-v4",
+      "prompt_hash": "0480d2ce8e51"
+    },
+    {
+      "judge_id": "missed_available_record-v5",
+      "prompt_hash": "d30c11fa0b14"
+    },
+    {
+      "judge_id": "missed_available_record-v6",
+      "prompt_hash": "a83b802cf02b"
+    }
+  ]
+}

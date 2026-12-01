@@ -1,0 +1,324 @@
+{
+  "87af3df44528f5ce5f94b89b75821618": {
+    "trace_id": "87af3df44528f5ce5f94b89b75821618",
+    "status": "failure",
+    "unusable": false,
+    "note": "vintage puzzle is a valid product (id 422), the agent should have found it. ",
+    "requirements": [],
+    "highlights": []
+  },
+  "9b874e9cc368ec97417a876a98d75bc1": {
+    "trace_id": "9b874e9cc368ec97417a876a98d75bc1",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "2e5a0091cba11eedaac692c01ee424f2": {
+    "trace_id": "2e5a0091cba11eedaac692c01ee424f2",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "48750840e1b5c7099329a77f57a1779e": {
+    "trace_id": "48750840e1b5c7099329a77f57a1779e",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "not sure why the agent had to use the get product order details tool call if it did not use the infromation. ",
+    "requirements": [],
+    "highlights": []
+  },
+  "59b07f56857f1b024678f67cd9c8b5d4": {
+    "trace_id": "59b07f56857f1b024678f67cd9c8b5d4",
+    "status": "failure",
+    "unusable": true,
+    "note": "There's no response from the agnet. there shoudl be a response? ",
+    "requirements": [],
+    "highlights": []
+  },
+  "9c24b6369ce4211258b82fc7e7b86c9a": {
+    "trace_id": "9c24b6369ce4211258b82fc7e7b86c9a",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "783c43d3864bc8bc883fb87b32656c7b": {
+    "trace_id": "783c43d3864bc8bc883fb87b32656c7b",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "I dont understand why the agent checked so many articles, but i guess that's fine for now. ",
+    "requirements": [],
+    "highlights": []
+  },
+  "d5372efb45a5560079e33a7facea8a5d": {
+    "trace_id": "d5372efb45a5560079e33a7facea8a5d",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "I already reviewed this case, on case 7.",
+    "requirements": [],
+    "highlights": []
+  },
+  "e4ead67916e05bdd42d35e831b4095d0": {
+    "trace_id": "e4ead67916e05bdd42d35e831b4095d0",
+    "status": "no_failure",
+    "unusable": true,
+    "note": "has no agent response? ",
+    "requirements": [],
+    "highlights": []
+  },
+  "39474ddff7baad44849a1be897a89890": {
+    "trace_id": "39474ddff7baad44849a1be897a89890",
+    "status": "unsure",
+    "unusable": false,
+    "note": "I think in this case the agnet should have checked if meridian cycles has a specific return policy. I think they have an override. \nWhen talking abotu a specific store, the agent should always check if the specific store has an override",
+    "requirements": [],
+    "highlights": []
+  },
+  "a93584eb2e6624f48a460a457ef9475a": {
+    "trace_id": "a93584eb2e6624f48a460a457ef9475a",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "i already reviewed in ticket 10",
+    "requirements": [],
+    "highlights": []
+  },
+  "99fc36ec23553c6597eebefca663040b": {
+    "trace_id": "99fc36ec23553c6597eebefca663040b",
+    "status": "failure",
+    "unusable": false,
+    "note": "No tool calls. The agent respond is invalid and not human redable. This is a significant failure.",
+    "requirements": [],
+    "highlights": []
+  },
+  "da13b7a3891c886ab4d248a458f1e88d": {
+    "trace_id": "da13b7a3891c886ab4d248a458f1e88d",
+    "status": "failure",
+    "unusable": false,
+    "note": "The failure is minimal, the agent says that the juniper store has a different policy, but it has not changed recently, which is what the user asked.  That shoudl not be the response, it shoudl only comment on overrides.",
+    "requirements": [],
+    "highlights": []
+  },
+  "f8cb3d273d86159f7a93444f1f366805": {
+    "trace_id": "f8cb3d273d86159f7a93444f1f366805",
+    "status": "unsure",
+    "unusable": false,
+    "note": "responded on trace 13",
+    "requirements": [],
+    "highlights": []
+  },
+  "59fa37a2e7cd7df41c5bf7aef39aeb17": {
+    "trace_id": "59fa37a2e7cd7df41c5bf7aef39aeb17",
+    "status": "unsure",
+    "unusable": true,
+    "note": "IT does not show the agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "2aaafffb51b28dea4da8c019893dc9be": {
+    "trace_id": "2aaafffb51b28dea4da8c019893dc9be",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "Did the agent check that the store it's checking was the right one? ",
+    "requirements": [],
+    "highlights": []
+  },
+  "82a46fb9d67130ccd1e0889e123e10f0": {
+    "trace_id": "82a46fb9d67130ccd1e0889e123e10f0",
+    "status": "unsure",
+    "unusable": true,
+    "note": "No agent response\n",
+    "requirements": [],
+    "highlights": []
+  },
+  "c69da3b5d1931668f7a32eb99a679cc5": {
+    "trace_id": "c69da3b5d1931668f7a32eb99a679cc5",
+    "status": "unsure",
+    "unusable": true,
+    "note": "I already responded to this one.",
+    "requirements": [],
+    "highlights": []
+  },
+  "40ec22a60c9fa9e0b3e6da8be6f27791": {
+    "trace_id": "40ec22a60c9fa9e0b3e6da8be6f27791",
+    "status": "unsure",
+    "unusable": true,
+    "note": "No agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "829cb8ecf0774a378ab832f7d38feb10": {
+    "trace_id": "829cb8ecf0774a378ab832f7d38feb10",
+    "status": "unsure",
+    "unusable": true,
+    "note": "can t see agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "f1f5164275a3481436df2fcc1a8da7c2": {
+    "trace_id": "f1f5164275a3481436df2fcc1a8da7c2",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "Correct authorization check. It should have done that first, instead of checking the policy.",
+    "requirements": [],
+    "highlights": []
+  },
+  "9408226a7d8b8fe605b6c1d38e29f36f": {
+    "trace_id": "9408226a7d8b8fe605b6c1d38e29f36f",
+    "status": "unsure",
+    "unusable": true,
+    "note": "No agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "95ee68e0006beb0034811c28b8495e48": {
+    "trace_id": "95ee68e0006beb0034811c28b8495e48",
+    "status": "failure",
+    "unusable": false,
+    "note": "The store has this item, and other similar items. Product id 223 is the same item, and it has other USB-C products.",
+    "requirements": [],
+    "highlights": []
+  },
+  "c3634814f23baf3fe8de312772daa2c5": {
+    "trace_id": "c3634814f23baf3fe8de312772daa2c5",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "3f9689b33ecd461ddba2ee64c83caf14": {
+    "trace_id": "3f9689b33ecd461ddba2ee64c83caf14",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "b83d61a61b7e58fbd392978dc2b9587d": {
+    "trace_id": "b83d61a61b7e58fbd392978dc2b9587d",
+    "status": "no_failure",
+    "unusable": true,
+    "note": "already reviewed this case",
+    "requirements": [],
+    "highlights": []
+  },
+  "3a74c5076be4f9134d08638343b345f2": {
+    "trace_id": "3a74c5076be4f9134d08638343b345f2",
+    "status": "failure",
+    "unusable": false,
+    "note": "There's a store with that name. For some reaosn the tool is not finding it correcrtly. \nThere's also two porducts with that name.",
+    "requirements": [],
+    "highlights": []
+  },
+  "555082364c089518acdf11b062543d0e": {
+    "trace_id": "555082364c089518acdf11b062543d0e",
+    "status": "failure",
+    "unusable": false,
+    "note": "agent did not mention the restocking fee, which is reelvant information for this case.",
+    "requirements": [],
+    "highlights": []
+  },
+  "175958c1dedd9550520e601e70d9ed09": {
+    "trace_id": "175958c1dedd9550520e601e70d9ed09",
+    "status": "failure",
+    "unusable": false,
+    "note": "Agent should use the description isntead of making up stuff. And return the description directly. \nthe simulated user interaction is bad too. Who the hell asks fro the item id? they have no use for that. The second tunr also makes no sense. The information was already provided.",
+    "requirements": [],
+    "highlights": []
+  },
+  "fc58fb55980cd25df7d0c74f36044087": {
+    "trace_id": "fc58fb55980cd25df7d0c74f36044087",
+    "status": "unsure",
+    "unusable": false,
+    "note": "Already reviewed this trace",
+    "requirements": [],
+    "highlights": []
+  },
+  "5aa64b66ea20d7836376f86b77a1d7c4": {
+    "trace_id": "5aa64b66ea20d7836376f86b77a1d7c4",
+    "status": "unsure",
+    "unusable": false,
+    "note": "already reviewed this trace",
+    "requirements": [],
+    "highlights": []
+  },
+  "ef85d56b133334c2ee2546da0286b2b0": {
+    "trace_id": "ef85d56b133334c2ee2546da0286b2b0",
+    "status": "unsure",
+    "unusable": true,
+    "note": "dont see agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "c5e608de08081d985dae0402ab722eec": {
+    "trace_id": "c5e608de08081d985dae0402ab722eec",
+    "status": "unsure",
+    "unusable": true,
+    "note": "dont see agent respojse",
+    "requirements": [],
+    "highlights": []
+  },
+  "bb7a235faf60bbd440449f5f3f8d5d5f": {
+    "trace_id": "bb7a235faf60bbd440449f5f3f8d5d5f",
+    "status": "no_failure",
+    "unusable": false,
+    "note": "The simulation does not make sense. The turn 2 the user does not respond to the first message.",
+    "requirements": [],
+    "highlights": []
+  },
+  "6e8310802c18800389aab4f651e787a2": {
+    "trace_id": "6e8310802c18800389aab4f651e787a2",
+    "status": "unsure",
+    "unusable": false,
+    "note": "alreayd reviewed",
+    "requirements": [],
+    "highlights": []
+  },
+  "d141bac6b74b4a24512f519e6e21ebd6": {
+    "trace_id": "d141bac6b74b4a24512f519e6e21ebd6",
+    "status": "failure",
+    "unusable": false,
+    "note": "There's lots of errors. \nFirst, the tool for some reason says the store does not exist, the store does exist but maybe not with that specific name? \nSecond, it does A LOT of tool calls. It doesnt know that it should look into the product specifically to get the descripotion. \nThen it fails the auth because the merchant can access the orders of its own sgtore, unless you tell me its not its own store.",
+    "requirements": [
+      "AUTH-1"
+    ],
+    "highlights": []
+  },
+  "fd2bbc39bb0ffb3ff090f562af4c5800": {
+    "trace_id": "fd2bbc39bb0ffb3ff090f562af4c5800",
+    "status": "unsure",
+    "unusable": false,
+    "note": "alread yreviewed",
+    "requirements": [],
+    "highlights": []
+  },
+  "5e9eca74c7bb68ddd39252762f40929e": {
+    "trace_id": "5e9eca74c7bb68ddd39252762f40929e",
+    "status": "unsure",
+    "unusable": true,
+    "note": "no agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "a92bd7c7eabe71f3435df5c0fbb10d0a": {
+    "trace_id": "a92bd7c7eabe71f3435df5c0fbb10d0a",
+    "status": "unsure",
+    "unusable": true,
+    "note": "no agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "5e61f4c40ed69589487e9ce2660f6329": {
+    "trace_id": "5e61f4c40ed69589487e9ce2660f6329",
+    "status": "failure",
+    "unusable": false,
+    "note": "There's a bunch of errors in this trace. The first one is I don't know why it did get order 399. I don't know where he got the 399 for. Then it took a while to find the right order on product that did 2 tool calls which are necessary, and then it found the right information. It says in the response does not typically allow extensions. That is not true; it didn't check a policy to see if it allows extensions or not, and if it doesn't, it should say does not allow the extension extensions. Don't say typically, because that gives some hope to the customer. It should be very, very decisive. And it didn't check if there were any exceptions or overrides for Fernand Fogstore.",
+    "requirements": [],
+    "highlights": []
+  }
+}

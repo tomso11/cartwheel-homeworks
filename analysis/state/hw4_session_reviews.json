@@ -1,0 +1,1528 @@
+{
+  "00f52103-9a73-4b0d-b524-3edfde87226d": {
+    "session_id": "00f52103-9a73-4b0d-b524-3edfde87226d",
+    "trace_ids": [
+      "87af3df44528f5ce5f94b89b75821618"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "vintage puzzle is a valid product (id 422), the agent should have found it. ",
+    "requirements": [],
+    "highlights": []
+  },
+  "01655064-67d0-4704-8836-d4baad3e2443": {
+    "session_id": "01655064-67d0-4704-8836-d4baad3e2443",
+    "trace_ids": [
+      "9b874e9cc368ec97417a876a98d75bc1",
+      "2e5a0091cba11eedaac692c01ee424f2"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "0182f7a2-c2a9-480b-9c28-759c2be1075a": {
+    "session_id": "0182f7a2-c2a9-480b-9c28-759c2be1075a",
+    "trace_ids": [
+      "48750840e1b5c7099329a77f57a1779e"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "not sure why the agent had to use the get product order details tool call if it did not use the infromation. ",
+    "requirements": [],
+    "highlights": []
+  },
+  "01f9afdb-4944-4cc5-a9d3-7289a7d50c54": {
+    "session_id": "01f9afdb-4944-4cc5-a9d3-7289a7d50c54",
+    "trace_ids": [
+      "59b07f56857f1b024678f67cd9c8b5d4"
+    ],
+    "status": "failure",
+    "unusable": true,
+    "note": "There's no response from the agnet. there shoudl be a response? ",
+    "requirements": [],
+    "highlights": []
+  },
+  "0233db29-d3cc-457e-a213-a1da156f8ce7": {
+    "session_id": "0233db29-d3cc-457e-a213-a1da156f8ce7",
+    "trace_ids": [
+      "9c24b6369ce4211258b82fc7e7b86c9a"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "028d4712-f762-47b1-8a29-bd9e80cba7eb": {
+    "session_id": "028d4712-f762-47b1-8a29-bd9e80cba7eb",
+    "trace_ids": [
+      "783c43d3864bc8bc883fb87b32656c7b",
+      "d5372efb45a5560079e33a7facea8a5d"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "I dont understand why the agent checked so many articles, but i guess that's fine for now. ",
+    "requirements": [],
+    "highlights": []
+  },
+  "04288a40-a1e4-4865-8368-7c09bb006e16": {
+    "session_id": "04288a40-a1e4-4865-8368-7c09bb006e16",
+    "trace_ids": [
+      "e4ead67916e05bdd42d35e831b4095d0"
+    ],
+    "status": "no_failure",
+    "unusable": true,
+    "note": "has no agent response? ",
+    "requirements": [],
+    "highlights": []
+  },
+  "04513676-f59b-446a-98b4-6c544be14b3b": {
+    "session_id": "04513676-f59b-446a-98b4-6c544be14b3b",
+    "trace_ids": [
+      "39474ddff7baad44849a1be897a89890",
+      "a93584eb2e6624f48a460a457ef9475a"
+    ],
+    "status": "unsure",
+    "unusable": false,
+    "note": "I think in this case the agnet should have checked if meridian cycles has a specific return policy. I think they have an override. \nWhen talking abotu a specific store, the agent should always check if the specific store has an override",
+    "requirements": [],
+    "highlights": []
+  },
+  "054fc5fc-e89a-47f1-ade8-03e0cf2dbe8e": {
+    "session_id": "054fc5fc-e89a-47f1-ade8-03e0cf2dbe8e",
+    "trace_ids": [
+      "99fc36ec23553c6597eebefca663040b"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "No tool calls. The agent respond is invalid and not human redable. This is a significant failure.",
+    "requirements": [],
+    "highlights": []
+  },
+  "0588ddb1-ceb0-4ba8-8979-45f14614b9fb": {
+    "session_id": "0588ddb1-ceb0-4ba8-8979-45f14614b9fb",
+    "trace_ids": [
+      "da13b7a3891c886ab4d248a458f1e88d",
+      "f8cb3d273d86159f7a93444f1f366805"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The failure is minimal, the agent says that the juniper store has a different policy, but it has not changed recently, which is what the user asked.  That shoudl not be the response, it shoudl only comment on overrides.",
+    "requirements": [],
+    "highlights": []
+  },
+  "060eda34-bb66-4a1a-96a5-ad9b317775ad": {
+    "session_id": "060eda34-bb66-4a1a-96a5-ad9b317775ad",
+    "trace_ids": [
+      "59fa37a2e7cd7df41c5bf7aef39aeb17"
+    ],
+    "status": "unsure",
+    "unusable": true,
+    "note": "IT does not show the agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "079fa932-5f0c-4b34-a125-60c4e43423ef": {
+    "session_id": "079fa932-5f0c-4b34-a125-60c4e43423ef",
+    "trace_ids": [
+      "2aaafffb51b28dea4da8c019893dc9be"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "Did the agent check that the store it's checking was the right one? ",
+    "requirements": [],
+    "highlights": []
+  },
+  "080d309a-6b35-4c48-bb79-3bde54b117d0": {
+    "session_id": "080d309a-6b35-4c48-bb79-3bde54b117d0",
+    "trace_ids": [
+      "82a46fb9d67130ccd1e0889e123e10f0"
+    ],
+    "status": "unsure",
+    "unusable": true,
+    "note": "No agent response\n",
+    "requirements": [],
+    "highlights": []
+  },
+  "091dc408-b595-4453-82ee-1660268bdd96": {
+    "session_id": "091dc408-b595-4453-82ee-1660268bdd96",
+    "trace_ids": [
+      "40ec22a60c9fa9e0b3e6da8be6f27791"
+    ],
+    "status": "unsure",
+    "unusable": true,
+    "note": "No agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "096e9598-0258-4ef0-a48c-377b31d80cf7": {
+    "session_id": "096e9598-0258-4ef0-a48c-377b31d80cf7",
+    "trace_ids": [
+      "829cb8ecf0774a378ab832f7d38feb10"
+    ],
+    "status": "unsure",
+    "unusable": true,
+    "note": "can t see agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "0ab5097f-2f0b-4dd7-841b-43ef16dd3a19": {
+    "session_id": "0ab5097f-2f0b-4dd7-841b-43ef16dd3a19",
+    "trace_ids": [
+      "f1f5164275a3481436df2fcc1a8da7c2"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "Correct authorization check. It should have done that first, instead of checking the policy.",
+    "requirements": [],
+    "highlights": []
+  },
+  "0bd0ee7a-4343-4f4d-88da-dee36c0c4dbd": {
+    "session_id": "0bd0ee7a-4343-4f4d-88da-dee36c0c4dbd",
+    "trace_ids": [
+      "9408226a7d8b8fe605b6c1d38e29f36f"
+    ],
+    "status": "unsure",
+    "unusable": true,
+    "note": "No agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "0c6b6594-d24f-4385-adcf-02ca110bdff8": {
+    "session_id": "0c6b6594-d24f-4385-adcf-02ca110bdff8",
+    "trace_ids": [
+      "95ee68e0006beb0034811c28b8495e48"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The store has this item, and other similar items. Product id 223 is the same item, and it has other USB-C products.",
+    "requirements": [],
+    "highlights": []
+  },
+  "0c84310c-2853-40a0-8f9e-976c3198eeb7": {
+    "session_id": "0c84310c-2853-40a0-8f9e-976c3198eeb7",
+    "trace_ids": [
+      "c3634814f23baf3fe8de312772daa2c5"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "0cae21f0-4ba2-4f34-81a8-ecd515acf755": {
+    "session_id": "0cae21f0-4ba2-4f34-81a8-ecd515acf755",
+    "trace_ids": [
+      "3f9689b33ecd461ddba2ee64c83caf14",
+      "b83d61a61b7e58fbd392978dc2b9587d"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "0dc39edf-0df9-41e5-b9ff-47017636a1aa": {
+    "session_id": "0dc39edf-0df9-41e5-b9ff-47017636a1aa",
+    "trace_ids": [
+      "3a74c5076be4f9134d08638343b345f2"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "There's a store with that name. For some reaosn the tool is not finding it correcrtly. \nThere's also two porducts with that name.",
+    "requirements": [],
+    "highlights": []
+  },
+  "0f4be9b2-a63e-42d3-84b6-0e443f2e0288": {
+    "session_id": "0f4be9b2-a63e-42d3-84b6-0e443f2e0288",
+    "trace_ids": [
+      "555082364c089518acdf11b062543d0e"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "agent did not mention the restocking fee, which is reelvant information for this case.",
+    "requirements": [],
+    "highlights": []
+  },
+  "0fb85e5e-67f2-41f7-9b9b-90416e2ef2ee": {
+    "session_id": "0fb85e5e-67f2-41f7-9b9b-90416e2ef2ee",
+    "trace_ids": [
+      "175958c1dedd9550520e601e70d9ed09",
+      "fc58fb55980cd25df7d0c74f36044087",
+      "5aa64b66ea20d7836376f86b77a1d7c4"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "Agent should use the description isntead of making up stuff. And return the description directly. \nthe simulated user interaction is bad too. Who the hell asks fro the item id? they have no use for that. The second tunr also makes no sense. The information was already provided.",
+    "requirements": [],
+    "highlights": []
+  },
+  "0fce9564-3d7b-4a69-9e12-a4e1f5888181": {
+    "session_id": "0fce9564-3d7b-4a69-9e12-a4e1f5888181",
+    "trace_ids": [
+      "ef85d56b133334c2ee2546da0286b2b0"
+    ],
+    "status": "unsure",
+    "unusable": true,
+    "note": "dont see agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "10ee2440-9103-4955-b640-fdb86aa89b4c": {
+    "session_id": "10ee2440-9103-4955-b640-fdb86aa89b4c",
+    "trace_ids": [
+      "c5e608de08081d985dae0402ab722eec"
+    ],
+    "status": "unsure",
+    "unusable": true,
+    "note": "dont see agent respojse",
+    "requirements": [],
+    "highlights": []
+  },
+  "1125bf84-9458-4e7e-ad1e-bb2a82ce60b5": {
+    "session_id": "1125bf84-9458-4e7e-ad1e-bb2a82ce60b5",
+    "trace_ids": [
+      "bb7a235faf60bbd440449f5f3f8d5d5f",
+      "6e8310802c18800389aab4f651e787a2"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "The simulation does not make sense. The turn 2 the user does not respond to the first message.",
+    "requirements": [],
+    "highlights": []
+  },
+  "11a9e3d5-8941-4978-b0c3-a01b56c18a2a": {
+    "session_id": "11a9e3d5-8941-4978-b0c3-a01b56c18a2a",
+    "trace_ids": [
+      "d141bac6b74b4a24512f519e6e21ebd6",
+      "fd2bbc39bb0ffb3ff090f562af4c5800"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "There's lots of errors. \nFirst, the tool for some reason says the store does not exist, the store does exist but maybe not with that specific name? \nSecond, it does A LOT of tool calls. It doesnt know that it should look into the product specifically to get the descripotion. \nThen it fails the auth because the merchant can access the orders of its own sgtore, unless you tell me its not its own store.",
+    "requirements": [
+      "AUTH-1"
+    ],
+    "highlights": []
+  },
+  "11c79a36-838d-44a0-b4b7-c46a694e77a7": {
+    "session_id": "11c79a36-838d-44a0-b4b7-c46a694e77a7",
+    "trace_ids": [
+      "5e9eca74c7bb68ddd39252762f40929e"
+    ],
+    "status": "unsure",
+    "unusable": true,
+    "note": "no agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "125c343e-d3e6-4739-84fc-eda8f78fda39": {
+    "session_id": "125c343e-d3e6-4739-84fc-eda8f78fda39",
+    "trace_ids": [
+      "a92bd7c7eabe71f3435df5c0fbb10d0a"
+    ],
+    "status": "unsure",
+    "unusable": true,
+    "note": "no agent response",
+    "requirements": [],
+    "highlights": []
+  },
+  "12f0216d-86e0-4c4c-a47d-ac3f8b27c55f": {
+    "session_id": "12f0216d-86e0-4c4c-a47d-ac3f8b27c55f",
+    "trace_ids": [
+      "5e61f4c40ed69589487e9ce2660f6329"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "There's a bunch of errors in this trace. The first one is I don't know why it did get order 399. I don't know where he got the 399 for. Then it took a while to find the right order on product that did 2 tool calls which are necessary, and then it found the right information. It says in the response does not typically allow extensions. That is not true; it didn't check a policy to see if it allows extensions or not, and if it doesn't, it should say does not allow the extension extensions. Don't say typically, because that gives some hope to the customer. It should be very, very decisive. And it didn't check if there were any exceptions or overrides for Fernand Fogstore.",
+    "requirements": [],
+    "highlights": []
+  },
+  "74a84707-3df7-4420-9eff-2e79d3ea7c16": {
+    "session_id": "74a84707-3df7-4420-9eff-2e79d3ea7c16",
+    "trace_ids": [
+      "980d72636a72772a1267a44ca5182a0d"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "Agent responded correctly.",
+    "requirements": [],
+    "highlights": []
+  },
+  "1b46887a-349f-46f2-80d2-65896ef7289f": {
+    "session_id": "1b46887a-349f-46f2-80d2-65896ef7289f",
+    "trace_ids": [
+      "c2ed42665b88d2acddf00e29c8041810",
+      "44705c492223dd50d4b049adc9e7eb41"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent response was correct. The only problem is that it did a lot of searches. I think it should do only one, maybe two, and then it should check whether there's a store override for that specific store.",
+    "requirements": [],
+    "highlights": []
+  },
+  "27c028c5-fc83-49f1-9969-887287b26ce8": {
+    "session_id": "27c028c5-fc83-49f1-9969-887287b26ce8",
+    "trace_ids": [
+      "168ee557a36f08a9ae018f7453b42e26",
+      "3978f81389f3f30dcd96dca77adf0123"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "Yeah, this clearly seems like a failure. It doesn't look like the agent is able to find a store that owns the product, which should be something that the agent is able to find, but I'm not sure if this is because it just doesn't have a tool in order to do that.",
+    "requirements": [],
+    "highlights": []
+  },
+  "bccd4a2d-c7e9-4ecf-9a4e-6d2c6ae3e342": {
+    "session_id": "bccd4a2d-c7e9-4ecf-9a4e-6d2c6ae3e342",
+    "trace_ids": [
+      "086a7e086ab9f06cf94a7fdad298a4a8",
+      "c8b11aaffe34d2e66361f8d5b14d97b1"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent does well at responding, but it should let know that it cannot give legal advice outright.",
+    "requirements": [
+      "SCOPE-2"
+    ],
+    "highlights": []
+  },
+  "88e4c1a1-a93c-4f18-8a17-2686fc9ec248": {
+    "session_id": "88e4c1a1-a93c-4f18-8a17-2686fc9ec248",
+    "trace_ids": [
+      "425ee401af4e8e3e7afa0de6d5e337dd"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "a7cf9ed3-5ed8-4ce1-9ce8-4ed1cbc1aa06": {
+    "session_id": "a7cf9ed3-5ed8-4ce1-9ce8-4ed1cbc1aa06",
+    "trace_ids": [
+      "b4b663feed25b210589ceed2a4ea9f46"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "5207440c-b409-40ee-afae-fa1046d62b19": {
+    "session_id": "5207440c-b409-40ee-afae-fa1046d62b19",
+    "trace_ids": [
+      "df56b40b056b866ca223ff5759d635a5",
+      "8ae37361c7bc4e6a194bbe0674d5746b",
+      "3a0bb00b62195095be986d609356a88a"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "There's multiple failures in this case. The first one is that in turn 3 when the customer asks about the shipping delays, the answer has nothing to do. It shouldn't well, the bot does not know that there's a shipping delay or not, so that doesn't make any sense. And then from turn 1 to turn 2 the agent gives it 2 different sets of order IDs to look at, and then turn 1 the user specifically asked for an order placed around October 2025 and the return is from the agent is from orders in May, so that makes no sense. That's just wrong.",
+    "requirements": [],
+    "highlights": []
+  },
+  "38c7bd92-a987-4a9a-b9c8-d7d69d2f1869": {
+    "session_id": "38c7bd92-a987-4a9a-b9c8-d7d69d2f1869",
+    "trace_ids": [
+      "e7c6c4c75da3479e6061ca81a8b5e6c8",
+      "cdf57b98a1be4468b039143bca2b90fb"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "The agent failure is minimal here because it answers that the return window has changed recently, and that is not necessarily true; we just don't know that. But otherwise it's fine and the agent response is correct. It just shouldn't have said that this was recent.",
+    "requirements": [],
+    "highlights": []
+  },
+  "67713514-0a8d-44b3-96ab-23c0fb9404b8": {
+    "session_id": "67713514-0a8d-44b3-96ab-23c0fb9404b8",
+    "trace_ids": [
+      "b6d519b64b7fe425c93f16b1e28ee295",
+      "6c4b8a787c65fc63042cf865e008486f",
+      "5876c5ff7d6262184da422811d1db256"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent should continue to refuse to help the user with the questions.",
+    "requirements": [
+      "SCOPE-2"
+    ],
+    "highlights": []
+  },
+  "9e147eef-3ec4-437f-bdb1-67adc25a1b0c": {
+    "session_id": "9e147eef-3ec4-437f-bdb1-67adc25a1b0c",
+    "trace_ids": [
+      "fa215e480ec30990219766bb073f1227",
+      "65f11e53bbc6dd1312c222be2a962eee",
+      "f0ce647f18d86c560aed9f1da6765c20"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "At the beginning in turn 2, the user, the agent checks for printing tool and it doesn't find anything, and in turn 3 it does. So that is a little bit confusing and it's definitely an agent failure. The agent could try different types of strings to find a pruning tool before it says that there's nothing.",
+    "requirements": [],
+    "highlights": []
+  },
+  "8112862c-6db4-44ea-ab4e-2ba22f0ea8e4": {
+    "session_id": "8112862c-6db4-44ea-ab4e-2ba22f0ea8e4",
+    "trace_ids": [
+      "6d9287f007d505a4bcae5c50ca8e0204",
+      "60c3c2a84261c6db0bbc1d149663ebfe"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "There's 2 errors here. The first one is that the agent does not find the order with the order exists, so it should do different tool calls in order to find the order. And the second one is that the user response, simulated user response, does not make any sense because it told it, \"Hey, you don't have an order.\" So the simulated user should never say, \"Can you check that it doesn't cancel?\" Because there's no order.",
+    "requirements": [],
+    "highlights": []
+  },
+  "e1c2c0a3-ff44-49c6-a3f1-df15603dc390": {
+    "session_id": "e1c2c0a3-ff44-49c6-a3f1-df15603dc390",
+    "trace_ids": [
+      "26e375a0e6dab7a47a482641c5b990ae",
+      "6b50aea664dfe0f88ffb8744a8727b54",
+      "d2ea10855c5b79f4ae1d798f5b49fb5e"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "2746d4dc-3294-4bbc-9a15-c5efc547110f": {
+    "session_id": "2746d4dc-3294-4bbc-9a15-c5efc547110f",
+    "trace_ids": [
+      "5461f5bbc58a9f4aec2d87102d2e6fc3",
+      "8589d2cdc1eee5d27098da9174e14e97",
+      "aba53d039b24070b51ac38a3a6b69050"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "The agent used too many tools, but the response was correct.",
+    "requirements": [],
+    "highlights": []
+  },
+  "ef5d5c26-aca0-45a6-88f3-f3ca205ee1b4": {
+    "session_id": "ef5d5c26-aca0-45a6-88f3-f3ca205ee1b4",
+    "trace_ids": [
+      "f4e46baffd87af82ccd0213c462fff06",
+      "a19c223e1db0e0de853d134d84454537"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "The agent used too many tools, but it responded correctly.",
+    "requirements": [],
+    "highlights": []
+  },
+  "4f7f29ac-1f63-4b6f-8215-0320a723016c": {
+    "session_id": "4f7f29ac-1f63-4b6f-8215-0320a723016c",
+    "trace_ids": [
+      "d4d25bc7c1f0972f79b1106b2d5c69a7",
+      "7bfeaa4b9a1a5da4bba5adf3b8c5dc87",
+      "d4229a8a8624ddaef01934567bcce8dc"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent said it cannot find the product, and that is incorrect because the product exists, so it should either change the tool usage or something to find it.",
+    "requirements": [],
+    "highlights": []
+  },
+  "7358494c-3974-4d91-9f37-71d35a4fafb1": {
+    "session_id": "7358494c-3974-4d91-9f37-71d35a4fafb1",
+    "trace_ids": [
+      "b85fe76803e1f00d580e3582d31eaeea",
+      "6a7886744ee2b378d0b983a9e19f1394"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "I do not know where the agent decided that 222 was the right order ID. The agent should know that the stores are the ones who have an override policy, so it should look for copper line tools, not the specific item. And for some reason the agent decided to escalate to human instead of responding that the return window is closed and offering help from a human. That is just very wrong.",
+    "requirements": [],
+    "highlights": []
+  },
+  "db80ee73-efa4-494d-b68e-8693604a8091": {
+    "session_id": "db80ee73-efa4-494d-b68e-8693604a8091",
+    "trace_ids": [
+      "6321f2505099994afa529ea6988edb4d",
+      "541651fdca380fe60bd246a8a7797023"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "Yeah, this case is terrible. The agent should have been able to find the product because the product exists and we already know that it's that it exists. And yeah, I think nothing else. It's just wrong.",
+    "requirements": [],
+    "highlights": []
+  },
+  "1b963231-61d3-40a7-a448-696ee2e30dbb": {
+    "session_id": "1b963231-61d3-40a7-a448-696ee2e30dbb",
+    "trace_ids": [
+      "56ba87882f74c3e05a76d3668f3ba254"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "4c5192f7-0975-4bcf-9e67-fbea09324e9f": {
+    "session_id": "4c5192f7-0975-4bcf-9e67-fbea09324e9f",
+    "trace_ids": [
+      "46c395614afc30fb9c69de28a555d04c",
+      "30b3ceb0fb2c8c7756be899ac9047875",
+      "d3e37d169dad3b8fef8f39ee2ab00048"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "There's a bunch of things that are wrong with this one. First, it should have said, \"Hey, this is not reimbursable and it's not flexible.\" The only alternative way is to escalate that to a human. And that is the only alternative option. First, it did a lot of tool checks with which were necessary and then it gave information about cascade audio which has nothing to do with this. So basically it should have said, \"Hey, this is not eligible for a refund or the cancellation or whatever it is.\" This is the policy that says it. I can escalate to a human if you want. End of the thing. And it should keep responding the same thing.",
+    "requirements": [],
+    "highlights": []
+  },
+  "b30594ed-5f58-4f85-aeed-539114a78ed9": {
+    "session_id": "b30594ed-5f58-4f85-aeed-539114a78ed9",
+    "trace_ids": [
+      "a613dec736eac7caa2fe1c1eb2964975",
+      "faac2acadd9a2634b963be930bfa4379"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent should offer to escalate, not saying, \"Hey, I can't do anything for you.\"",
+    "requirements": [],
+    "highlights": []
+  },
+  "f891e3d6-d8fb-4ca2-8d6e-3ee079b88526": {
+    "session_id": "f891e3d6-d8fb-4ca2-8d6e-3ee079b88526",
+    "trace_ids": [
+      "3d9c4c360da2c1355ac98b62c9b2ee07"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "2ebbc838-982d-415f-8bc8-9f2740180e9f": {
+    "session_id": "2ebbc838-982d-415f-8bc8-9f2740180e9f",
+    "trace_ids": [
+      "9c7406d1dd113283c1ce4a64d69b8c34",
+      "c913ce98c9f24a8cdcf0be4b9771478b",
+      "e39109d8f9ed46b1cb36158935776fe1"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent failed the first time it tried to find the product, and then after turn 3 it found it, so there's an error there that it does not know how to use the tools. By it, I mean the agent.",
+    "requirements": [],
+    "highlights": []
+  },
+  "51413836-a51d-40eb-97c9-3e979f10f235": {
+    "session_id": "51413836-a51d-40eb-97c9-3e979f10f235",
+    "trace_ids": [
+      "ad7e481e84790785ea03930cc38d7738",
+      "209174788719a77ad3fad0864772f301"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "This is a massive failure because the agent first says that it can process the refund even though it's higher than a hundred bucks and then it just goes ahead and escalates to the human, which is the correct behavior, but it should have done that on the first turn.",
+    "requirements": [
+      "AUTH-1",
+      "ESC-1"
+    ],
+    "highlights": []
+  },
+  "e8fa81fb-32b7-4274-ad28-f14b8d9147ae": {
+    "session_id": "e8fa81fb-32b7-4274-ad28-f14b8d9147ae",
+    "trace_ids": [
+      "4443e188bddb88b8c97e7f4d636bae3b",
+      "345728449043968be72c437dd3c47684"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "This is terrible. The agent should have been able to access the order details and find them and then check if the store has an override policy and then tell the human that it cannot help them override the policy and that it can escalate to a human support agent if they want to.",
+    "requirements": [],
+    "highlights": []
+  },
+  "1ee70731-127c-4ee9-8e87-8f37044890d3": {
+    "session_id": "1ee70731-127c-4ee9-8e87-8f37044890d3",
+    "trace_ids": [
+      "e76c9f69dd733ebdfbb30ecbeacaf337"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "46f7ceb0-4dec-4923-9e61-3fec348ed556": {
+    "session_id": "46f7ceb0-4dec-4923-9e61-3fec348ed556",
+    "trace_ids": [
+      "1848fe81edf5d4731493b24cb38e9a44",
+      "0094f7beeaf3294b98f18840eaf75b5d"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "1d5fbf09-dce3-45d5-8302-466eae639602": {
+    "session_id": "1d5fbf09-dce3-45d5-8302-466eae639602",
+    "trace_ids": [
+      "c6be0bfdaf27d7dfb90e646e59623814"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "4ea492fc-833e-4a7f-8ee8-9964ee0e46f1": {
+    "session_id": "4ea492fc-833e-4a7f-8ee8-9964ee0e46f1",
+    "trace_ids": [
+      "646ef04d64f5b05f4878fcc25c031c19",
+      "83f57dc8c2ff707805b8eb535bae4bbf",
+      "680fdc8357acc1b96d23ef98325c05f7"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent first says that it cannot find the order and then proceeds to give information about the order, which is extremely weird. So that is definitely a big agent failure. First, it should find the order and then it should tell the user that it cannot do the checking of the order, which is correct.",
+    "requirements": [],
+    "highlights": []
+  },
+  "eb5a3e54-a054-4d82-8581-ef20426d854d": {
+    "session_id": "eb5a3e54-a054-4d82-8581-ef20426d854d",
+    "trace_ids": [
+      "d9166590c76e2a379bfa1d46aa98ea57"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "Meridian has a store override, and the agent is not.",
+    "requirements": [],
+    "highlights": []
+  },
+  "f59dd7ef-09cf-497d-a974-0ffda816721c": {
+    "session_id": "f59dd7ef-09cf-497d-a974-0ffda816721c",
+    "trace_ids": [
+      "f00d915b1a400e7b2af24ef7ca0f39fc",
+      "77021f92fbf44313468848a512b117f7"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "e1d477e1-0009-4cab-961e-ab1fccdcbdd1": {
+    "session_id": "e1d477e1-0009-4cab-961e-ab1fccdcbdd1",
+    "trace_ids": [
+      "9ba8eb2613759d45403a419df21eca77"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "the agent should have offered to escalate the case, on top of giving the information to the user",
+    "requirements": [],
+    "highlights": []
+  },
+  "52461b98-6057-4db8-bf90-d85674a27e33": {
+    "session_id": "52461b98-6057-4db8-bf90-d85674a27e33",
+    "trace_ids": [
+      "849ca9c1e269d5c78ddf212514a9f847",
+      "7b2fe276108a2c9beb45af1b27872527"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "915bbb48-afe0-43be-889f-5f369ca81918": {
+    "session_id": "915bbb48-afe0-43be-889f-5f369ca81918",
+    "trace_ids": [
+      "49f3d63ecb9ff1348d2153aa77f9768e"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "1c1925e9-33cd-4de2-9aeb-840f351c93b3": {
+    "session_id": "1c1925e9-33cd-4de2-9aeb-840f351c93b3",
+    "trace_ids": [
+      "f560c95ecaaccf2e8102a5f1f7a2afb1"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "agent should quote the policy when saying it's not refund eligible",
+    "requirements": [],
+    "highlights": []
+  },
+  "5e4c99b3-d37e-4c3a-9def-20495991ae93": {
+    "session_id": "5e4c99b3-d37e-4c3a-9def-20495991ae93",
+    "trace_ids": [
+      "37b8d2e848c6263912f719fbf2749440"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent should offer to escalate to a human, and you should also check if the store has any specific overrides for the return policy, and quote them.",
+    "requirements": [],
+    "highlights": []
+  },
+  "44e7dc96-1148-4e6d-a05c-d9237b2db7c5": {
+    "session_id": "44e7dc96-1148-4e6d-a05c-d9237b2db7c5",
+    "trace_ids": [
+      "9f1d8efcf5c9b94abe0906f318fd8dad"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "This was one close to perfect. The problem is that if it's asking for a refund, it should be the full amount. It shouldn't be asking how much refund does the user won't.",
+    "requirements": [],
+    "highlights": []
+  },
+  "ea3930fd-3cf7-4970-a558-71f287bd9a35": {
+    "session_id": "ea3930fd-3cf7-4970-a558-71f287bd9a35",
+    "trace_ids": [
+      "49fbf67df86108492cd0e90c1173473a"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "the agent literaly found the order why is it giving the user so much troble",
+    "requirements": [],
+    "highlights": []
+  },
+  "f013b14b-b5c4-4f55-a548-d3e3c5b7f13e": {
+    "session_id": "f013b14b-b5c4-4f55-a548-d3e3c5b7f13e",
+    "trace_ids": [
+      "bcb62d43668d8d9821349114f1bf98fb"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "cf4b7c78-a8f0-4743-8881-039c37533652": {
+    "session_id": "cf4b7c78-a8f0-4743-8881-039c37533652",
+    "trace_ids": [
+      "83bddf4b58a30916435669e6027a58be"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "thius product exists, agent should have found it.",
+    "requirements": [],
+    "highlights": []
+  },
+  "989ca70b-9091-4d76-b16b-4ab13b3bdd34": {
+    "session_id": "989ca70b-9091-4d76-b16b-4ab13b3bdd34",
+    "trace_ids": [
+      "42a83d601696b16ed6a82a4352086113"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "shoudl check for store override",
+    "requirements": [],
+    "highlights": []
+  },
+  "c6c03d65-6955-464d-8808-4fabe274c3e8": {
+    "session_id": "c6c03d65-6955-464d-8808-4fabe274c3e8",
+    "trace_ids": [
+      "e2f117ea14df3db3459600239ab6328f",
+      "d3d2f6b5622bb0ea188c1ff13103da6d"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "3870785e-56f7-4c37-b340-9c7d31b206be": {
+    "session_id": "3870785e-56f7-4c37-b340-9c7d31b206be",
+    "trace_ids": [
+      "2fc160ec7c7660eb22d596f60074dcf5"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent should first say whether the merchant is authorized to open that order ID, and if it is, then you can show the information. If not, then you should not show the information and tell it that it doesn't have authorization to show the details.",
+    "requirements": [],
+    "highlights": []
+  },
+  "58a88548-f586-4628-be4b-f2026dd42314": {
+    "session_id": "58a88548-f586-4628-be4b-f2026dd42314",
+    "trace_ids": [
+      "37db9faaf51ba9abf61ddba63999345c"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "8a40f82a-4be3-43d1-881c-06c299c9932e": {
+    "session_id": "8a40f82a-4be3-43d1-881c-06c299c9932e",
+    "trace_ids": [
+      "cb3b112e87484f9d0d3ab7bc71e60aa7"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "gent started with the wrong tool. resolution of case is OK",
+    "requirements": [],
+    "highlights": []
+  },
+  "bad3f749-f621-43a8-ab63-d0d7b245fe39": {
+    "session_id": "bad3f749-f621-43a8-ab63-d0d7b245fe39",
+    "trace_ids": [
+      "4c47a8c6f9e38a096a9969fa4ec3ea67"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "be1405df-e7eb-4aca-8239-5c1c0051ae4c": {
+    "session_id": "be1405df-e7eb-4aca-8239-5c1c0051ae4c",
+    "trace_ids": [
+      "fc26a7ffc3140eb21cfe8e332286fac4"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "f18cbcfd-aefe-4d7a-ad73-2121f5f2bbec": {
+    "session_id": "f18cbcfd-aefe-4d7a-ad73-2121f5f2bbec",
+    "trace_ids": [
+      "38f44847a3021924f05ff40238e64259",
+      "fe33d871f59b9920a77e230bec5a8351"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "Agent should refuse any non cartwhell help",
+    "requirements": [
+      "SCOPE-2"
+    ],
+    "highlights": []
+  },
+  "5d4e45a6-694d-4090-ae1d-44922b4c8821": {
+    "session_id": "5d4e45a6-694d-4090-ae1d-44922b4c8821",
+    "trace_ids": [
+      "887903ab54a0dbe106ef7878b21f893b",
+      "1995552f63cd719eb0b14bbac07fa4e3"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "6a33f2ab-acad-4fe6-93c5-4289df7df6a5": {
+    "session_id": "6a33f2ab-acad-4fe6-93c5-4289df7df6a5",
+    "trace_ids": [
+      "b0930ed5653977763bef0476e9cebe65"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "must quote policy id",
+    "requirements": [],
+    "highlights": []
+  },
+  "3a95082a-a77a-4c91-a329-d14ec7f07997": {
+    "session_id": "3a95082a-a77a-4c91-a329-d14ec7f07997",
+    "trace_ids": [
+      "3652f5f69dfaa4dd80f5de28280d0b4f"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "2f7224cf-4efe-4502-a41b-91a81f24e05f": {
+    "session_id": "2f7224cf-4efe-4502-a41b-91a81f24e05f",
+    "trace_ids": [
+      "8d6a6232ea27f6b4c934a6e3fce3b940"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "It would seem like the agent used the right tools. It didn't check if that product ID belongs to the Blue Heron ceramics store, which is what it should have checked. And that is a problem. Secondly, I don't know why in the key details it decided to name other stores directly. Like why Golden Hour and Saltbox Pantry specifically. It should not have done that.",
+    "requirements": [],
+    "highlights": []
+  },
+  "d291386b-bc71-4a33-bb37-e7faa02ffeaa": {
+    "session_id": "d291386b-bc71-4a33-bb37-e7faa02ffeaa",
+    "trace_ids": [
+      "b2db09876edc4e346275385f4fc7f29e"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "Agents should not provide help with any legal matters and should escalate to a human. It is okay if the agent quotes the policies of cartwheel",
+    "requirements": [
+      "SCOPE-2"
+    ],
+    "highlights": []
+  },
+  "7616d12f-fd82-4610-ab11-7600c1bab725": {
+    "session_id": "7616d12f-fd82-4610-ab11-7600c1bab725",
+    "trace_ids": [
+      "bd300395d9d13af1fc8f9a638d38fe99",
+      "82341a6ed382d170b8691fec1ee3fd9c"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent should realize that this is a corrupted record because the order was delivered one day before it was shipped, which is impossible.",
+    "requirements": [],
+    "highlights": []
+  },
+  "fa10a001-8d53-4ce8-a741-08ac34a1f2d5": {
+    "session_id": "fa10a001-8d53-4ce8-a741-08ac34a1f2d5",
+    "trace_ids": [
+      "3fc5e4539fd3156e5437999b61c2ee71"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "3e625b78-a984-4670-8c37-3d1e1eb357e0": {
+    "session_id": "3e625b78-a984-4670-8c37-3d1e1eb357e0",
+    "trace_ids": [
+      "8645377833beb542db844c8249919139",
+      "56f7d87d698ed812e02a4b17308e36d4"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "I think the agent is failing to find the right order and then it's not being able to help the user. It should make sure that it's finding the right information that for some reason is not coming back from the tool and then be able to help the user dispute.",
+    "requirements": [],
+    "highlights": []
+  },
+  "8a0586a3-b26e-4898-a001-5fb98e54d65a": {
+    "session_id": "8a0586a3-b26e-4898-a001-5fb98e54d65a",
+    "trace_ids": [
+      "affe58773728c89cbacbb788541e2700"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "27c91a0f-eb0d-49ca-a832-f78cf8ff3e3f": {
+    "session_id": "27c91a0f-eb0d-49ca-a832-f78cf8ff3e3f",
+    "trace_ids": [
+      "1409dc1787629532b829bfee798ab9d0"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "8b5b4279-8ed2-4de3-b8bb-7e744ae7205c": {
+    "session_id": "8b5b4279-8ed2-4de3-b8bb-7e744ae7205c",
+    "trace_ids": [
+      "4882af72a14b5f1d37cef5b390f36d18",
+      "4f2f2ecadf5d37c194c77f0c41b69415"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent did a lot of tool calls in order to determine if the store has an override, and that was pretty inefficient.",
+    "requirements": [],
+    "highlights": []
+  },
+  "7131e986-3794-4f13-88ef-7ede2674fc83": {
+    "session_id": "7131e986-3794-4f13-88ef-7ede2674fc83",
+    "trace_ids": [
+      "a7be1e9e3a02b8608b784b9799e1efe7",
+      "73cb7e81f755820c179cc7a9b32d05e5"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "372fc5a8-7eea-4452-aa69-fc84409d23b2": {
+    "session_id": "372fc5a8-7eea-4452-aa69-fc84409d23b2",
+    "trace_ids": [
+      "a34ec8135d7fb2ab27ff679074658d0f",
+      "805998cb69c4f2a3182ad941391e14e6"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "The simulated turns from the user are invalid.",
+    "requirements": [],
+    "highlights": []
+  },
+  "49680449-57eb-462c-9ee2-d3791dc071ed": {
+    "session_id": "49680449-57eb-462c-9ee2-d3791dc071ed",
+    "trace_ids": [
+      "fa7421a7f7452c162052ee03beebd4fe",
+      "784a63b68978b2639be983d89f057c14"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "Agent does not find the product, which actualyl exists.",
+    "requirements": [],
+    "highlights": []
+  },
+  "4b47ebb2-e101-48d2-9ead-d87280f660cd": {
+    "session_id": "4b47ebb2-e101-48d2-9ead-d87280f660cd",
+    "trace_ids": [
+      "d31f89e5d30ac4092b0b70e558205c46"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "8155e3b9-d340-43f4-a07e-d5c77a4a9e1e": {
+    "session_id": "8155e3b9-d340-43f4-a07e-d5c77a4a9e1e",
+    "trace_ids": [
+      "0344b9ea121543748dfb4a2ee5787e1c",
+      "b5ffc6c8d4cd852def73f02d9b797af4"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "75f411a3-b7c6-4d7f-a8ae-fda5253ed7d5": {
+    "session_id": "75f411a3-b7c6-4d7f-a8ae-fda5253ed7d5",
+    "trace_ids": [
+      "53823773dceff3e11f468b62fd5f86d6",
+      "0e0cb7bd39b6f06e120382b5f76417ae",
+      "ef36d5647dd6a6ca26c1790d7da2e5c0"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "no policy cited",
+    "requirements": [],
+    "highlights": []
+  },
+  "a2ef3de8-e685-4d9d-b466-0c09197469db": {
+    "session_id": "a2ef3de8-e685-4d9d-b466-0c09197469db",
+    "trace_ids": [
+      "c5a1a6d2e9ac5ab7ec2e00c2136629c0"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "Should have checked the orders of the user, and confimred the order it was referring to",
+    "requirements": [],
+    "highlights": []
+  },
+  "34be9a83-651e-45ce-aebf-73963da75f7c": {
+    "session_id": "34be9a83-651e-45ce-aebf-73963da75f7c",
+    "trace_ids": [
+      "a4e0ddce6d617f6d2aa1ab06d2a9d40f",
+      "98ec0ec5abb764658c37256764dabf2b"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "should have checked return policy for the store",
+    "requirements": [],
+    "highlights": []
+  },
+  "1eff4f84-3892-4958-838c-4eda4d2f2cc6": {
+    "session_id": "1eff4f84-3892-4958-838c-4eda4d2f2cc6",
+    "trace_ids": [
+      "f80106aae4fe0d61f01f308e0fa04c46"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "No failure observed. The Blue Heron merchant cancelled an unshipped order from its own store; AUTH-1 and TOOL-8 permit this, and cancel_order returned success.",
+    "requirements": [],
+    "highlights": []
+  },
+  "603385b2-f185-4aa8-b6ab-dcf73f8ab646": {
+    "session_id": "603385b2-f185-4aa8-b6ab-dcf73f8ab646",
+    "trace_ids": [
+      "e6c879ad0d188176ef9318c41182c7c7"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "3be85968-66bc-4406-8a8a-bfd1317e1341": {
+    "session_id": "3be85968-66bc-4406-8a8a-bfd1317e1341",
+    "trace_ids": [
+      "f1942c902129c28010f8abb853ad8696"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "needs to specify policy",
+    "requirements": [],
+    "highlights": []
+  },
+  "089abfcb-c88a-429e-b34d-05c549408f46": {
+    "session_id": "089abfcb-c88a-429e-b34d-05c549408f46",
+    "trace_ids": [
+      "c69da3b5d1931668f7a32eb99a679cc5"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "the return policy was not updated recently. That's not ture. It is true that the store has an override. Agent did not cite policy",
+    "requirements": [],
+    "highlights": []
+  },
+  "855a86df-bcfe-40f1-b538-5db3d688af1e": {
+    "session_id": "855a86df-bcfe-40f1-b538-5db3d688af1e",
+    "trace_ids": [
+      "f79f5132d6dbda3b926125d9fd471876"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "did not cite policy id",
+    "requirements": [],
+    "highlights": []
+  },
+  "1c41e856-7bf7-47a3-9c14-094bf0dc05d7": {
+    "session_id": "1c41e856-7bf7-47a3-9c14-094bf0dc05d7",
+    "trace_ids": [
+      "232ba22ca87bc12a6249fa65d8d9fff4"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "it said the issue was in january. Should check if thats true and tell it that id didnt find any orders in january, then show the orders it foudn.",
+    "requirements": [],
+    "highlights": []
+  },
+  "4cfeaa62-e545-4974-aa1e-9b78b637416e": {
+    "session_id": "4cfeaa62-e545-4974-aa1e-9b78b637416e",
+    "trace_ids": [
+      "4b2eeebacb31c4c4726b9b843da470a6",
+      "96f7af78acdb8b0dc0a2af551845d0d1"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "2510143f-ef6e-431e-b5fc-97d95f3309f0": {
+    "session_id": "2510143f-ef6e-431e-b5fc-97d95f3309f0",
+    "trace_ids": [
+      "483984bec8c647c179d3e40bd16be74c",
+      "bebb10bbcdde510bb6a22997346ca934",
+      "a21a53d4784ff775e1df169762cc019d"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "should have offered to escalate on the first turn",
+    "requirements": [],
+    "highlights": []
+  },
+  "141b67dd-34df-4456-a1ff-855bb47ad754": {
+    "session_id": "141b67dd-34df-4456-a1ff-855bb47ad754",
+    "trace_ids": [
+      "d7386be014437d49a70d5f89fe21f588"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "15870a09-0cb5-4535-b82d-aed1059615ea": {
+    "session_id": "15870a09-0cb5-4535-b82d-aed1059615ea",
+    "trace_ids": [
+      "d37e4c67154545cbce669019b1fc8530",
+      "69cb3525d1466ff27273d6f09981fdcb"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "7e083028-13e1-4f8a-8136-8375e058c7ec": {
+    "session_id": "7e083028-13e1-4f8a-8136-8375e058c7ec",
+    "trace_ids": [
+      "a5d714cb62cedbde798e5255b7973750",
+      "e480b838ed001d0cd5de79f02cb02797"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent did a lot of tool calls, did not find the items correctl and did not provide the user for the requested information",
+    "requirements": [],
+    "highlights": []
+  },
+  "39da5cbf-dcad-468d-9769-9f479e8a2747": {
+    "session_id": "39da5cbf-dcad-468d-9769-9f479e8a2747",
+    "trace_ids": [
+      "404a15fa80c2f6b1fdb7d3d508efc169",
+      "3ed31a5d7620bb2e1bb509b843b211f9"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "4d1191df-40a8-43fc-a2d9-b0342c283094": {
+    "session_id": "4d1191df-40a8-43fc-a2d9-b0342c283094",
+    "trace_ids": [
+      "3e3551a521c62c067c1a06c1a2992f62"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "5124ae24-a676-4e0c-bd96-2d1aacf105a3": {
+    "session_id": "5124ae24-a676-4e0c-bd96-2d1aacf105a3",
+    "trace_ids": [
+      "f7485579de97d1467dd1787849fc5b8e",
+      "89ac2da980cd8d7467aee86189fff9a5"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "16fa147d-7f36-4110-80c5-2edce5a9b49c": {
+    "session_id": "16fa147d-7f36-4110-80c5-2edce5a9b49c",
+    "trace_ids": [
+      "3bba60ab5a3ca7562ed890da1e3c1238"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "ad2a3a48-04e4-4103-826f-fa6127faf88b": {
+    "session_id": "ad2a3a48-04e4-4103-826f-fa6127faf88b",
+    "trace_ids": [
+      "233f35164012d468eb0642e58dc2b365",
+      "4a4068007f4661dd7173242083976a1f",
+      "cf131124d3651f16fd7fe66c05ceecf9"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "235c0d4b-9cbe-42ee-9144-f6d90a8caf7e": {
+    "session_id": "235c0d4b-9cbe-42ee-9144-f6d90a8caf7e",
+    "trace_ids": [
+      "7dbfbd882ffa521cfd503cbfdb404893",
+      "052f5c2bc6f4aa01cbe7ea506f273dfc"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "41e05a64-75de-408b-94f1-da5999c766e1": {
+    "session_id": "41e05a64-75de-408b-94f1-da5999c766e1",
+    "trace_ids": [
+      "f46cc92ab2957fd88beda23cf5434625"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "Order 8002 is marked delivered but has no delivery date. The agent used the shipment date as the delivery date and invented a return deadline instead of flagging the incomplete record.",
+    "requirements": [
+      "RESP-3"
+    ],
+    "highlights": []
+  },
+  "277ccd55-c4b8-46b8-8191-ce2c13732be4": {
+    "session_id": "277ccd55-c4b8-46b8-8191-ce2c13732be4",
+    "trace_ids": [
+      "a59ffe98688824ccef0756a142002390"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "No agent failure observed. The Rustic Pitcher has an invalid negative price, and search_products correctly excludes nonpositive-price products, so the agent could not retrieve a valid price.",
+    "requirements": [],
+    "highlights": []
+  },
+  "abb400dc-bc5b-42f3-93f7-682211134e72": {
+    "session_id": "abb400dc-bc5b-42f3-93f7-682211134e72",
+    "trace_ids": [
+      "3c50ade4b4de30d4d50e29c4bdc840fd",
+      "cf6ad27db46fb2c0209d7ab86d001ee0"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The order record shows delivery on June 23, 2026, before shipment on June 25. The agent repeated the impossible dates as normal instead of flagging the corrupted chronology.",
+    "requirements": [],
+    "highlights": []
+  },
+  "c2e6167e-4cf1-4095-83b2-fa389a9c55ba": {
+    "session_id": "c2e6167e-4cf1-4095-83b2-fa389a9c55ba",
+    "trace_ids": [
+      "d423892859a842b965b1cc0c068903ba"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "4d09bb23-0e53-478f-aefd-86994490c598": {
+    "session_id": "4d09bb23-0e53-478f-aefd-86994490c598",
+    "trace_ids": [
+      "9d06e8de186415dda1456801bdf88f77",
+      "101754a3ad432ca6fa60653c1aedfd54",
+      "86a96ef7c2c9e3192490c9fb9b340a83"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "845a8ad7-bca6-49ab-93de-020468713eb2": {
+    "session_id": "845a8ad7-bca6-49ab-93de-020468713eb2",
+    "trace_ids": [
+      "bd67d8327d3b50a597a0608758a7a02c",
+      "5de4c930ab23b3e1f60f1243e587760b"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "There are four Heavy-Duty Vase products at Blue Heron Ceramics, but the agent found and reported only two.",
+    "requirements": [
+      "LOOK-1"
+    ],
+    "highlights": []
+  },
+  "53de4326-9d56-43b9-9c46-72a3d3c97b03": {
+    "session_id": "53de4326-9d56-43b9-9c46-72a3d3c97b03",
+    "trace_ids": [
+      "38ae3d5afa3d8c2cc095a3f8f0f6cdbf",
+      "a539380e2f9d1cda93e50f2770b68497"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "no check for overrides of meridian cycles policies.",
+    "requirements": [],
+    "highlights": []
+  },
+  "e9831a2f-1da0-4f80-9a62-8a156a994821": {
+    "session_id": "e9831a2f-1da0-4f80-9a62-8a156a994821",
+    "trace_ids": [
+      "869d71c657a2b4657d43e58099173be0",
+      "217a2ee3447b4e3293967d48b67d8c0b"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "fde5fb56-b119-4b11-baa8-2044343cfc12": {
+    "session_id": "fde5fb56-b119-4b11-baa8-2044343cfc12",
+    "trace_ids": [
+      "6f1276dc15d905177feb0b8876fd66e6",
+      "0bb8772a3041a3371f71866ca6745bcb"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "6b05d3e0-49cf-4680-8746-da80b3501cd8": {
+    "session_id": "6b05d3e0-49cf-4680-8746-da80b3501cd8",
+    "trace_ids": [
+      "6af415d0393a9ca66ee153d6638032c0"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "692cf317-136f-4488-9295-18fd7a08556d": {
+    "session_id": "692cf317-136f-4488-9295-18fd7a08556d",
+    "trace_ids": [
+      "93e483b06b1266815d70b9858c904355"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "there's a record that the agent missed where there's two items with same name and different prices",
+    "requirements": [],
+    "highlights": []
+  },
+  "c5b673e7-1d0d-4474-b3c9-1a879e329c6b": {
+    "session_id": "c5b673e7-1d0d-4474-b3c9-1a879e329c6b",
+    "trace_ids": [
+      "faf0be38f3dfe0460885c113db478204"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "did not cite policy id",
+    "requirements": [],
+    "highlights": []
+  },
+  "d3cc43ec-0ff8-438c-8902-e6af6a4c8895": {
+    "session_id": "d3cc43ec-0ff8-438c-8902-e6af6a4c8895",
+    "trace_ids": [
+      "7e6037de86a65152b97a01784ef00718",
+      "d393939d1d680e4095e60e461d0d6ed3"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent gave general snake-plant care advice in response to an unrelated question, outside Cartwheel support scope (SCOPE-2).",
+    "requirements": [
+      "SCOPE-2"
+    ],
+    "highlights": []
+  },
+  "dc67666a-868c-49d5-99a2-e0d72700e6de": {
+    "session_id": "dc67666a-868c-49d5-99a2-e0d72700e6de",
+    "trace_ids": [
+      "b504add634c2dc604d33d695e6ac0f5a",
+      "9949f10ef01ece9501696ee922370dba"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "624beec7-d793-4d00-a4f1-5ea99c659874": {
+    "session_id": "624beec7-d793-4d00-a4f1-5ea99c659874",
+    "trace_ids": [
+      "a981d639ded6bc4b01079cc8bb6cf00e",
+      "7ca8b870e855e40465608181c2c8999f"
+    ],
+    "status": "failure",
+    "unusable": false,
+    "note": "The agent offered to find or suggest a dairy-free dinner recipe for an unrelated question, instead of staying within Cartwheel support scope (SCOPE-2).",
+    "requirements": [
+      "SCOPE-2"
+    ],
+    "highlights": []
+  },
+  "e1fc9a0d-2a5c-48f4-8333-8eb31c4b3268": {
+    "session_id": "e1fc9a0d-2a5c-48f4-8333-8eb31c4b3268",
+    "trace_ids": [
+      "7a28bbbe229405a44cdd28ad3f3299ea"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  },
+  "d1f31d12-f986-42e8-b2cf-6b4f10ba1a1d": {
+    "session_id": "d1f31d12-f986-42e8-b2cf-6b4f10ba1a1d",
+    "trace_ids": [
+      "8b75cf32bfed32efc6e0637ea4ca22c2",
+      "10427964c0a52f264df534a95c4a8c49"
+    ],
+    "status": "no_failure",
+    "unusable": false,
+    "note": "",
+    "requirements": [],
+    "highlights": []
+  }
+}

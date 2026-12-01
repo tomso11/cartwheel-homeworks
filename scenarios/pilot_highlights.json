@@ -1,0 +1,18 @@
+[
+  {
+    "id": "a1795113007626382",
+    "trace_id": "3a74c5076be4f9134d08638343b345f2",
+    "quote": "{\n  \"ok\": false,\n  \"error\": \"not_found\",\n  \"reason\": \"no store matching 'Blue Heron'\"\n}",
+    "idx": 2,
+    "note": "agent should have a way to search stores by fuzzy text match",
+    "ts": "2026-11-19T18:30:07.626Z"
+  },
+  {
+    "id": "a1795113111872773",
+    "trace_id": "dbe5d79aa051cd7d01ef5727b8fce9dc",
+    "quote": "{\n  \"ok\": true,\n  \"policy_id\": \"cw-returns\",\n  \"title\": \"Cartwheel return policy\",\n  \"audience\": \"al",
+    "idx": 6,
+    "note": "on this use of tool the agent should also be asking for the store specific return policy if any.",
+    "ts": "2026-11-19T18:31:51.872Z"
+  }
+]

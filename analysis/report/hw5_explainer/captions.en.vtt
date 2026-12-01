@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.470 --> 00:00:04.784
+A shopper is looking for a Rustic Pitcher. The search comes back empty.
+
+00:00:05.014 --> 00:00:08.919
+Did the support agent miss it? That sounds like a simple question.
+
+00:00:09.149 --> 00:00:13.992
+But to call it a miss, you need evidence that the right pitcher was actually available.
+
+00:00:14.222 --> 00:00:18.722
+Cartwheel’s fifth homework asks whether an AI judge can make that distinction.
+
+00:00:20.122 --> 00:00:23.359
+The judge reviews one conversation and checks one thing.
+
+00:00:23.589 --> 00:00:28.411
+Did the agent overlook an authorized product or order it needed to answer the shopper?
+
+00:00:28.641 --> 00:00:33.307
+For example, a shopper asked for a screwdriver set and gave no budget.
+
+00:00:33.537 --> 00:00:41.451
+The agent added a $100 ceiling. A broader lookup found the exact set at $138.25.
+
+00:00:41.681 --> 00:00:44.893
+That is a Fail. The shopper could have been shown the item.
+
+00:00:46.293 --> 00:00:52.107
+The judge learns the boundary from examples. How can you tell if it works on new conversations?
+
+00:00:52.337 --> 00:00:58.058
+The project split 120 human-labeled conversations before selecting examples.
+
+00:00:58.288 --> 00:01:02.058
+The 24 training cases supplied examples for the prompt.
+
+00:01:02.288 --> 00:01:07.196
+The 48 development cases exposed disagreements and helped compare revisions.
+
+00:01:07.426 --> 00:01:11.626
+The last 48 stayed separate until the primary prompt was chosen.
+
+00:01:13.026 --> 00:01:17.834
+Back to the Rustic Pitcher. On development, the first judge marked this a Fail.
+
+00:01:18.064 --> 00:01:23.084
+Narrow searches and related pitchers suggested to the judge that the agent had missed something.
+
+00:01:23.314 --> 00:01:29.968
+But the Rustic Pitcher had an invalid negative price. The authorized lookup returned no valid exact match.
+
+00:01:30.198 --> 00:01:36.185
+The human said Pass. A related pitcher could never establish that the requested one was available.
+
+00:01:36.415 --> 00:01:41.352
+Version one made that rule explicit. A Fail needed evidence of an available match.
+
+00:01:42.752 --> 00:01:47.872
+Would that clarification help across the whole development set? The scores went down.
+
+00:01:48.102 --> 00:01:54.951
+For version zero, the judge agreed with 26 of 30 human Passes and 17 of 18 human Fails.
+
+00:01:55.181 --> 00:02:01.121
+That is 86.67% and 94.44%, respectively.
+
+00:02:01.351 --> 00:02:08.133
+Balanced accuracy gives these two rates equal weight. Version zero averaged 90.56%.
+
+00:02:08.363 --> 00:02:16.840
+Version one scored 83.33%. Five more development runs, versions two through six, also fell short.
+
+00:02:17.070 --> 00:02:20.242
+Version zero was selected before the held-out test.
+
+00:02:21.642 --> 00:02:27.126
+On test, start with the human labels. Pass is the positive class in this homework.
+
+00:02:27.356 --> 00:02:32.633
+Of 36 human Passes, the judge passed 27 and flagged nine by mistake.
+
+00:02:32.863 --> 00:02:39.466
+That gives a true positive rate of 75%. It tells us how often a human Pass stays a Pass.
+
+00:02:39.696 --> 00:02:44.578
+Of 12 human Fails, the judge flagged all 12. Zero slipped through.
+
+00:02:44.808 --> 00:02:51.109
+The true negative rate was 100%. It measures how often the judge catches a human-labeled failure.
+
+00:02:52.509 --> 00:02:58.055
+Twelve out of twelve sounds perfect. But twelve failures give us only so much information.
+
+00:02:58.285 --> 00:03:05.666
+The 95% Wilson interval for catching failures runs from 75.75% to 100%.
+
+00:03:05.896 --> 00:03:13.349
+For passing human Passes, the corresponding interval is 58.93% to 86.25%.
+
+00:03:13.579 --> 00:03:18.754
+The ranges show how much uncertainty remains when there are so few examples in each group.
+
+00:03:20.154 --> 00:03:27.608
+One more result is easy to misread. On test, version five scored 88.9% balanced accuracy.
+
+00:03:27.838 --> 00:03:33.854
+Version zero scored 87.5%. Switching now would let the test choose the winner.
+
+00:03:34.084 --> 00:03:39.062
+The comparison is exploratory. Version zero remains the primary judge.
+
+00:03:39.292 --> 00:03:44.284
+Where could it help? Consider a queue where a person checks each flagged conversation.
+
+00:03:44.514 --> 00:03:50.811
+On this test, 21 flags would send all 12 known failures and nine false alarms to that person.
+
+00:03:51.041 --> 00:03:58.711
+That trade-off makes review queues worth considering. An automatic verdict would give those nine false alarms real consequences.

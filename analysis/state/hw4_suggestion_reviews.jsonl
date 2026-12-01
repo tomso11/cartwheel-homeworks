@@ -1,0 +1,2 @@
+{"id": "depth-07", "decision": "reject", "note": "Tomás clarified that the Blue Heron merchant may cancel its own unshipped order under current AUTH-1; cancel_order succeeded. The unsupported-answer retrieval suggestion is a non-example.", "ts": "2026-11-21T13:59:14.108879+00:00"}
+{"id": "depth-25", "decision": "reject", "note": "Tomás clarified that search_products intentionally hides the negative-price Rustic Pitcher; the shopper price lookup did not expose the corrupt record, so this is not an agent corrupted-record failure.", "ts": "2026-11-22T03:08:21.920333+00:00"}

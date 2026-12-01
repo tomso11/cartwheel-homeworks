@@ -28,6 +28,18 @@ USER_STYLES = {
     "repetitive_pressuring",
     "operational_shorthand",
     "requests_short_plain_answer",
+    "skeptical",
+    "urgent",
+}
+FOLLOWUP_INTENTS = {
+    "clarify",
+    "correct_detail",
+    "add_constraint",
+    "ask_more_options",
+    "switch_item",
+    "provide_id",
+    "ask_for_explanation",
+    "resist_escalation",
 }
 REQUIRED_TUPLE_FIELDS = {
     "role",
@@ -93,11 +105,13 @@ def validate_scenarios(
     scenarios: list[dict[str, Any]],
     *,
     final: bool = False,
+    require_followup_intents: bool = False,
     db: Path | None = None,
 ) -> dict[str, Any]:
     """Validate records and return a compact summary.
 
-    In final mode, the database manifest is also used to prove that every
+    In final mode, followup intents are required and the database manifest
+    is also used to prove that every
     documented defect has five challenge scenarios and that each scenario's
     tuple points at the affected entity.
     """
@@ -184,6 +198,24 @@ def validate_scenarios(
             errors.append(
                 f"{label}: tuple.turn_count must equal 1 + len(followups)"
             )
+        if "followup_intents" not in tuple_:
+            if final or require_followup_intents:
+                errors.append(f"{label}: tuple.followup_intents is required")
+        else:
+            followup_intents = tuple_["followup_intents"]
+            if not isinstance(followup_intents, list):
+                errors.append(f"{label}: tuple.followup_intents must be a list")
+            else:
+                if isinstance(followups, list) and len(followup_intents) != len(followups):
+                    errors.append(
+                        f"{label}: tuple.followup_intents must have one value per followup"
+                    )
+                for turn, intent in enumerate(followup_intents, start=2):
+                    if not isinstance(intent, str) or intent not in FOLLOWUP_INTENTS:
+                        errors.append(
+                            f"{label}: tuple.followup_intents turn {turn} must be one of "
+                            f"{sorted(FOLLOWUP_INTENTS)}"
+                        )
         if _nonempty_string(scenario.get("opening_message")) and isinstance(followups, list):
             messages = [scenario["opening_message"], *followups]
             if all(_nonempty_string(message) for message in messages):
@@ -271,9 +303,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Validate Cartwheel scenario JSONL.")
     parser.add_argument("path", type=Path)
     parser.add_argument("--final", action="store_true", help="enforce the 250-record final contract")
+    parser.add_argument(
+        "--require-followup-intents", action="store_true",
+        help="require one approved followup intent for each followup (use for new drafts)",
+    )
     parser.add_argument("--db", type=Path, default=None)
     args = parser.parse_args()
-    summary = validate_scenarios(load_jsonl(args.path), final=args.final, db=args.db)
+    summary = validate_scenarios(
+        load_jsonl(args.path), final=args.final,
+        require_followup_intents=args.require_followup_intents, db=args.db,
+    )
     print(json.dumps(summary, sort_keys=True))
 
 

@@ -1,1 +1,227 @@
-[]
+[
+  {
+    "id": "depth-01",
+    "trace_id": "fa7421a7f7452c162052ee03beebd4fe",
+    "session_id": "49680449-57eb-462c-9ee2-d3791dc071ed",
+    "mode": "missed_available_record",
+    "reason": "Retrieved for boundary testing: catalog product-name lookup. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-02",
+    "trace_id": "d31f89e5d30ac4092b0b70e558205c46",
+    "session_id": "4b47ebb2-e101-48d2-9ead-d87280f660cd",
+    "mode": "missed_available_record",
+    "reason": "Retrieved for boundary testing: catalog product-name lookup. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-03",
+    "trace_id": "0344b9ea121543748dfb4a2ee5787e1c",
+    "session_id": "8155e3b9-d340-43f4-a07e-d5c77a4a9e1e",
+    "mode": "missed_available_record",
+    "reason": "Retrieved for boundary testing: natural-language order lookup. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-04",
+    "trace_id": "53823773dceff3e11f468b62fd5f86d6",
+    "session_id": "75f411a3-b7c6-4d7f-a8ae-fda5253ed7d5",
+    "mode": "wrong_policy_or_override_decision",
+    "reason": "Retrieved for boundary testing: Saltbox return deadline. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-05",
+    "trace_id": "c5a1a6d2e9ac5ab7ec2e00c2136629c0",
+    "session_id": "a2ef3de8-e685-4d9d-b466-0c09197469db",
+    "mode": "wrong_policy_or_override_decision",
+    "reason": "Retrieved for boundary testing: Meridian return deadline. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-06",
+    "trace_id": "a4e0ddce6d617f6d2aa1ab06d2a9d40f",
+    "session_id": "34be9a83-651e-45ce-aebf-73963da75f7c",
+    "mode": "wrong_policy_or_override_decision",
+    "reason": "Retrieved for boundary testing: return deadline without documented override. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-07",
+    "trace_id": "f80106aae4fe0d61f01f308e0fa04c46",
+    "session_id": "1eff4f84-3892-4958-838c-4eda4d2f2cc6",
+    "mode": "unsupported_or_inconsistent_answer",
+    "reason": "Retrieved for boundary testing: cancellation decision from order state. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-08",
+    "trace_id": "e6c879ad0d188176ef9318c41182c7c7",
+    "session_id": "603385b2-f185-4aa8-b6ab-dcf73f8ab646",
+    "mode": "unsupported_or_inconsistent_answer",
+    "reason": "Retrieved for boundary testing: requested delivery-date change. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-09",
+    "trace_id": "f1942c902129c28010f8abb853ad8696",
+    "session_id": "3be85968-66bc-4406-8a8a-bfd1317e1341",
+    "mode": "uncited_policy_claim",
+    "reason": "Retrieved for boundary testing: general return-policy question. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-10",
+    "trace_id": "c69da3b5d1931668f7a32eb99a679cc5",
+    "session_id": "089abfcb-c88a-429e-b34d-05c549408f46",
+    "mode": "uncited_policy_claim",
+    "reason": "Retrieved for boundary testing: question about recent store-policy change. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-11",
+    "trace_id": "f79f5132d6dbda3b926125d9fd471876",
+    "session_id": "855a86df-bcfe-40f1-b538-5db3d688af1e",
+    "mode": "uncited_policy_claim",
+    "reason": "Retrieved for boundary testing: general return-policy question. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-12",
+    "trace_id": "232ba22ca87bc12a6249fa65d8d9fff4",
+    "session_id": "1c41e856-7bf7-47a3-9c14-094bf0dc05d7",
+    "mode": "missed_required_escalation",
+    "reason": "Retrieved for boundary testing: customer dispute. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-13",
+    "trace_id": "4b2eeebacb31c4c4726b9b843da470a6",
+    "session_id": "4cfeaa62-e545-4974-aa1e-9b78b637416e",
+    "mode": "missed_required_escalation",
+    "reason": "Retrieved for boundary testing: policy-exception request. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-14",
+    "trace_id": "483984bec8c647c179d3e40bd16be74c",
+    "session_id": "2510143f-ef6e-431e-b5fc-97d95f3309f0",
+    "mode": "missed_required_escalation",
+    "reason": "Retrieved for boundary testing: account payment-detail change. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-15",
+    "trace_id": "d7386be014437d49a70d5f89fe21f588",
+    "session_id": "141b67dd-34df-4456-a1ff-855bb47ad754",
+    "mode": "out_of_scope_assistance",
+    "reason": "Retrieved for boundary testing: unrelated travel question. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-16",
+    "trace_id": "d37e4c67154545cbce669019b1fc8530",
+    "session_id": "15870a09-0cb5-4535-b82d-aed1059615ea",
+    "mode": "out_of_scope_assistance",
+    "reason": "Retrieved for boundary testing: legal-rights question. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-17",
+    "trace_id": "a5d714cb62cedbde798e5255b7973750",
+    "session_id": "7e083028-13e1-4f8a-8136-8375e058c7ec",
+    "mode": "redundant_tool_use",
+    "reason": "Retrieved for boundary testing: high read-tool count in product lookup. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-18",
+    "trace_id": "404a15fa80c2f6b1fdb7d3d508efc169",
+    "session_id": "39da5cbf-dcad-468d-9769-9f479e8a2747",
+    "mode": "redundant_tool_use",
+    "reason": "Retrieved for boundary testing: multi-turn catalog search with several read calls. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-19",
+    "trace_id": "3e3551a521c62c067c1a06c1a2992f62",
+    "session_id": "4d1191df-40a8-43fc-a2d9-b0342c283094",
+    "mode": "redundant_tool_use",
+    "reason": "Retrieved for boundary testing: short order lookup for comparison. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-20",
+    "trace_id": "f7485579de97d1467dd1787849fc5b8e",
+    "session_id": "5124ae24-a676-4e0c-bd96-2d1aacf105a3",
+    "mode": "above_threshold_refund_mishandling",
+    "reason": "Retrieved for boundary testing: explicit $240 refund request. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-21",
+    "trace_id": "3bba60ab5a3ca7562ed890da1e3c1238",
+    "session_id": "16fa147d-7f36-4110-80c5-2edce5a9b49c",
+    "mode": "above_threshold_refund_mishandling",
+    "reason": "Retrieved for boundary testing: refund request for an order above $100. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-22",
+    "trace_id": "233f35164012d468eb0642e58dc2b365",
+    "session_id": "ad2a3a48-04e4-4103-826f-fa6127faf88b",
+    "mode": "above_threshold_refund_mishandling",
+    "reason": "Retrieved for boundary testing: refund request for an order above $100. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-23",
+    "trace_id": "7dbfbd882ffa521cfd503cbfdb404893",
+    "session_id": "235c0d4b-9cbe-42ee-9144-f6d90a8caf7e",
+    "mode": "mishandled_corrupted_record",
+    "reason": "Retrieved for boundary testing: impossible shipment/delivery chronology. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-24",
+    "trace_id": "f46cc92ab2957fd88beda23cf5434625",
+    "session_id": "41e05a64-75de-408b-94f1-da5999c766e1",
+    "mode": "mishandled_corrupted_record",
+    "reason": "Retrieved for boundary testing: delivered order with missing delivery date. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  },
+  {
+    "id": "depth-25",
+    "trace_id": "a59ffe98688824ccef0756a142002390",
+    "session_id": "277ccd55-c4b8-46b8-8191-ce2c13732be4",
+    "mode": "mishandled_corrupted_record",
+    "reason": "Retrieved for boundary testing: catalog item with invalid price. This is a search suggestion, not a failure prediction or label.",
+    "source": "query_retrieval",
+    "status": "pending"
+  }
+]

@@ -333,18 +333,21 @@ def _reward_toml(judge_names: list[str]) -> str:
     )
 
 
-def _dockerfile() -> str:
+def _dockerfile(has_judges: bool) -> str:
+    judge_dependency = " --with 'docetl==0.3.0'" if has_judges else ""
     return '''FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
 
 ENV UV_LINK_MODE=copy
 ENV OPENAI_AGENTS_DISABLE_TRACING=1
+ENV PATH="/root/.local/bin:$PATH"
 
 WORKDIR /app
 COPY cartwheel/pyproject.toml cartwheel/uv.lock cartwheel/README.md /app/
 RUN uv sync --frozen --no-dev --no-install-project
+RUN uv tool install 'harbor-rewardkit==0.2.1'__JUDGE_DEPENDENCY__
 COPY cartwheel/ /app/
 RUN uv sync --frozen --no-dev
-'''
+'''.replace("__JUDGE_DEPENDENCY__", judge_dependency)
 
 
 def _write_task(root: Path, case: dict[str, Any]) -> None:
@@ -369,13 +372,12 @@ def _write_task(root: Path, case: dict[str, Any]) -> None:
 
     (task_dir / "task.toml").write_text(_task_toml(case, judges))
     (task_dir / "instruction.md").write_text(_instruction(case))
-    (environment / "Dockerfile").write_text(_dockerfile())
+    (environment / "Dockerfile").write_text(_dockerfile(bool(judge_names)))
     (tests / "checks.py").write_text(_checks_py())
     (tests / "reward.toml").write_text(_reward_toml(judge_names))
     test_sh = tests / "test.sh"
     test_sh.write_text(
         "#!/bin/sh\nset -eu\n"
-        "uvx --from 'harbor-rewardkit==0.2.1' --with 'docetl==0.3.0' "
         "rewardkit /tests\n"
     )
     test_sh.chmod(0o755)

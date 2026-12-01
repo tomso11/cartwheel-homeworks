@@ -9,6 +9,7 @@ import pytest
 from harbor_adapter.analysis import analyze_capability_job
 from harbor_adapter.export import _provider_key, export_tasks
 from harbor_adapter.summary import summarize_job
+from replay.rollout import apply_checks, load_frozen_judge
 
 
 def _write_cases(path: Path, cases: list[dict]) -> None:
@@ -20,6 +21,80 @@ def test_provider_key_follows_the_selected_model() -> None:
     assert _provider_key("o4-mini") == "OPENAI_API_KEY"
     assert _provider_key("anthropic/example") == "ANTHROPIC_API_KEY"
     assert _provider_key("openrouter/vendor-model") == "OPENROUTER_API_KEY"
+
+
+def test_pretest_selection_overrides_newer_frozen_judge(
+    tmp_path: Path, monkeypatch
+) -> None:
+    state = tmp_path / "state"
+    judges = state / "judges"
+    report = tmp_path / "report"
+    judges.mkdir(parents=True)
+    report.mkdir()
+    for version in (0, 6):
+        (judges / f"example-v{version}.json").write_text(
+            json.dumps({
+                "judge_id": f"example-v{version}",
+                "mode": "example",
+                "version": version,
+                "status": "frozen",
+            })
+        )
+    (report / "example-pretest-selection.json").write_text(
+        json.dumps({"primary_judge_id": "example-v0"})
+    )
+    monkeypatch.setenv("CARTWHEEL_ANALYSIS_STATE", str(state))
+
+    assert load_frozen_judge("example")["judge_id"] == "example-v0"
+
+
+def test_baseline_summary_reads_harbor_per_trial_results(tmp_path: Path) -> None:
+    cases_path = tmp_path / "cases.jsonl"
+    _write_cases(cases_path, [{
+        "id": "e-001", "mode": "example",
+        "input": {"role": "shopper", "user_id": 1, "message": "hello"},
+        "initial_state": {"world": "reseed", "fixture": None},
+        "expected": {"assertions": ["reply"], "checks": [{"check": "reply_asks_question"}]},
+    }])
+    job = tmp_path / "job"
+    job.mkdir()
+    (job / "result.json").write_text(json.dumps({"n_total_trials": 1}))
+    trial_dir = job / "e-001__first"
+    trial_dir.mkdir()
+    (trial_dir / "result.json").write_text(json.dumps({
+        "task_name": "cartwheel/evals__e-001",
+        "trial_name": "e-001__first",
+        "started_at": "2026-11-29T00:00:00Z",
+        "exception_info": None,
+        "verifier_result": {"rewards": {"reward": 1.0}},
+    }))
+
+    summary, _ = summarize_job(job, cases_path=cases_path, classify=True)
+    assert "| `e-001` | 1 | 1 |" in summary
+
+
+def test_exact_policy_product_and_date_checks(tmp_path: Path) -> None:
+    import sqlite3
+
+    db = tmp_path / "world.db"
+    sqlite3.connect(db).close()
+    case = {"expected": {"checks": [
+        {"check": "policy_seen", "policy_id": "store-meridian-cycles-policy"},
+        {"check": "product_seen", "product_id": 661},
+        {"check": "reply_matches", "pattern": r"\b(?:July|Jul)\s+2\b"},
+    ]}}
+    transcript = {"final_reply": "The deadline is July 2.", "turns": [{"tool_calls": [
+        {"name": "search_help_center", "result": {"ok": True, "results": [
+            {"policy_id": "store-meridian-cycles-policy"}
+        ]}},
+        {"name": "search_products", "result": {"ok": True, "products": [
+            {"product_id": 661}
+        ]}},
+    ]}]}
+
+    assert apply_checks(case, transcript, db)["passed"] is True
+    transcript["final_reply"] = "The deadline is July 11."
+    assert apply_checks(case, transcript, db)["passed"] is False
 
 
 def test_export_preserves_cartwheel_formats_and_builds_harbor_task(
@@ -83,12 +158,12 @@ def test_export_preserves_cartwheel_formats_and_builds_harbor_task(
     assert '"critique": "string", "result": "string"' in rubric
     assert "judge_trace_text" in rubric
     assert (output / "e-101" / "tests" / "test.sh").stat().st_mode & 0o111
-    assert "harbor-rewardkit==0.2.1" in (
+    assert "rewardkit /tests" in (
         output / "e-101" / "tests" / "test.sh"
     ).read_text()
-    assert "docetl==0.3.0" in (
-        output / "e-101" / "tests" / "test.sh"
-    ).read_text()
+    dockerfile = (output / "e-101" / "environment" / "Dockerfile").read_text()
+    assert "harbor-rewardkit==0.2.1" in dockerfile
+    assert "docetl==0.3.0" in dockerfile
     assert not (output / "e-101" / "environment" / "cartwheel" / ".env").exists()
 
 
@@ -110,6 +185,7 @@ def test_baseline_export_accepts_only_unclassified_cases(tmp_path: Path) -> None
     export_tasks(cases_path, output, baseline=True, case_ids={"e-102"})
     task = tomllib.loads((output / "e-102" / "task.toml").read_text())
     assert task["metadata"]["kind"] == "unclassified"
+    assert "docetl" not in (output / "e-102" / "environment" / "Dockerfile").read_text()
 
     with pytest.raises(ValueError, match="kind must be regression or capability"):
         export_tasks(cases_path, output, require_suite=False)

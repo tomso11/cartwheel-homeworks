@@ -21,6 +21,7 @@ def valid_scenario() -> dict:
             "turn_count": 1,
             "difficulty": "ordinary",
             "user_style": "neutral_conversational",
+            "followup_intents": [],
             "order_id": 4127,
         },
         "opening_message": "Where is order 4127?",
@@ -41,6 +42,39 @@ def test_pilot_validation_accepts_contract() -> None:
         "challenge": 0,
         "data_quality": 0,
     }
+
+
+def test_legacy_pilot_without_followup_intents_still_valid() -> None:
+    scenario = valid_scenario()
+    scenario["tuple"].pop("followup_intents")
+    assert validate_scenarios([scenario])["records"] == 1
+
+
+@pytest.mark.parametrize("style", ["skeptical", "urgent"])
+def test_new_user_styles_are_valid(style: str) -> None:
+    scenario = valid_scenario()
+    scenario["tuple"]["user_style"] = style
+    assert validate_scenarios([scenario], require_followup_intents=True)["records"] == 1
+
+
+def test_followup_intents_match_followups() -> None:
+    scenario = valid_scenario()
+    scenario["followups"] = ["Actually, I meant the older one."]
+    scenario["tuple"].update(turn_count=2, followup_intents=["correct_detail"])
+    assert validate_scenarios([scenario], require_followup_intents=True)["records"] == 1
+    scenario["tuple"]["followup_intents"] = []
+    with pytest.raises(ScenarioValidationError, match="one value per followup"):
+        validate_scenarios([scenario], require_followup_intents=True)
+    scenario["tuple"]["followup_intents"] = ["not_a_real_intent"]
+    with pytest.raises(ScenarioValidationError, match="followup_intents turn 2"):
+        validate_scenarios([scenario], require_followup_intents=True)
+
+
+def test_new_drafts_require_followup_intents() -> None:
+    scenario = valid_scenario()
+    scenario["tuple"].pop("followup_intents")
+    with pytest.raises(ScenarioValidationError, match="followup_intents is required"):
+        validate_scenarios([scenario], require_followup_intents=True)
 
 
 @pytest.mark.parametrize(

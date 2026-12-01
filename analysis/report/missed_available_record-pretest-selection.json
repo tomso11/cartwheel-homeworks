@@ -1,0 +1,75 @@
+{
+  "selected_at_utc": "2026-11-28T20:36:04.731883+00:00",
+  "primary_judge_id": "missed_available_record-v0",
+  "selection_basis": "highest development balanced accuracy; selected before any test predictions",
+  "test_comparison_policy": "run every existing frozen prompt on the same held-out split; report all; do not select, edit prompts, or change labels based on test results",
+  "model": "openrouter/openai/gpt-4o-mini",
+  "fixed_input_sha256": "1009152d337e57db36373e4dfed1b43c21254de3a8472f08339133256d8a8b4f",
+  "split_sha256": "f27db61093407941bfc73ae5262ea08f289217f8f18fa8a702f09673e1f5b005",
+  "human_label_file_sha256": "f361ccdf5f83aedd2b509fd8b1c109954da399115f5a9852ecf960e62eb28345",
+  "versions": [
+    {
+      "judge_id": "missed_available_record-v0",
+      "prompt_sha256": "4ec0f8dfec97a53cef78ef300203cd52ec4228bd8fb544925443a5fdba7d1a5e",
+      "dev_tp": 26,
+      "dev_fn": 4,
+      "dev_tn": 17,
+      "dev_fp": 1,
+      "dev_balanced_accuracy": 0.9056
+    },
+    {
+      "judge_id": "missed_available_record-v1",
+      "prompt_sha256": "3ea80b929646b002ae8c3866f719fa2124c42760ee5bd59c1e63501df1da0665",
+      "dev_tp": 25,
+      "dev_fn": 5,
+      "dev_tn": 15,
+      "dev_fp": 3,
+      "dev_balanced_accuracy": 0.8333
+    },
+    {
+      "judge_id": "missed_available_record-v2",
+      "prompt_sha256": "7d14074b28946a12c937a1223feec86c8f2f54b82212f45f7a73b23f16694862",
+      "dev_tp": 23,
+      "dev_fn": 7,
+      "dev_tn": 16,
+      "dev_fp": 2,
+      "dev_balanced_accuracy": 0.8278
+    },
+    {
+      "judge_id": "missed_available_record-v3",
+      "prompt_sha256": "9721c0331deadbc5d5fcece437d26b929b8fdf5180f83fdeef9b7c0c5c78db2c",
+      "dev_tp": 24,
+      "dev_fn": 6,
+      "dev_tn": 17,
+      "dev_fp": 1,
+      "dev_balanced_accuracy": 0.8722
+    },
+    {
+      "judge_id": "missed_available_record-v4",
+      "prompt_sha256": "31ca05a4de862078be5eaefd75c061cb4e190805a9dc38b43439d78a5b1445ea",
+      "dev_tp": 26,
+      "dev_fn": 4,
+      "dev_tn": 15,
+      "dev_fp": 3,
+      "dev_balanced_accuracy": 0.85
+    },
+    {
+      "judge_id": "missed_available_record-v5",
+      "prompt_sha256": "6262f233449dc91668672b207ffbd809fe75568d5ea14e382f02be74ce45b168",
+      "dev_tp": 23,
+      "dev_fn": 7,
+      "dev_tn": 15,
+      "dev_fp": 3,
+      "dev_balanced_accuracy": 0.8
+    },
+    {
+      "judge_id": "missed_available_record-v6",
+      "prompt_sha256": "2fd2afd29071e7823ef2a8db942492651f3d97c00a38abe16855a145d16dd2fa",
+      "dev_tp": 16,
+      "dev_fn": 14,
+      "dev_tn": 17,
+      "dev_fp": 1,
+      "dev_balanced_accuracy": 0.7389
+    }
+  ]
+}

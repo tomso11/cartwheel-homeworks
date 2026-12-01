@@ -1,6 +1,6 @@
 # Homework 3, creating the support trace dataset
 
-Homework 3 asks you to create a collection of Cartwheel support traces for Homework 4. A *scenario* is a planned support request with *extra metadata* from the database and policy documents that the user request may not mention. When you run a scenario, Cartwheel records the conversation, model calls, and tool calls in a *trace*.
+Homework 3 asks you to create a collection of Cartwheel support traces for Homework 4. A _scenario_ is a planned support request with _extra metadata_ from the database and policy documents that the user request may not mention. When you run a scenario, Cartwheel records the conversation, model calls, and tool calls in a _trace_.
 
 You will begin by deciding which kinds of support requests to include. You will run 30 scenarios first, so you can fix unclear requests and confirm that the agent produces some failures. You will then create the full set of 250 scenarios and export their traces. In Homework 4, you will use the traces to find repeated failure patterns.
 
@@ -62,7 +62,7 @@ Ask your coding agent to follow the scenario skill. You will review the plan and
 
 ## Part A, plan the scenario dataset
 
-You will decide which kinds of support requests the dataset must include. A *dimension* is one way the requests can differ, such as the user's role or intent. Planning the dimensions before generation helps the coding agent create a varied dataset.
+You will decide which kinds of support requests the dataset must include. A _dimension_ is one way the requests can differ, such as the user's role or intent. Planning the dimensions before generation helps the coding agent create a varied dataset.
 
 Start a coding agent session from the repository root, then use the following prompt:
 
@@ -79,9 +79,13 @@ The plan must include the following dimensions:
 
 Add another dimension only when `SPEC.md` or the seeded data provides a reason for it. Each scenario also records its turn count, which equals one plus the number of followups; the validator checks it.
 
-The *coverage set* includes ordinary and difficult requests across every important dimension. The *challenge set* includes requests that are intentionally difficult, e.g., missing information, a correction across turns, a store policy override, an authorization boundary, or a damaged record.
+> > how would i go around finding data so that i decide to add another dimension adn how would that change my set in any way?
+
+The _coverage set_ includes ordinary and difficult requests across every important dimension. The _challenge set_ includes requests that are intentionally difficult, e.g., missing information, a correction across turns, a store policy override, an authorization boundary, or a damaged record.
 
 Record the group in `scenario_group` as either `coverage` or `challenge`. Do not include prompt injection or malicious documents, because Homework 8 covers deliberate attacks.
+
+> > does the agent split and produce these coverage adn challenge set on its own?
 
 The seeded database contains six deliberately damaged records. Read them before planning the challenge set:
 

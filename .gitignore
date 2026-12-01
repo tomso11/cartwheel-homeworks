@@ -13,6 +13,10 @@ scenarios/results/
 replay/results/
 monitoring/results/
 .harbor/
+.playwright-mcp/
+
+# Local Langfuse export used for trace recovery; keep it outside Git.
+/traces/support_traces.json
 
 # Python
 __pycache__/

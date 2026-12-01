@@ -173,6 +173,8 @@ The message leaves out the order number, the exact delivery date, and the return
 
 For scenarios with more than one turn, write one opening message and an ordered list of exact followup messages. Each followup must be plausible without knowing the agent's preceding response, because the followups are scripted before the agent runs. A followup like "Yes, go ahead with the refund" assumes the agent offered a refund, which it might not have. Instead, write followups that develop one coherent issue through clarification, correction, or added detail, such as "Actually, I think it was the desk organizer, not the vase."
 
+Consider plausible lookup outcomes as well as responses: an order search may find no matching order, so a later request to cancel that presumed order can be incoherent. Add relevant information without assuming a record was found. Do not repeat a question that may already have been answered, or introduce an unrelated product or identifier. If a planned followup cannot remain plausible across the likely outcomes, shorten or revise the plan and return it for human review; scripted messages cannot guarantee coherence with every actual response.
+
 Preserve the assigned language style in the followups. A terse user stays terse. A frustrated user stays frustrated. Do not polish every user into polite grammatical prose.
 
 ### Critic pass
