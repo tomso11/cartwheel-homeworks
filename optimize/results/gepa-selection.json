@@ -1,0 +1,23 @@
+{
+  "raw_best_candidate_index": 3,
+  "raw_best_search_score": 0.8,
+  "raw_best_rejected_reasons": [
+    "Copied the development case price $173.25 into the prompt",
+    "Named a development case store",
+    "Contradicted the issue_refund human-approval queue workflow"
+  ],
+  "selected_search_candidate_index": 1,
+  "selected_search_score": 0.7,
+  "sanitization": [
+    "Removed case-specific store and date",
+    "Removed hardcoded return-window number",
+    "Corrected merchant scope wording",
+    "Restored issue_refund queue behavior for eligible above-threshold requests"
+  ],
+  "sanitized_prompt_file": "optimize/results/gepa-sanitized-prompt.txt",
+  "sanitized_prompt_sha256": "5ad9d5eca4f9070e99e8154d57bff0ec598bff0a58de1e8c2b8531a7a1a3e7a3",
+  "committed_agent_candidate": "74f6bd6d0d647d9e6a1b77eeb87f5a23af0a55a7",
+  "exact_code_development_result": "optimize/results/development-gepa_committed-openrouter_mistralai_ministral-3b-2512-20261201-202150.json",
+  "exact_code_development_score": 0.666667,
+  "exact_code_write_pass_5": 1
+}

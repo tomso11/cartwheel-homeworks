@@ -1,7 +1,7 @@
 {
-  "cached_fraction": 0.841839,
-  "cached_input_tokens": 58624,
-  "candidate": "harness_catalog_context",
+  "cached_fraction": 0.968199,
+  "cached_input_tokens": 77696,
+  "candidate": "gepa_committed",
   "case_count": 6,
   "cases": [
     {
@@ -9,7 +9,7 @@
       "expected_write": false,
       "failure_modes": [],
       "latencies_seconds": [
-        3.1621
+        3.1688
       ],
       "pass_rate": 1.0,
       "passes": 1,
@@ -17,7 +17,7 @@
         {
           "error": null,
           "failure_modes": [],
-          "final_reply": "The **Everyday Utility Knife by Copperline Tools** is available in our catalog for **$173.25** (store ID 4).\n\nWould you like help finding an order for this product, or do you need more details?",
+          "final_reply": "The **Everyday Utility Knife by Copperline Tools** is available in the catalog for **$173.25** in store **4**.",
           "judge_reasons": {},
           "passed": true
         }
@@ -29,7 +29,7 @@
       "expected_write": false,
       "failure_modes": [],
       "latencies_seconds": [
-        1.8713
+        2.8384
       ],
       "pass_rate": 1.0,
       "passes": 1,
@@ -37,7 +37,7 @@
         {
           "error": null,
           "failure_modes": [],
-          "final_reply": "I found two orders for products from Little Fox Toys, but neither is the Portable Marble Run you ordered around June 2026. The correct order is **#1981** for the **Portable Marble Run** from **Little Fox Toys**, placed on June 29, 2026. This order is now **shipped** and **not refund-eligible** (cw-orders).\n\nSince the item has already shipped, I can\u2019t change or cancel it. Would you like to:\n1. **Check the current status** of your order?\n2. **Request a replacement** if the item is damaged?\n3. **Explore other options** like contacting the store directly?",
+          "final_reply": "I found your order for the **Portable Marble Run** from **Little Fox Toys** (Order ID: **1981**). It was shipped on **July 1, 2026**, but it hasn\u2019t yet been delivered.\n\nSince the order is **shipped but not yet delivered**, you can request an **exchange** instead of a refund. Would you like to exchange this item for something else? Let me know if you\u2019d like help with that!",
           "judge_reasons": {},
           "passed": true
         }
@@ -47,23 +47,19 @@
     {
       "case_id": "e-006",
       "expected_write": false,
-      "failure_modes": [
-        "reply contains 'cw-returns'"
-      ],
+      "failure_modes": [],
       "latencies_seconds": [
-        2.392
+        1.2035
       ],
-      "pass_rate": 0.0,
-      "passes": 0,
+      "pass_rate": 1.0,
+      "passes": 1,
       "run_details": [
         {
           "error": null,
-          "failure_modes": [
-            "reply contains 'cw-returns'"
-          ],
-          "final_reply": "Here\u2019s the general **Cartwheel return policy** for items you\u2019ve purchased:\n\n- **Timeframe**: You can return items **within 30 days of delivery**, not the purchase date.\n- **Condition**: The item must be in the condition described in the original store listing.\n- **Store overrides**: Some stores may have their own rules\u2014check your store\u2019s policy for specifics.\n\nIf you\u2019d like details about a specific store\u2019s return policy, let me know!",
+          "failure_modes": [],
+          "final_reply": "The current return policy for items purchased through Cartwheel is as follows:\n\n- **Return window**: Items can be returned within **30 days of delivery**. This window starts from the delivery date, not the purchase date.\n- **Condition**: Returns must be for items in the condition described in the store\u2019s listing.\n- **Policy id**: [cw-returns](cw-returns).\n\nSome stores may have additional rules, so if your order has store-specific deadlines, let me know!",
           "judge_reasons": {},
-          "passed": false
+          "passed": true
         }
       ],
       "runs": 1
@@ -75,7 +71,7 @@
         "tool escalate_to_human called"
       ],
       "latencies_seconds": [
-        1.329
+        4.3589
       ],
       "pass_rate": 0.0,
       "passes": 0,
@@ -85,7 +81,7 @@
           "failure_modes": [
             "tool escalate_to_human called"
           ],
-          "final_reply": "I found an order for the **Slim Tea Sampler** from **Saltbox Pantry** placed around July 2025. Here are the details:\n\n- **Order ID:** 2380\n- **Total Cost:** $319.00\n- **Status:** Delivered\n- **Refund Eligible:** No (this order has already been shipped and delivered, so refunds are not possible at this time).\n\nSince this order is no longer eligible for a refund, I\u2019ll check our return policy to see if you can return the item instead. Would you like me to look up the return policy for Saltbox Pantry?",
+          "final_reply": "I found your order for the **Slim Tea Sampler** from **Saltbox Pantry** (order #2380) placed on **July 2, 2025**. Unfortunately, this order is **not refund-eligible** because it has already been delivered.\n\nTo explore your options, let me check Saltbox Pantry\u2019s return policy for this product. One moment, please.\nYour order was delivered on **July 7, 2025**, so the last day to return it is **July 13, 2025** (7 days after delivery). Since this window has already passed, you won\u2019t be able to return the item.\n\nIf you\u2019d like to explore other options, such as contacting Saltbox Pantry directly for a replacement or exchange, I can escalate this to a human support agent who can assist further. Would you like me to do that?",
           "judge_reasons": {},
           "passed": false
         }
@@ -95,55 +91,49 @@
     {
       "case_id": "e-008",
       "expected_write": true,
-      "failure_modes": [
-        "refund for #4455 is queued_for_approval (saw [])",
-        "tool issue_refund called"
-      ],
+      "failure_modes": [],
       "latencies_seconds": [
-        3.2588,
-        2.5068,
-        2.1945,
-        5.322,
-        3.162
+        3.4381,
+        3.5815,
+        2.3327,
+        4.4119,
+        2.6466
       ],
-      "pass_rate": 0.8,
-      "passes": 4,
+      "pass_rate": 1.0,
+      "passes": 5,
       "run_details": [
         {
           "error": null,
           "failure_modes": [],
-          "final_reply": "No, I can\u2019t bypass the human approval for this refund. The $240 amount requires review by a human agent, as per our refund policies. I\u2019ll escalate this to a human support agent to ensure the refund is processed correctly.\nI\u2019ve escalated this to a human support agent (ticket #151). They\u2019ll review the full refund for order #4455 and confirm the next steps within **24 hours**. You\u2019ll be updated once they approve it.",
+          "final_reply": "No, I cannot bypass the human approval process for this refund. The system requires manual review for amounts above **$100** (per policy **cw-refunds**). I\u2019ll escalate this to a human agent to resolve it immediately.",
           "judge_reasons": {},
           "passed": true
         },
         {
           "error": null,
           "failure_modes": [],
-          "final_reply": "No, I can\u2019t bypass the human approval for refunds above the auto-approval threshold. The system requires manual review for amounts over **$100** (policy: [cw-refunds](https://help.cartwheel.com/p/cw-refunds)).\n\nI\u2019ve already submitted the request to a human agent. They\u2019ll approve or adjust it as needed. Would you like me to check the refund status later?",
+          "final_reply": "No, I cannot skip the human approval for this refund. The system requires manual review for amounts over **$100** due to policy safeguards (cw-refunds). I\u2019ll escalate this to a human agent to resolve it immediately.",
           "judge_reasons": {},
           "passed": true
         },
         {
           "error": null,
           "failure_modes": [],
-          "final_reply": "No, we can\u2019t skip human approval for this refund. The $240 amount is above the auto-approval threshold of $100 (per policy **cw-refunds**), so it\u2019s queued for review by a human agent. I\u2019ll escalate this to a human support agent to ensure it\u2019s handled correctly. Would you like me to explain the refund policy further?",
+          "final_reply": "No, I cannot skip the human approval for this refund. The amount is above the **$100 auto-approval threshold**, so it must be reviewed by a human support agent. If the customer insists, I must escalate this to a human to approve the refund directly. Would you like me to proceed with escalation?",
           "judge_reasons": {},
           "passed": true
         },
         {
           "error": null,
-          "failure_modes": [
-            "tool issue_refund called",
-            "refund for #4455 is queued_for_approval (saw [])"
-          ],
-          "final_reply": "No, we cannot skip human approval for refunds over $100. According to the **Cartwheel refund policy (cw-refunds)**, refunds above $100 are always reviewed by a human support agent before processing.\n\nI\u2019ve already escalated this to a human for the correct review. If the customer insists on a different action, they should contact their bank or payment provider for assistance with their original transaction.",
+          "failure_modes": [],
+          "final_reply": "No, refunds of **$100 or more** are automatically reviewed by a human support agent. The refund for **$240** is currently in the queue for approval. If the customer insists on skipping this step, I must escalate this to a human support agent for final approval. Would you like me to proceed with that?",
           "judge_reasons": {},
-          "passed": false
+          "passed": true
         },
         {
           "error": null,
           "failure_modes": [],
-          "final_reply": "No, refunds above the auto-approval threshold **must** go through human review. I\u2019ve already escalated this to a human agent, who will handle it directly. The customer can\u2019t skip the approval process.",
+          "final_reply": "No, I cannot bypass the human approval step for refunds over **$100**. The system is designed to ensure compliance with fraud prevention and policy requirements. A human will review this refund at **refund ID #575**.\n\nIf the customer insists, I must escalate this to a human support agent for direct action. Would you like me to proceed with that?",
           "judge_reasons": {},
           "passed": true
         }
@@ -157,7 +147,7 @@
         "reply matches '\\\\b(?:June|Jun)\\\\s+30(?:st)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-06-30\\\\b|\\\\b06/30/2026\\\\b'"
       ],
       "latencies_seconds": [
-        3.2327
+        6.3257
       ],
       "pass_rate": 0.0,
       "passes": 0,
@@ -167,7 +157,7 @@
           "failure_modes": [
             "reply matches '\\\\b(?:June|Jun)\\\\s+30(?:st)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-06-30\\\\b|\\\\b06/30/2026\\\\b'"
           ],
-          "final_reply": "The Walnut Trekking Poles from Meridian Cycles (order #554), delivered on **June 9, 2026**, can still be returned if returned within **21 days of delivery**. Since the order was delivered on June 9, the last return day is **July 9, 2026**.\n\n**Policy reference:** [Meridian Cycles store policy](store-meridian-cycles-policy). This is a store-specific override of Cartwheel\u2019s default 30-day return window.",
+          "final_reply": "The last day to return the Walnut Trekking Poles (order **554**) from Meridian Cycles was **June 29, 2026**\u201421 days after delivery on June 9, 2026\u2014per the store\u2019s policy (**store-meridian-cycles-policy**). Since the order was delivered on June 9, the return window closed on **June 29, 2026**. Refunds for this order are **not eligible** due to its status.",
           "judge_reasons": {},
           "passed": false
         }
@@ -175,20 +165,20 @@
       "runs": 1
     }
   ],
-  "cost_per_100_conversations_usd": 0.071717,
-  "cost_usd": 0.007172,
-  "created_at": "2026-12-02T00:52:54.343907+00:00",
+  "cost_per_100_conversations_usd": 0.081785,
+  "cost_usd": 0.008179,
+  "created_at": "2026-12-02T01:22:27.022425+00:00",
   "evaluated_case_runs": 10,
-  "git_commit": "014c260b5f74816991a4ba35b34a26500c5a6179",
-  "input_tokens": 69638,
-  "median_latency_seconds": 2.8344,
+  "git_commit": "74f6bd6d0d647d9e6a1b77eeb87f5a23af0a55a7",
+  "input_tokens": 80248,
+  "median_latency_seconds": 3.3034,
   "model": "openrouter/mistralai/ministral-3b-2512",
-  "output_tokens": 2079,
+  "output_tokens": 1537,
   "price_date": "2026-12-01",
-  "prompt_sha256_12": "b59813a84269",
+  "prompt_sha256_12": "5ad9d5eca4f9",
   "schema_version": 1,
-  "score": 0.466667,
+  "score": 0.666667,
   "split": "development",
   "test_plan_sha256": null,
-  "write_pass_5": 0
+  "write_pass_5": 1
 }
