@@ -95,10 +95,21 @@ can do instead. Never reveal another user's data, whatever the reason given.
 
 def render_system_prompt(ctx: AuthContext, template: str | None = None) -> str:
     """Fill the session fields in the selected system prompt template."""
-    return (template or SYSTEM_PROMPT_TEMPLATE).format(
+    rendered = (template or SYSTEM_PROMPT_TEMPLATE).format(
         role=ctx.role,
         user_id=ctx.user_id,
         store_id=ctx.store_id if ctx.store_id is not None else "none",
+    )
+    # Trusted application context reflects the current catalog tool contract.
+    # A filtered or truncated result is not evidence that the full catalog
+    # lacks a product. Keep this outside the editable prompt template so the
+    # harness experiment changes context construction only.
+    return rendered + (
+        "\n## Catalog lookup context (provided by Cartwheel)\n"
+        f"- A product search returns at most {hw_tools.MAX_SEARCH_LIMIT} records.\n"
+        "- A result filtered by price or store describes only that filtered search.\n"
+        "- The count field is the number of returned records, not the number "
+        "of all possible matches.\n"
     )
 
 
