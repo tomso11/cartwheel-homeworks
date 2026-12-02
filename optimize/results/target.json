@@ -1,0 +1,12 @@
+{
+  "failure_mode": "missed_available_record",
+  "source": "HW4 reviewed sample: 15 of 100 selected traces (nonrepresentative sample fraction, not population prevalence); HW5 accepted judge missed_available_record-v0",
+  "prevalence": 0.15,
+  "requirement": "LOOK-1",
+  "example_trace_ids": [
+    "8ae37361c7bc4e6a194bbe0674d5746b",
+    "6d9287f007d505a4bcae5c50ca8e0204",
+    "a19c223e1db0e0de853d134d84454537"
+  ],
+  "why_agent_can_change_it": "In the first trace, an authorized order existed but the agent did not find it. In the second, the agent found a matching record but said it had not. In the third, it used a different order instead of the one from the requested month. Prompt, tool, or harness changes can improve authorized lookup, compare records with the user's date and other details, and verify the final answer against retrieved results."
+}
