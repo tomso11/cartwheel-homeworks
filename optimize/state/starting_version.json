@@ -1,0 +1,18 @@
+{
+  "comparison_models": [
+    "openrouter/openai/gpt-5.5",
+    "openrouter/qwen/qwen3.5-35b-a3b",
+    "openrouter/mistralai/ministral-3b-2512"
+  ],
+  "created_at": "2026-12-02T00:36:13.877432+00:00",
+  "development_model": "openrouter/mistralai/ministral-3b-2512",
+  "development_result": "/Users/tsoracco/Projects/cartwheel-homeworks/optimize/results/latest-development.json",
+  "development_score": 0.3,
+  "git_commit": "1277199044b854117fe542f98827336d3da1fc4d",
+  "grader_sha256": "1d3b1316d2a4b76df5dcd980e682883957c96737108317ed3b757fe765c1047a",
+  "kind": "starting",
+  "model_selection_sha256": "b57071457efd8fafc0ba779643cc628ae19089e7db887023e0767fbf2e29376e",
+  "prompt_sha256_12": "fd95f3569517",
+  "split_membership_sha256": "63f46703b3bace57388ad4313dc129c144197c73159d3ef2498c648ba64137cb",
+  "write_pass_5": 0
+}
