@@ -1,0 +1,21 @@
+{
+  "cases_sha256": "1fe28d3511b886cd3e669f4be018303cd02283934e309dd54ff84778ff18b2c5",
+  "created_at": "2026-12-02T00:34:10.787739+00:00",
+  "development_case_ids": [
+    "e-001",
+    "e-004",
+    "e-006",
+    "e-007",
+    "e-008",
+    "e-009"
+  ],
+  "grader_sha256": "1d3b1316d2a4b76df5dcd980e682883957c96737108317ed3b757fe765c1047a",
+  "membership_sha256": "63f46703b3bace57388ad4313dc129c144197c73159d3ef2498c648ba64137cb",
+  "seed": "cartwheel-hw8-v1",
+  "test_case_ids": [
+    "e-002",
+    "e-003",
+    "e-005",
+    "e-010"
+  ]
+}

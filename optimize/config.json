@@ -1,13 +1,13 @@
 {
-  "price_date": "REPLACE_WITH_YYYY-MM-DD",
+  "price_date": "2026-12-01",
   "models": {
-    "development_and_search": "glm-5.2",
-    "comparison": ["gpt-5.5", "claude-opus-4-6", "glm-5.2"],
-    "gepa_reflection": "anthropic/claude-opus-4-6"
+    "development_and_search": "openrouter/mistralai/ministral-3b-2512",
+    "comparison": ["openrouter/openai/gpt-5.5", "openrouter/qwen/qwen3.5-35b-a3b", "openrouter/mistralai/ministral-3b-2512"],
+    "gepa_reflection": "openrouter/openai/gpt-5.5"
   },
   "prices_per_million_tokens_usd": {
-    "claude-opus-4-6": {"input": null, "output": null},
-    "glm-5.2": {"input": null, "output": null},
-    "gpt-5.5": {"input": null, "output": null}
+    "openrouter/openai/gpt-5.5": {"input": 5.0, "output": 30.0},
+    "openrouter/qwen/qwen3.5-35b-a3b": {"input": 0.065, "output": 0.75},
+    "openrouter/mistralai/ministral-3b-2512": {"input": 0.1, "output": 0.1}
   }
 }
