@@ -401,12 +401,7 @@ def search_products(
     max_price_usd: float | None = None,
     limit: int = 5,
 ) -> dict[str, Any]:
-    """Search products by keywords, optionally filtering by store or price.
-
-    Every query word must match the title or description. max_price_usd hides
-    products above that price, so leave it unset unless the shopper asked for
-    a price limit. If a precise query returns no products, try fewer keywords.
-    """
+    """Search the product catalog, optionally within one store or under a price."""
     ctx = wrapper.context
     try:
         result = hw_tools.search_products(
