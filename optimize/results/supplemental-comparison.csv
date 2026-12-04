@@ -1,0 +1,6 @@
+configuration,name,score,cost_per_100_conversations_usd,model,git_commit,dominated
+1,starting-version-model-1,0.75,2.219,openrouter/openai/gpt-5.5,1277199044b854117fe542f98827336d3da1fc4d,True
+2,starting-version-model-2,0.75,0.094804,openrouter/qwen/qwen3.5-35b-a3b,1277199044b854117fe542f98827336d3da1fc4d,True
+3,starting-version-model-3,0.25,0.048873,openrouter/mistralai/ministral-3b-2512,1277199044b854117fe542f98827336d3da1fc4d,False
+4,final-version-model-3,0.75,0.073568,openrouter/mistralai/ministral-3b-2512,26a2223b382479cef511df54502ca7829744d9c3,False
+5,part-c-prompt-model-3,0.25,0.06045,openrouter/mistralai/ministral-3b-2512,da67f8213cbabd9c696b0b45e940e0e0d8a9343f,True

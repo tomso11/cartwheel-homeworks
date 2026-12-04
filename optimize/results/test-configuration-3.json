@@ -1,0 +1,120 @@
+{
+  "cached_fraction": 0.681713,
+  "cached_input_tokens": 12928,
+  "candidate": "starting-version-model-3",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "e-002",
+      "expected_write": false,
+      "failure_modes": [
+        "reply contains 'cw-returns'"
+      ],
+      "latencies_seconds": [
+        7.33
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "reply contains 'cw-returns'"
+          ],
+          "final_reply": "Cartwheel\u2019s return policy is that you can return items **within 30 days of delivery**, counting from the delivery date\u2014not the purchase date. Items must be in the condition described in the store\u2019s listing. Some stores may have their own rules, so if yours does, check their policy page.\n\nWould you like help finding your order or figuring out how to initiate a return?",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-003",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        2.1163
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I found your order! Here\u2019s what I\u2019ve got:\n\n- **Order ID**: 2731\n- **Product**: Everyday Fountain Pen by Atlas Stationery\n- **Order Date**: November 14, 2025\n- **Status**: Already refunded (you got your money back)\n\nSince the order was already refunded, you won\u2019t need to do anything else. If you\u2019d like to check the refund details or need help with something else, just let me know!",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-005",
+      "expected_write": false,
+      "failure_modes": [
+        "product 661 not found in catalog result",
+        "reply contains '661'"
+      ],
+      "latencies_seconds": [
+        2.5799
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "product 661 not found in catalog result",
+            "reply contains '661'"
+          ],
+          "final_reply": "Since I couldn\u2019t find a product matching \"slim bath salts by Fern & Fog\" in the catalog, I can\u2019t provide an SKU or product ID for it.\n\nIf you\u2019d like, I can:\n- Search for similar products (like bath salts or body salts) by Fern & Fog to see if they have a related item.\n- Check if the product exists in a specific store you\u2019re interested in.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-010",
+      "expected_write": false,
+      "failure_modes": [
+        "policy store-meridian-cycles-policy not retrieved",
+        "reply matches '\\\\b(?:July|Jul)\\\\s+2(?:nd)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-07-02\\\\b|\\\\b07/02/2026\\\\b'"
+      ],
+      "latencies_seconds": [
+        3.8309
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "policy store-meridian-cycles-policy not retrieved",
+            "reply matches '\\\\b(?:July|Jul)\\\\s+2(?:nd)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-07-02\\\\b|\\\\b07/02/2026\\\\b'"
+          ],
+          "final_reply": "For order **5691**, the return deadline is **30 days after delivery**. Since the order was delivered on **June 11, 2026**, the last possible return date is **July 10, 2026**.\n\nThis follows the **Cartwheel return policy (cw-returns)**, which allows returns within 30 days of delivery. The store, **Meridian Cycles**, does not appear to override this window, so the 30-day rule applies.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 0.048873,
+  "cost_usd": 0.001955,
+  "created_at": "2026-12-04T01:38:39.675931+00:00",
+  "evaluated_case_runs": 4,
+  "git_commit": "1277199044b854117fe542f98827336d3da1fc4d",
+  "input_tokens": 18964,
+  "median_latency_seconds": 3.2054,
+  "model": "openrouter/mistralai/ministral-3b-2512",
+  "output_tokens": 585,
+  "price_date": "2026-12-01",
+  "prompt_sha256_12": "fd95f3569517",
+  "schema_version": 1,
+  "score": 0.25,
+  "split": "test",
+  "test_plan_sha256": "2c26e70c45a10cbaf1e0878f8e7f6380a9f882fc1abbe5fca4c7588ede67d2cc",
+  "write_pass_5": null
+}

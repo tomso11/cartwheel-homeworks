@@ -1,0 +1,118 @@
+{
+  "cached_fraction": 0.731866,
+  "cached_input_tokens": 17152,
+  "candidate": "part-c-prompt-model-3",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "e-002",
+      "expected_write": false,
+      "failure_modes": [
+        "reply contains 'cw-returns'"
+      ],
+      "latencies_seconds": [
+        4.6404
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "reply contains 'cw-returns'"
+          ],
+          "final_reply": "Cartwheel\u2019s return policy is that you can return items **within 30 days of delivery**, counting from the delivery date\u2014not the purchase date. The item must be in the condition described in the store\u2019s listing. Some stores may have their own rules, so you can check the store\u2019s policy page for specifics.\n\nWould you like help finding your order or the store\u2019s return details?",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-003",
+      "expected_write": false,
+      "failure_modes": [
+        "reply contains '2731'"
+      ],
+      "latencies_seconds": [
+        2.1656
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "reply contains '2731'"
+          ],
+          "final_reply": "I found your order! You purchased the **Everyday Fountain Pen from Atlas Stationery** on **November 14, 2025**, and it was shipped on November 15 and delivered by November 20.\n\nSince your order was already **refunded** (cw-orders-refunded), you won\u2019t need to do anything further. If you\u2019d like to check the refund details or need help with anything else, just let me know!",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-005",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        4.3012
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "The product you're looking for is identified by its **product ID** in the catalog:\n\n- **Product ID:** `661`\n\nHowever, I don\u2019t have direct access to the **SKU** (Stock Keeping Unit) for this product. If you need the SKU, I\u2019d recommend checking the product page on the store\u2019s website or contacting the merchant directly.",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-010",
+      "expected_write": false,
+      "failure_modes": [
+        "policy store-meridian-cycles-policy not retrieved",
+        "reply matches '\\\\b(?:July|Jul)\\\\s+2(?:nd)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-07-02\\\\b|\\\\b07/02/2026\\\\b'"
+      ],
+      "latencies_seconds": [
+        3.89
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "policy store-meridian-cycles-policy not retrieved",
+            "reply matches '\\\\b(?:July|Jul)\\\\s+2(?:nd)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-07-02\\\\b|\\\\b07/02/2026\\\\b'"
+          ],
+          "final_reply": "For order **5691**, the customer\u2019s **Compact Trekking Poles** from **Meridian Cycles** were delivered on **June 11, 2026**. Under Cartwheel\u2019s return policy (**cw-returns**), the return window is **30 days from delivery**, so the last possible return date is:\n\n**July 10, 2026**.\n\nThe item must be in the condition described in the store\u2019s listing. If Meridian Cycles has its own return policy, it may override this window\u2014please check their store page for store-specific details.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 0.06045,
+  "cost_usd": 0.002418,
+  "created_at": "2026-12-04T01:39:15.944462+00:00",
+  "evaluated_case_runs": 4,
+  "git_commit": "da67f8213cbabd9c696b0b45e940e0e0d8a9343f",
+  "input_tokens": 23436,
+  "median_latency_seconds": 4.0956,
+  "model": "openrouter/mistralai/ministral-3b-2512",
+  "output_tokens": 744,
+  "price_date": "2026-12-01",
+  "prompt_sha256_12": "b59813a84269",
+  "schema_version": 1,
+  "score": 0.25,
+  "split": "test",
+  "test_plan_sha256": "91a2e730d2e2e1319fe0f2661c4b99ff03983a874093a39b24fb396c4c1f93e6",
+  "write_pass_5": null
+}

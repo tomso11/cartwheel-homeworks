@@ -1,0 +1,110 @@
+{
+  "cached_fraction": 0.141701,
+  "cached_input_tokens": 4096,
+  "candidate": "starting-version-model-2",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "e-002",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        5.9538
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "\n\nBased on Cartwheel's return policy (cw-returns), here are the key details for items you've purchased:\n\n- **Return window**: You can return items within **30 days of delivery**, not from the purchase date\n- **Item condition**: Items must be in the condition described by the store's listing\n- **Store variations**: Individual stores may override the standard 30-day window, so it's always worth checking the specific store's policy\n\nIf you're considering returning an item, I'd be happy to help you look up your specific order to check the exact delivery date and confirm your return eligibility. Would you like me to check on any particular order?",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-003",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        12.124
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "\n\nI'll help you find your order for the Everyday Fountain Pen. Let me search for your orders using that product name.\n\n\n\n\nGreat! I found your order for the Everyday Fountain Pen from Atlas Stationery. Here are the details:\n\n- **Order ID**: 2731\n- **Product**: Everyday Fountain Pen\n- **Store**: Atlas Stationery\n- **Status**: Refunded\n- **Ordered**: November 14, 2025\n- **Shipped**: November 15, 2025\n- **Delivered**: November 20, 2025\n- **Total amount**: $284.75\n\nI can see this order has been refunded and is no longer eligible for refund. Is there something specific you'd like to know about this order or do you need any other help with it?",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-005",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        6.031
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "\n\nBased on the search results, here are the product IDs for the Slim Bath Salts products:\n\n- **Product ID 685** - Store ID 18 - $151.25\n- **Product ID 661** - Store ID 17 - $166.50\n\nThese are the product IDs for the Slim Bath Salts items I found in the catalog. The search results don't include SKU information, but these product IDs are what you'll use to reference these items in the system.\n\nWould you like more details about either of these products?",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-010",
+      "expected_write": false,
+      "failure_modes": [
+        "policy store-meridian-cycles-policy not retrieved",
+        "reply matches '\\\\b(?:July|Jul)\\\\s+2(?:nd)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-07-02\\\\b|\\\\b07/02/2026\\\\b'"
+      ],
+      "latencies_seconds": [
+        10.9693
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "policy store-meridian-cycles-policy not retrieved",
+            "reply matches '\\\\b(?:July|Jul)\\\\s+2(?:nd)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-07-02\\\\b|\\\\b07/02/2026\\\\b'"
+          ],
+          "final_reply": "\n\nTo provide the return deadline, I need to check the refund eligibility policy regarding time limits. Let me search for policies about returns and refunds on Compact Trekking Poles or general return deadlines.\n\n\n\n\n\n\n\nThe help center search results don't explicitly state a specific return deadline (e.g., \"30 days after delivery\"). However, I can see from the order that it was delivered on June 11, 2026, and it is currently marked as refund eligible. \n\nLet me check if there's any policy document that specifies the time limit for returns. Since the standard dispute period is 60 days after delivery (from cw-disputes), but refunds might have a different window.\n\n\n\n\nBased on my search of the help center, I couldn't find a specific policy document that explicitly states the return deadline in days after delivery. However, I can see from order 5691 that:\n\n- It was delivered on June 11, 2026\n- It is currently marked as refund eligible (refund_eligible: True)\n\nThe dispute policy mentions that buyers can dispute charges for up to 60 days after delivery, but this refers to charge disputes rather than standard returns. \n\nSince I cannot find explicit documentation stating the exact return deadline (e.g., 30 days, 45 days, or 60 days), and the order appears to still be refund eligible, I cannot definitively tell you the last possible date for the customer to return this order without more specific policy information.\n\nI should escalate this to a human support agent who can access the complete return policy documentation to provide an accurate deadline.\n\n\n\n\nI've checked the available policy documents and order details for order 5691. The order was delivered on June 11, 2026, and is currently showing as refund eligible. However, I couldn't find explicit documentation in our help center that specifies the exact return deadline (e.g., \"30 days after delivery\").\n\nThe only time limit I found was for charge disputes (60 days after delivery under policy cw-disputes), which is different f",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 0.094804,
+  "cost_usd": 0.003792,
+  "created_at": "2026-12-04T01:38:20.217454+00:00",
+  "evaluated_case_runs": 4,
+  "git_commit": "1277199044b854117fe542f98827336d3da1fc4d",
+  "input_tokens": 28906,
+  "median_latency_seconds": 8.5001,
+  "model": "openrouter/qwen/qwen3.5-35b-a3b",
+  "output_tokens": 2551,
+  "price_date": "2026-12-01",
+  "prompt_sha256_12": "fd95f3569517",
+  "schema_version": 1,
+  "score": 0.75,
+  "split": "test",
+  "test_plan_sha256": "2c26e70c45a10cbaf1e0878f8e7f6380a9f882fc1abbe5fca4c7588ede67d2cc",
+  "write_pass_5": null
+}

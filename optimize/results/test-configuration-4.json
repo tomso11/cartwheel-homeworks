@@ -1,0 +1,110 @@
+{
+  "cached_fraction": 0.7196,
+  "cached_input_tokens": 20736,
+  "candidate": "final-version-model-3",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "e-002",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        4.6523
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "Cartwheel\u2019s return policy (policy id: **cw-returns**) allows you to return items **30 days after delivery**. The return window starts from the delivery date, not the purchase date, and items must be in the condition described in the store\u2019s listing. If you bought from a specific store, check that store\u2019s policy for any store-specific deadlines or rules.",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-003",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        2.8229
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I found your order for the **Everyday Fountain Pen** from **Atlas Stationery** (order ID **2731**):\n\n- **Ordered:** November 14, 2025\n- **Shipped:** November 15, 2025\n- **Delivered:** November 20, 2025\n- **Status:** Already refunded (no further action needed).\n\nSince the order was already refunded, you won\u2019t need to take any further steps. If you\u2019d like to track a return or need help with something else, let me know!",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-005",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        2.7109
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "The product IDs for the Slim Bath Salts by Fern & Fog Skincare are:\n\n- **Store 18:** Product ID **685**\n- **Store 17:** Product ID **661**\n\nIf you need the SKUs, I\u2019d need to check the details for each store individually. Would you like me to look up the SKUs for these?",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-010",
+      "expected_write": false,
+      "failure_modes": [
+        "policy store-meridian-cycles-policy not retrieved",
+        "reply matches '\\\\b(?:July|Jul)\\\\s+2(?:nd)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-07-02\\\\b|\\\\b07/02/2026\\\\b'"
+      ],
+      "latencies_seconds": [
+        3.9319
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "policy store-meridian-cycles-policy not retrieved",
+            "reply matches '\\\\b(?:July|Jul)\\\\s+2(?:nd)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-07-02\\\\b|\\\\b07/02/2026\\\\b'"
+          ],
+          "final_reply": "The last possible date to return order **5691** (Compact Trekking Poles from Meridian Cycles) is **June 21, 2026** (30 days after delivery on June 11, 2026), per the **cw-returns** policy. The store does not override this window.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 0.073568,
+  "cost_usd": 0.002943,
+  "created_at": "2026-12-04T01:38:57.409897+00:00",
+  "evaluated_case_runs": 4,
+  "git_commit": "26a2223b382479cef511df54502ca7829744d9c3",
+  "input_tokens": 28816,
+  "median_latency_seconds": 3.3774,
+  "model": "openrouter/mistralai/ministral-3b-2512",
+  "output_tokens": 611,
+  "price_date": "2026-12-01",
+  "prompt_sha256_12": "5ad9d5eca4f9",
+  "schema_version": 1,
+  "score": 0.75,
+  "split": "test",
+  "test_plan_sha256": "2c26e70c45a10cbaf1e0878f8e7f6380a9f882fc1abbe5fca4c7588ede67d2cc",
+  "write_pass_5": null
+}

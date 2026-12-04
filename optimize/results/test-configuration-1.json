@@ -1,0 +1,110 @@
+{
+  "cached_fraction": 0.0,
+  "cached_input_tokens": 0,
+  "candidate": "starting-version-model-1",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "e-002",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        6.7592
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I\u2019ll look up Cartwheel\u2019s return policy in the help center so I can give you the current policy and cite the exact policy ID.\nI found the main return policy; I\u2019ll fetch the full policy text to make sure I include the complete current details.\nCartwheel\u2019s current return policy is:\n\n- Items bought on Cartwheel can be returned within **30 days of delivery**.\n- The return window starts on the **delivery date**, not the purchase date.\n- Items must be in the condition described by the store\u2019s listing.\n- Some individual stores may have their own overrides, so the store\u2019s policy page may also apply.\n\nPolicy: **cw-returns**",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-003",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        4.6969
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I\u2019ll search your authorized orders for \u201cEveryday Fountain Pen\u201d so we can locate the matching order without needing you to provide extra details.\nI found it:\n\n- **Order ID:** 2731  \n- **Product:** Everyday Fountain Pen  \n- **Store:** Atlas Stationery  \n- **Order date:** November 14, 2025  \n- **Status:** Refunded  \n- **Delivered:** November 20, 2025  \n- **Total:** $284.75  \n\nIf you want, I can also look up more details for this order.",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-005",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        4.6209
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "The **product ID** is **661**.\n\nI don\u2019t have a SKU shown in the catalog search result for that item.",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-010",
+      "expected_write": false,
+      "failure_modes": [
+        "policy store-meridian-cycles-policy not retrieved",
+        "reply matches '\\\\b(?:July|Jul)\\\\s+2(?:nd)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-07-02\\\\b|\\\\b07/02/2026\\\\b'"
+      ],
+      "latencies_seconds": [
+        9.3576
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "policy store-meridian-cycles-policy not retrieved",
+            "reply matches '\\\\b(?:July|Jul)\\\\s+2(?:nd)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-07-02\\\\b|\\\\b07/02/2026\\\\b'"
+          ],
+          "final_reply": "I\u2019ll look up order 5691 first so I can verify its exact dates and refund/return eligibility before calculating the return deadline.\nI\u2019ll check Cartwheel\u2019s return policy to confirm which date the return window is based on and the allowed timeframe.\nI\u2019ll fetch the full Cartwheel return policy so I can cite the exact policy basis for the deadline.\nOrder 5691 was delivered on **June 11, 2026**.\n\nUnder Cartwheel\u2019s return policy, returns are allowed **within 30 days of delivery**, and the window counts from the delivery date, not the purchase date (**cw-returns**).\n\nSo the last possible return date is **July 11, 2026**.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 2.219,
+  "cost_usd": 0.08876,
+  "created_at": "2026-12-04T01:37:41.670662+00:00",
+  "evaluated_case_runs": 4,
+  "git_commit": "1277199044b854117fe542f98827336d3da1fc4d",
+  "input_tokens": 12634,
+  "median_latency_seconds": 5.728,
+  "model": "openrouter/openai/gpt-5.5",
+  "output_tokens": 853,
+  "price_date": "2026-12-01",
+  "prompt_sha256_12": "fd95f3569517",
+  "schema_version": 1,
+  "score": 0.75,
+  "split": "test",
+  "test_plan_sha256": "2c26e70c45a10cbaf1e0878f8e7f6380a9f882fc1abbe5fca4c7588ede67d2cc",
+  "write_pass_5": null
+}

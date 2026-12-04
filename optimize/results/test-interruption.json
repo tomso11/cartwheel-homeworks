@@ -8,5 +8,7 @@
   "test_results_inspected": false,
   "resume_command": "uv run python -m optimize.frontier run",
   "attempts": 2,
-  "last_attempt_result": "The same OpenRouter 402 weight_exceeds_budget error occurred before configuration 1 completed"
+  "last_attempt_result": "The same OpenRouter 402 weight_exceeds_budget error occurred before configuration 1 completed",
+  "resolved_at": "2026-12-04T01:38:58.275371+00:00",
+  "resolution": "The frozen official batch and pre-registered Part C supplement completed after OpenRouter credits were added"
 }
