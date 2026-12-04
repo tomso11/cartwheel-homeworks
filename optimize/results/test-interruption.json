@@ -6,5 +6,7 @@
   "completed_configurations": [],
   "official_plan_sha256": "2c26e70c45a10cbaf1e0878f8e7f6380a9f882fc1abbe5fca4c7588ede67d2cc",
   "test_results_inspected": false,
-  "resume_command": "uv run python -m optimize.frontier run"
+  "resume_command": "uv run python -m optimize.frontier run",
+  "attempts": 2,
+  "last_attempt_result": "The same OpenRouter 402 weight_exceeds_budget error occurred before configuration 1 completed"
 }
