@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-12-04T01:17:48.092935+00:00",
+  "purpose": "Supplemental Part C prompt comparison registered before held-out results; official four-configuration frontier remains unchanged",
+  "official_test_plan_sha256": "2c26e70c45a10cbaf1e0878f8e7f6380a9f882fc1abbe5fca4c7588ede67d2cc",
+  "split_membership_sha256": "63f46703b3bace57388ad4313dc129c144197c73159d3ef2498c648ba64137cb",
+  "configurations": [
+    {
+      "configuration": 5,
+      "name": "part-c-prompt-model-3",
+      "parent": "starting-version-model-3",
+      "git_commit": "da67f8213cbabd9c696b0b45e940e0e0d8a9343f",
+      "model": "openrouter/mistralai/ministral-3b-2512"
+    }
+  ],
+  "plan_sha256": "91a2e730d2e2e1319fe0f2661c4b99ff03983a874093a39b24fb396c4c1f93e6"
+}
