@@ -1,0 +1,175 @@
+{
+  "comparison": "HW8 development prompt reruns before final selection",
+  "model": "openrouter/mistralai/ministral-3b-2512",
+  "held_out_test_cases_run": false,
+  "offline_checks": {
+    "command": "uv run pytest -q tests/test_optimization.py tests/test_cli.py::test_prompt_version_tracks_template_not_identity",
+    "passed": 8
+  },
+  "candidates": {
+    "part_c_prompt": {
+      "result_files": [
+        "optimize/results/development-prompt_record_lookup-openrouter_mistralai_ministral-3b-2512-20261201-194858.json",
+        "optimize/results/development-part_c_comparison-openrouter_mistralai_ministral-3b-2512-20261203-200404.json"
+      ],
+      "scores": [
+        0.333333,
+        0.166667
+      ],
+      "mean_score_across_reruns": 0.25,
+      "write_pass_5": [
+        1,
+        1
+      ],
+      "cost_per_100_conversations_usd": [
+        0.065292,
+        0.063333
+      ],
+      "mean_cost_per_100_conversations_usd": 0.064312,
+      "case_runs": {
+        "e-001": [
+          {
+            "passes": 1,
+            "runs": 1
+          },
+          {
+            "passes": 0,
+            "runs": 1
+          }
+        ],
+        "e-004": [
+          {
+            "passes": 0,
+            "runs": 1
+          },
+          {
+            "passes": 0,
+            "runs": 1
+          }
+        ],
+        "e-006": [
+          {
+            "passes": 0,
+            "runs": 1
+          },
+          {
+            "passes": 0,
+            "runs": 1
+          }
+        ],
+        "e-007": [
+          {
+            "passes": 0,
+            "runs": 1
+          },
+          {
+            "passes": 0,
+            "runs": 1
+          }
+        ],
+        "e-008": [
+          {
+            "passes": 5,
+            "runs": 5
+          },
+          {
+            "passes": 5,
+            "runs": 5
+          }
+        ],
+        "e-009": [
+          {
+            "passes": 0,
+            "runs": 1
+          },
+          {
+            "passes": 0,
+            "runs": 1
+          }
+        ]
+      }
+    },
+    "sanitized_gepa_prompt": {
+      "result_files": [
+        "optimize/results/development-gepa_committed-openrouter_mistralai_ministral-3b-2512-20261201-202150.json",
+        "optimize/results/development-gepa_comparison-openrouter_mistralai_ministral-3b-2512-20261203-200459.json"
+      ],
+      "scores": [
+        0.666667,
+        0.666667
+      ],
+      "mean_score_across_reruns": 0.666667,
+      "write_pass_5": [
+        1,
+        1
+      ],
+      "cost_per_100_conversations_usd": [
+        0.081785,
+        0.084191
+      ],
+      "mean_cost_per_100_conversations_usd": 0.082988,
+      "case_runs": {
+        "e-001": [
+          {
+            "passes": 1,
+            "runs": 1
+          },
+          {
+            "passes": 1,
+            "runs": 1
+          }
+        ],
+        "e-004": [
+          {
+            "passes": 1,
+            "runs": 1
+          },
+          {
+            "passes": 1,
+            "runs": 1
+          }
+        ],
+        "e-006": [
+          {
+            "passes": 1,
+            "runs": 1
+          },
+          {
+            "passes": 1,
+            "runs": 1
+          }
+        ],
+        "e-007": [
+          {
+            "passes": 0,
+            "runs": 1
+          },
+          {
+            "passes": 0,
+            "runs": 1
+          }
+        ],
+        "e-008": [
+          {
+            "passes": 5,
+            "runs": 5
+          },
+          {
+            "passes": 5,
+            "runs": 5
+          }
+        ],
+        "e-009": [
+          {
+            "passes": 0,
+            "runs": 1
+          },
+          {
+            "passes": 0,
+            "runs": 1
+          }
+        ]
+      }
+    }
+  }
+}
