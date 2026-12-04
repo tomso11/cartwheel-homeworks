@@ -1,0 +1,10 @@
+{
+  "attempted_configuration": 1,
+  "error_source": "OpenRouter",
+  "error_code": 402,
+  "reason": "The first GPT-5.5 request maximum cost exceeded available OpenRouter credits",
+  "completed_configurations": [],
+  "official_plan_sha256": "2c26e70c45a10cbaf1e0878f8e7f6380a9f882fc1abbe5fca4c7588ede67d2cc",
+  "test_results_inspected": false,
+  "resume_command": "uv run python -m optimize.frontier run"
+}
