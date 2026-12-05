@@ -1,0 +1,12 @@
+candidate,model,development_score,write_pass_5,cost_per_100_conversations_usd,median_latency_seconds,frontier_status
+final,openrouter/mistralai/ministral-3b-2512,0.666667,1,0.083997,2.4183,dominated
+hw9-baseline,openrouter/mistralai/ministral-3b-2512,0.666667,1,0.075111,3.5271,frontier
+fewer-tokens-1,openrouter/mistralai/ministral-3b-2512,0.666667,1,0.081029,4.3994,dominated
+fewer-tokens-2,openrouter/mistralai/ministral-3b-2512,0.666667,1,0.080391,4.3803,dominated
+fewer-tokens-3,openrouter/mistralai/ministral-3b-2512,0.666667,1,0.082963,3.223,dominated
+cache-before-1,openrouter/openai/gpt-4o-mini,0.5,1,0.055176,4.2657,dominated
+cache-before-2,openrouter/openai/gpt-4o-mini,0.5,1,0.05349,4.0055,frontier
+cache-before-3,openrouter/openai/gpt-4o-mini,0.466667,0,0.054081,3.8559,dominated
+cache-after-1,openrouter/openai/gpt-4o-mini,0.3,0,0.05098,3.3632,dominated
+cache-after-2,openrouter/openai/gpt-4o-mini,0.266667,0,0.044166,3.036,frontier
+cache-after-3,openrouter/openai/gpt-4o-mini,0.3,0,0.046039,2.8439,frontier
