@@ -1,0 +1,15 @@
+{
+  "split": "dev",
+  "examples": 48,
+  "minimum_agreement_with_oracle": 0.95,
+  "eligible_thresholds": [
+    0.96,
+    0.99,
+    1.0
+  ],
+  "proxy_model": "openrouter/mistralai/ministral-3b-2512",
+  "oracle_judge_id": "missed_available_record-v0",
+  "oracle_cost_per_verdict_usd_estimate": 0.00043400297619047623,
+  "cost_method": "Proxy token usage at optimize/config.json list prices plus the HW5 aggregate estimated oracle cost per fallback. Excludes cached-input discounts and the initial failed proxy response.",
+  "threshold_frozen": false
+}
