@@ -95,6 +95,7 @@ def run(model: str, split: str, output: Path) -> dict:
             ],
             temperature=0,
             max_tokens=400,
+            response_format={"type": "json_object"},
         )
         result, confidence, critique = parse_response(response.choices[0].message.content or "")
         usage = response.usage

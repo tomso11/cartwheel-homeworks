@@ -1,0 +1,18 @@
+{
+  "split": "dev",
+  "proxy_model": "openrouter/mistralai/ministral-3b-2512",
+  "oracle_judge_id": "missed_available_record-v0",
+  "oracle_model": "openrouter/openai/gpt-4o-mini",
+  "examples": 48,
+  "proxy_oracle_agreements": 41,
+  "proxy_human_agreements": 38,
+  "oracle_human_agreements": 43,
+  "proxy_input_tokens": 97486,
+  "proxy_output_tokens": 8370,
+  "proxy_list_price_per_million_usd": {
+    "input": 0.1,
+    "output": 0.1
+  },
+  "proxy_list_cost_usd": 0.010586,
+  "cost_note": "Estimate from saved token usage at OpenRouter list prices, excluding cached-input discounts; one initial malformed response was billed but has no saved usage and is excluded."
+}
