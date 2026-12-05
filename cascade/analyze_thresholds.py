@@ -29,6 +29,8 @@ def oracle_cost_per_verdict() -> float:
 
 
 def main() -> None:
+    if (RESULTS / "selection.json").exists():
+        raise ValueError("threshold already frozen; refusing to recompute development selection")
     proxy = read_json(RESULTS / "proxy-dev-openrouter_mistralai_ministral-3b-2512.json")
     records = proxy["records"]
     oracle = read_json(ROOT / "analysis/state/judges/missed_available_record-v0.json")
