@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-12-05T16:03:40.264989+00:00",
+  "split": "test",
+  "threshold": 0.96,
+  "minimum_agreement_with_oracle": 0.95,
+  "examples": 48,
+  "agreement_with_oracle": 0.9583333333333334,
+  "disagreements_with_oracle": 2,
+  "agreement_with_human_labels": 0.8541666666666666,
+  "proxy_share": 0.6041666666666666,
+  "proxy_verdicts": 29,
+  "oracle_fallbacks": 19,
+  "cost_per_1000_verdicts_usd": 0.405222,
+  "meets_minimum_agreement": true,
+  "cost_method": "Proxy token usage at optimize/config.json list prices plus the HW5 aggregate estimated oracle cost per fallback; excludes cached-input discounts."
+}

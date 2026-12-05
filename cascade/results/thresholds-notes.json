@@ -11,5 +11,6 @@
   "oracle_judge_id": "missed_available_record-v0",
   "oracle_cost_per_verdict_usd_estimate": 0.00043400297619047623,
   "cost_method": "Proxy token usage at optimize/config.json list prices plus the HW5 aggregate estimated oracle cost per fallback. Excludes cached-input discounts and the initial failed proxy response.",
-  "threshold_frozen": false
+  "threshold_frozen": true,
+  "selected_threshold": 0.96
 }

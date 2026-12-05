@@ -1,0 +1,12 @@
+{
+  "selected_at_utc": "2026-12-05T16:00:48.086997+00:00",
+  "split_used_for_selection": "dev",
+  "minimum_agreement_with_oracle": 0.95,
+  "threshold": 0.96,
+  "proxy_model": "openrouter/mistralai/ministral-3b-2512",
+  "proxy_prompt_hash": "7e00571d0ab155a713ca924a6c24fa78d1ac9289914bfea0863db0d8e84dc91b",
+  "oracle_judge_id": "missed_available_record-v0",
+  "oracle_prompt_hash": "6bcdcdcf6b70",
+  "development_agreement_with_oracle": 0.979167,
+  "threshold_frozen": true
+}

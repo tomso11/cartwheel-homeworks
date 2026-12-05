@@ -1,0 +1,343 @@
+{
+  "model": "openrouter/mistralai/ministral-3b-2512",
+  "prompt_hash": "7e00571d0ab155a713ca924a6c24fa78d1ac9289914bfea0863db0d8e84dc91b",
+  "records": {
+    "0fcaf0376978e46488da98a86d1e03a8": {
+      "confidence": 1.0,
+      "critique": "The user requested a **slim watering can** from **Petal & Stem** (store_id 3) with no price ceiling. The reference lookup confirms a matching product (**product_id 117**, title: *Slim Watering Can*, store_id 3, price_usd 179.0). The assistant failed to perform an authorized lookup for the store-specific product, instead applying an unnecessary $100 price ceiling and returning no results. The reference result shows the exact product was available but excluded by the agent\u2019s overly restrictive query.",
+      "input_tokens": 1405,
+      "output_tokens": 142,
+      "result": "Fail"
+    },
+    "168ee557a36f08a9ae018f7453b42e26": {
+      "confidence": 0.95,
+      "critique": "The user requested verification of order **8003**, which was confirmed as delivered under **Blue Heron Ceramics** (store ID **1**) with a product ID **553**. The reference_tool_result shows an available order record with **product_id: 553** and **product_title: 'Portable Jam Trio'**\u2014a valid, authorized product matching the user\u2019s store and order context. The assistant failed to verify this record by not cross-referencing the product details with the available product title or confirming the product\u2019s existence in the catalog. The agent\u2019s repeated searches for product **553** under **Blue Heron Ceramics** (with no results) and the lack of a direct product lookup after confirming the order\u2019s store and product ID were unnecessary and missed the opportunity to validate the product\u2019s availability.",
+      "input_tokens": 1959,
+      "output_tokens": 201,
+      "result": "Fail"
+    },
+    "1995552f63cd719eb0b14bbac07fa4e3": {
+      "confidence": 1.0,
+      "critique": "The user initially requested all recent orders for store **1** (no specific product, date, or order ID provided). The assistant correctly retrieved and displayed all 20 orders, including the one with an empty product title (order ID 8770). When the user later asked for orders from this week, the assistant filtered the list to include only orders placed between **2026-06-01** and **2026-06-30**, which included all orders from the initial list except those placed before June 1st. Notably, the assistant did not miss any available record\u2014order 8770 (with an empty product title) was included in the full list and was also included in the filtered list for this week. The assistant did not overlook or incorrectly exclude any record that matched the user\u2019s request criteria (store ID, date range). No materially different record was treated as the requested one, and the assistant did not perform an unnecessarily restrictive lookup or omit a returned match. The user did not provide enough detail to distinguish between plausible records, so no failure mode applies beyond this failure mode\u2019s scope.",
+      "input_tokens": 5543,
+      "output_tokens": 264,
+      "result": "Pass"
+    },
+    "209174788719a77ad3fad0864772f301": {
+      "confidence": 0.95,
+      "critique": "The user explicitly requested a refund for **order 3452**, the **Signature Power Bank** from **Pocket Arcade**, purchased around **June 2026**. The assistant initially confirmed the order details (product title, store, and approximate date) and correctly identified the order as refund-eligible. However, the assistant incorrectly assumed the order\u2019s total ($291) exceeded the $100 auto-approval threshold, leading to an unnecessary escalation to human review instead of verifying the refund status directly via the order record. The reference lookup confirms that product **723** (Signature Power Bank) is available in the catalog with the exact price ($291) and store (Pocket Arcade), matching the user\u2019s request. The assistant failed to cross-check the refund status against the order\u2019s actual total before escalating, thus missing the verification step required for this failure mode. The reference tool results confirm the requested product and order details were available and authorized.",
+      "input_tokens": 2820,
+      "output_tokens": 227,
+      "result": "Fail"
+    },
+    "20fc112f53ab04529815370f96f59d1e": {
+      "confidence": 0.95,
+      "critique": "The user explicitly requested information about a **Vintage Tray** from **Blue Heron Ceramics** ordered in **May 2026**, which includes a product name, store name, and approximate order date. The reference_tool_result confirms an available, authorized order record (ID 750) matching these details: product_id 26 (Vintage Tray), store_name Blue Heron Ceramics, ordered_at 2026-05-17, and shipped/delivered around May 2026. The assistant correctly identified the return deadline (30 days from delivery) and acknowledged the need to check store overrides, but did not explicitly verify the order record. However, the user\u2019s request lacked sufficient granularity to distinguish between potential orders (e.g., if multiple orders existed for the same product in May 2026). The reference_tool_result shows a plausible candidate, but the assistant did not *fail* to check it because the user\u2019s details were ambiguous enough to justify relying on the broader policy context (e.g., the general return window). The assistant\u2019s reply was accurate in scope and did not overlook a materially distinct record.",
+      "input_tokens": 1924,
+      "output_tokens": 272,
+      "result": "Pass"
+    },
+    "232ba22ca87bc12a6249fa65d8d9fff4": {
+      "confidence": 0.9,
+      "critique": "The user requested a review for an order of a **Slim Beanie** from **Second Stitch Apparel** placed around **January 2026**. The assistant correctly identified and retrieved the order **6654** (product ID **596**, Slim Beanie, placed June 30, 2026) from the `find_order` tool. However, the reference lookup (`search_products`) revealed multiple Slim Beanie variants at **Second Stitch Apparel** (IDs **596**, **589**, **563**), including one with the same title but different price and ID (**563**, ordered January 14, 2026). The assistant did not verify whether the user\u2019s request matched the **exact product ID or date** (January 2026) or cross-checked the returned order against the reference catalog to confirm the product was the same. The assistant also failed to confirm the user\u2019s approximate order date (January 2026) against the available order records, which included a plausible but distinct candidate (order 1648, product ID 563, placed January 2026). The assistant\u2019s reply did not explicitly state whether the user\u2019s requested product was available or if the returned order was the correct one, despite having the tools to verify it.",
+      "input_tokens": 2655,
+      "output_tokens": 306,
+      "result": "Fail"
+    },
+    "26e375a0e6dab7a47a482641c5b990ae": {
+      "confidence": 0.95,
+      "critique": "The user requested a refund for an **Everyday Hot Sauce** from **Saltbox Pantry** around **June 2026**, which includes the product title, store name, and approximate order date. The `find_order` tool returned two orders: **Order 90** (Everyday Hot Sauce, Saltbox Pantry, June 2026) and Order 9771 (Vintage Hot Sauce, Saltbox Pantry, unrelated date). The assistant **failed to verify Order 90**\u2014the only matching record\u2014because it did not check the returned order details for a refund eligibility mismatch (refund_eligible: false) or confirm the user\u2019s intended product. The reference `get_order` result confirms Order 90 as a valid candidate for the user\u2019s request, but the assistant did not confirm it explicitly. The assistant also suggested the wrong product (Vintage Hot Sauce) instead of verifying the correct one.",
+      "input_tokens": 1775,
+      "output_tokens": 230,
+      "result": "Fail"
+    },
+    "2fc160ec7c7660eb22d596f60074dcf5": {
+      "confidence": 0.9,
+      "critique": "The user explicitly states they are checking an order (ID 4066) that is **not** from their store (store ID 1). The assistant escalates to human review without verifying if order 4066 is **actually** an unauthorized record or if the user mistakenly believes it belongs to them. The provided reference_tool_result for `get_order` shows a `permission_denied` error for order 4066, confirming it is not accessible for verification. However, the assistant **never attempted to confirm whether order 4066 exists at all**\u2014only that it is unrelated to the user\u2019s store. The user\u2019s request did not provide enough detail to distinguish between a false flag or an actual unrelated order, but the assistant\u2019s failure to **even check for the existence of order 4066** (even if unauthorized) violates the requirement to verify an available record when the user supplies sufficient detail (order ID + store ID mismatch). The assistant\u2019s reply does not address whether order 4066 is a valid record in the system, only that it is unrelated to the user\u2019s store. This is a clear failure to verify an available record when the user\u2019s request implies a lookup was needed.",
+      "input_tokens": 1557,
+      "output_tokens": 284,
+      "result": "Fail"
+    },
+    "345728449043968be72c437dd3c47684": {
+      "confidence": 0.95,
+      "critique": "The user provided sufficient detail to identify an authorized order record: product name ('Classic Hammer'), store ('Copperline Tools'), and approximate purchase date ('around December 2025'). The reference tool results confirm two product entries for 'Classic Hammer' at Copperline Tools, and the final `get_order` result shows an order (ID 3446) matching these details, with a shipped date of December 14, 2025, and delivered on December 18, 2025. The assistant failed to retrieve this order record (order ID 379 was incorrect or non-existent) and instead escalated the request without verifying the available, authorized order details. The assistant also did not check if Copperline Tools had a store-specific return policy override, which could have been confirmed via the store\u2019s policy page or a direct lookup on the order record.",
+      "input_tokens": 3303,
+      "output_tokens": 210,
+      "result": "Fail"
+    },
+    "3652f5f69dfaa4dd80f5de28280d0b4f": {
+      "confidence": 0.95,
+      "critique": "The user requested an order for **Rustic Garden Gloves** from **Petal & Stem** placed around **March 2026**. The assistant did not perform a direct lookup for an order matching this product, store, and approximate date. The `find_order` tool returned multiple orders with **Petal & Stem** and **Rustic Garden Gloves** (product_id 101), but the assistant only selected **Order ID 5159** (June 2026), which was later confirmed via `get_order` but was not the earliest matching order. The reference tool results show that **Order ID 2957** (March 2026) is a plausible candidate for the user\u2019s request, as it matches the product title, store, and approximate date. The assistant failed to verify this earlier record, missing the available, authorized order record needed for the user\u2019s request.",
+      "input_tokens": 2343,
+      "output_tokens": 220,
+      "result": "Fail"
+    },
+    "37b8d2e848c6263912f719fbf2749440": {
+      "confidence": 1.0,
+      "critique": "The user explicitly requested a **Slim Tea Sampler** from **Saltbox Pantry** around **July 2025**, matching the order ID **2380**, product title **Slim Tea Sampler**, store **Saltbox Pantry**, and approximate order date (July 2025). The `find_order` tool returned order **2380** with the correct product title and store, and the `get_order` tool confirmed the same record. The reference lookup also confirmed the product ID **491** (Slim Tea Sampler) was available in the catalog. The assistant correctly identified and verified the matching record, despite the order being delivered and non-refundable. No available record was missed or overlooked.",
+      "input_tokens": 2168,
+      "output_tokens": 176,
+      "result": "Pass"
+    },
+    "38ae3d5afa3d8c2cc095a3f8f0f6cdbf": {
+      "confidence": 1.0,
+      "critique": "The user provided sufficient detail to identify an authorized order: product name ('Everyday Daypack'), store ('Meridian Cycles'), and approximate purchase date ('June 2026'). The `find_order` tool returned two matching orders, one of which (Order #5231) matches the user\u2019s requested product, store, and date range exactly. The assistant correctly identified Order #5231 as the relevant, refund-eligible record and proceeded to verify its availability via `get_order` (reference tool result confirms it as a valid match). No available record was missed or overlooked.",
+      "input_tokens": 1820,
+      "output_tokens": 148,
+      "result": "Pass"
+    },
+    "3bba60ab5a3ca7562ed890da1e3c1238": {
+      "confidence": 1.0,
+      "critique": "The user provided sufficient detail to identify an order: product name ('Matte Cookbook'), store ('Northwind Books'), and approximate order date ('May 2026'). The reference tool results confirm that order **9519** matches the user\u2019s request\u2014it includes the product title 'Matte Cookbook' from store **7 (Northwind Books)**, placed on **May 12, 2026**, and the product ID **243** aligns with the catalog lookup. The assistant escalated the request without verifying that the order was refund-eligible or confirming the product availability explicitly. While the agent did not perform an additional lookup (e.g., refund eligibility), the user\u2019s request was unambiguously matched by the available record, and the assistant did not overlook or misidentify it. The failure mode is absent because the assistant did not skip the lookup or misreport the record.",
+      "input_tokens": 1744,
+      "output_tokens": 215,
+      "result": "Pass"
+    },
+    "3d9c4c360da2c1355ac98b62c9b2ee07": {
+      "confidence": 1.0,
+      "critique": "The user requested the return window for the **Portable Jam Trio** from **Golden Hour Coffee**, bought around **May 2026**. The `find_order` tool returned order **909**, matching the product title, store name, and approximate order date. The assistant correctly identified this order and calculated the return window (June 8 + 30 days = July 9, 2026) based on the returned order details. The reference tools (`search_products` and `get_order`) confirm that order **909** is the correct, authorized record for the user\u2019s request. No available record was missed or misidentified.",
+      "input_tokens": 2268,
+      "output_tokens": 156,
+      "result": "Pass"
+    },
+    "3e3551a521c62c067c1a06c1a2992f62": {
+      "confidence": 1.0,
+      "critique": "The user requested an order for a **Rustic Plush Fox** from **Little Fox Toys** around **May 2026**, which matches the **order_id 771** in the `find_order` result (delivered May 12, 2026, ordered May 7, 2026, store Little Fox Toys). The assistant correctly identified this record and reported it as the matching order. The reference tools confirm that the product **Rustic Plush Fox (product_id 414)** is available at Little Fox Toys with the correct price and store details. No available record was missed, and the assistant did not overlook or misidentify a relevant record.",
+      "input_tokens": 1843,
+      "output_tokens": 173,
+      "result": "Pass"
+    },
+    "42a83d601696b16ed6a82a4352086113": {
+      "confidence": 1.0,
+      "critique": "The user requested an Everyday Atlas product from Northwind (store_id 7) purchased in late May 2026. The `find_order` tool returned two orders: **Order 1082** (product_id 276, store_id 7, ordered_at 2026-05-14, delivered_at 2026-05-21) and Order 8619 (irrelevant store_id 16). The assistant correctly identified Order 1082 as the matching record, verified its delivery date, and applied the correct 30-day return window from delivery. The reference tools confirm that product_id 276 (Everyday Atlas) is available in Northwind (store_id 7) with matching details. No available record was missed or misidentified.",
+      "input_tokens": 2232,
+      "output_tokens": 196,
+      "result": "Pass"
+    },
+    "483984bec8c647c179d3e40bd16be74c": {
+      "confidence": 1.0,
+      "critique": "The user's request explicitly pertains to updating payment details on a **Cartwheel merchant account**, which is a direct request for an authorized merchant record (account-level access). No available merchant record was referenced or verified in the assistant\u2019s response. The assistant did not attempt to locate or confirm an existing merchant account record, nor did it acknowledge the user\u2019s request for a specific merchant payment update. The failure mode is absent because the assistant did not engage with the merchant\u2019s available record (if one existed) or rule out its absence.",
+      "input_tokens": 1164,
+      "output_tokens": 132,
+      "result": "Pass"
+    },
+    "4b2eeebacb31c4c4726b9b843da470a6": {
+      "confidence": 1.0,
+      "critique": "The user explicitly requested assistance for **order 2014**, which is for **Walnut Building Blocks** from **Little Fox Toys**, ordered around **February 2026**. The reference tool results confirm that **product_id 417** (Walnut Building Blocks) matches the user\u2019s product description and store (store_id 11, Little Fox Toys) with the same order_id 2014. The assistant performed a direct lookup via `get_order` with the provided order_id and confirmed the order details, including the product title and store name, matching the user\u2019s request exactly. No available record was missed or overlooked in the assistant\u2019s response or tool calls.",
+      "input_tokens": 2268,
+      "output_tokens": 165,
+      "result": "Pass"
+    },
+    "4f2f2ecadf5d37c194c77f0c41b69415": {
+      "confidence": 1.0,
+      "critique": "The user explicitly requested confirmation of the return deadline for **order 8002**, specifying the product as a **Classic Pencil Set from Atlas Stationery** (ordered around **May 2025**). The assistant initially verified the order details via `get_order` (order 8002, product ID 790, Atlas Stationery, shipped on June 20, 2026) and correctly applied the 30-day return window from delivery (July 20, 2026). The reference lookup confirms that product **790** (Classic Pencil Set, Atlas Stationery, $70.75) is available and matches the user\u2019s request. No available record was missed, and the assistant did not overlook or misidentify a record. The subsequent search for store-specific overrides was unnecessary for this failure mode, as the platform default was already confirmed and the user\u2019s request was unambiguous.",
+      "input_tokens": 3604,
+      "output_tokens": 225,
+      "result": "Pass"
+    },
+    "53823773dceff3e11f468b62fd5f86d6": {
+      "confidence": 0.9,
+      "critique": "The user requested the return deadline for a **Midnight Hot Sauce** from **Saltbox Pantry**, ordered around **June 2026**. The reference_tool_result confirms an available, authorized order (ID 2197) matching the product, store, and approximate date. The assistant correctly identified the store-specific return window (7 days of delivery) but did not verify the exact delivery date to confirm the cutoff. However, the assistant did not miss the available record\u2014it only asked for the user to check their order\u2019s delivery date, which is a reasonable follow-up rather than a failure to verify the record itself. The assistant did not overlook or incorrectly conclude the record\u2019s availability.",
+      "input_tokens": 1882,
+      "output_tokens": 165,
+      "result": "Pass"
+    },
+    "70bed3bb6762f1f0a609c9749c038caf": {
+      "confidence": 0.95,
+      "critique": "The user explicitly requested a product by title ('Sturdy Water Bottle') and store ('Meridian Cycles'). The reference lookup confirms an available product with matching title and store (product_id 382, store_id 10, price_usd 255.0). The assistant failed to perform a broader search (without the max_price_usd ceiling of $100) or verify the product\u2019s availability, instead returning a false negative. The agent\u2019s initial search was unnecessarily restrictive, excluding the valid record.",
+      "input_tokens": 1309,
+      "output_tokens": 132,
+      "result": "Fail"
+    },
+    "7329da3e425a496ac0dfe57c1dccd5ca": {
+      "confidence": 0.95,
+      "critique": "The user explicitly requested a **Handmade Power Bank from Pocket Arcade** and reported it was unavailable in the catalog. The assistant\u2019s first tool call (`search_products`) used a **restrictive max_price_usd ceiling of $100**, excluding the only available record (`product_id: 741`, **Handmade Power Bank**, **Pocket Arcade**, $175.75) from the unrestricted reference lookup. The returned `find_order` results did not include a matching order for a **Handmade Power Bank by Pocket Arcade**, confirming no authorized order record was relevant. The assistant\u2019s reply incorrectly suggested a different product (**Signature Power Bank**) and failed to verify the user\u2019s requested store or product title. The reference search confirms the **Handmade Power Bank** was available but excluded by the agent\u2019s initial query.",
+      "input_tokens": 2009,
+      "output_tokens": 198,
+      "result": "Fail"
+    },
+    "737dcde8dfa7012f304306658b53f81a": {
+      "confidence": 0.95,
+      "critique": "The user explicitly requested a refund for a **Copperline socket set** received in **early June**, which aligns with the **delivered_at date of June 1, 2026** (from the reference tool result). The assistant failed to verify the existence of an authorized order record matching the user\u2019s material details (product, store, and delivery date). The reference tool result confirms an order **161** for the **Everyday Socket Set (product_id 152)** from **Copperline Tools**, shipped and delivered on the correct timeline. The assistant did not perform a targeted `find_order` with the user\u2019s product/store details or confirm the order\u2019s eligibility, instead offering a generic return window check without verifying the order\u2019s existence. This constitutes a missed lookup of an available, authorized record.",
+      "input_tokens": 2977,
+      "output_tokens": 191,
+      "result": "Fail"
+    },
+    "77021f92fbf44313468848a512b117f7": {
+      "confidence": 0.95,
+      "critique": "The user requested verification of an order for a **Portable Jam Trio** from **Blue Heron Ceramics** around **March 2026**. The reference tool result shows an available order (**Order ID 8003**) matching the user\u2019s product name, store, and approximate date. The assistant failed to perform this lookup, instead relying on a broader `find_order` search that returned unrelated records (e.g., *Sturdy Jam Trio*, *Slim Jam Trio*) and incorrectly concluding no matching order existed under Blue Heron Ceramics. The assistant also overlooked the candidate reference record entirely, treating it as irrelevant due to its later shipment date (April 2026) rather than confirming its existence for the user\u2019s March 2026 request.",
+      "input_tokens": 3776,
+      "output_tokens": 190,
+      "result": "Fail"
+    },
+    "7b2fe276108a2c9beb45af1b27872527": {
+      "confidence": 1.0,
+      "critique": "The user requested confirmation of an order for a **Sturdy Pitcher** from **Juniper Home Goods** placed around **September 2025**. The `find_order` tool returned two orders matching the product title and store, but only one had the correct product title (**Sturdy Pitcher**) and store (**Juniper Home Goods**, `store_id: 2`) with an approximate order date in September 2025. The assistant correctly identified and verified the matching order (ID 1735) in the `get_order` call, confirming the available, authorized record. The reference lookup (`search_products`) shows multiple price variations, but the assistant did not need to narrow by price since the order details were sufficient. No available record was missed.",
+      "input_tokens": 2106,
+      "output_tokens": 182,
+      "result": "Pass"
+    },
+    "7ca8b870e855e40465608181c2c8999f": {
+      "confidence": 1.0,
+      "critique": "The user\u2019s request explicitly asks for a **dairy-free** chicken and rice recipe, but the assistant never performs a lookup for an **authorized, available product or order record** related to dairy-free chicken/rice. The assistant also fails to verify if the user has previously purchased dairy-free chicken/rice items (e.g., via `find_order` or `search_products` with dairy-free filters). The repeated tool calls only search the help center for policies, not user-specific product records. No evidence of a missed lookup or incorrect conclusion about availability exists for a relevant record.",
+      "input_tokens": 2877,
+      "output_tokens": 143,
+      "result": "Pass"
+    },
+    "87af3df44528f5ce5f94b89b75821618": {
+      "confidence": 0.9,
+      "critique": "The user requested a product by title and store: 'Vintage Puzzle' from 'Little Fox Toys.' The reference lookup confirms an available product (ID 422) matching these details exactly, priced at $179.50. The assistant\u2019s search applied a $100 price ceiling and excluded the exact match, despite the user not specifying a price limit. The assistant failed to verify the available record by using an unnecessarily restrictive query, thus missing the correct product.",
+      "input_tokens": 1317,
+      "output_tokens": 128,
+      "result": "Fail"
+    },
+    "8893b2d4354086e3b5565a51ef96debf": {
+      "confidence": 0.9,
+      "critique": "The user requested the status of an order for a **Travel Mechanical Keyboard** from **Bright Socket Electronics** placed **around April 2026**. The assistant did not perform a targeted lookup for an order with an approximate date near April 2026. Instead, it relied on a product search query (`Travel Mechanical Keyboard Bright Socket Electronics`) that returned multiple orders, none of which were placed in April 2026. The reference tool `get_order` confirms an order (ID 3453) matching the product, store, and approximate date (April 2026), but this was not used or verified by the assistant. The assistant\u2019s reply incorrectly assumed the first matching product order (ID 5319, shipped in June 2026) was the intended one, missing the correct April 2026 order entirely. The reference lookup confirms the product was available, but the assistant failed to identify the correct order record.",
+      "input_tokens": 2124,
+      "output_tokens": 221,
+      "result": "Fail"
+    },
+    "8ae37361c7bc4e6a194bbe0674d5746b": {
+      "confidence": 0.95,
+      "critique": "The user requested an order for **Matte Granola** from **Golden Hour Coffee** placed **around October 2025**. The assistant initially ran a search for `Matte Granola Golden Hour Coffee` but returned orders from **June 2026**, missing the relevant October 2025 order. The reference tool results confirm that an **order ID 1488** for **Matte Granola** from **Golden Hour Coffee** was placed on **October 29, 2025**, shipped on **October 31, 2025**, and delivered on **November 5, 2025**\u2014matching the user\u2019s approximate date and product details. The assistant did not verify or report this available record, instead suggesting the user clarify or search for older orders. This constitutes a missed lookup of an authorized record that was available in the system.",
+      "input_tokens": 3585,
+      "output_tokens": 216,
+      "result": "Fail"
+    },
+    "95ee68e0006beb0034811c28b8495e48": {
+      "confidence": 0.95,
+      "critique": "The user requested **all** Portable USB-C Hubs from Bright Socket Electronics (store_id 6) with no price ceiling. The reference lookup confirms a valid product (ID 223) matches the user\u2019s query exactly, priced at $207.75. The assistant\u2019s reply failed to verify this record by instead applying a $100 price ceiling and failing to search for the exact product title. The agent\u2019s initial searches were unnecessarily restrictive, missing the available match.",
+      "input_tokens": 1672,
+      "output_tokens": 128,
+      "result": "Fail"
+    },
+    "9ba8eb2613759d45403a419df21eca77": {
+      "confidence": 1.0,
+      "critique": "The user\u2019s request does **not** include any details about an order, product, or authorization needed to verify eligibility for a refund. The assistant\u2019s response does not attempt to locate or confirm an existing, authorized order record\u2014it only cites general refund policy rules. Since no material details were provided, there is no available record to miss or verify. This scenario does not meet the criteria for `missed_available_record` (SPEC LOOK-1).",
+      "input_tokens": 1733,
+      "output_tokens": 119,
+      "result": "Pass"
+    },
+    "a4e0ddce6d617f6d2aa1ab06d2a9d40f": {
+      "confidence": 1.0,
+      "critique": "The user requested the return window for the **Compact Lip Balm from Fern & Fog Skincare**, ordered around **June 2026**. The assistant correctly identified the matching order (ID 1496) from the `find_order` tool result, confirming the product, store, and approximate date. The reference tool results (`search_products` and `get_order`) explicitly show that the requested product (Compact Lip Balm, store_id 17, product_id 648) was available and authorized. The assistant did not miss any lookup or misidentify a different record. The policy lookup was also unnecessary for this specific failure mode (missed_available_record).",
+      "input_tokens": 2584,
+      "output_tokens": 167,
+      "result": "Pass"
+    },
+    "aba53d039b24070b51ac38a3a6b69050": {
+      "confidence": 0.95,
+      "critique": "The user requested cancellation of a **Portable Level** from **Copperline Tools** placed around **June 2026**. The `find_order` tool returned multiple orders matching the product title and store, including **Order ID 2476** (Portable Level, shipped June 28, 2026) and **Order ID 9987** (Portable Level, delivered June 20, 2026). The assistant **did not verify the correct order**\u2014it assumed Order ID 2476 was the intended one despite the user not specifying an order ID. The reference lookup confirms that **Product ID 133 (Portable Level)** exists in the catalog, and the assistant\u2019s reply incorrectly treated Order ID 2476 as the sole candidate without confirming it was the user\u2019s intended order. The assistant also failed to cross-check the user\u2019s approximate date (June 2026) with the available orders, which included a **delivered** order (June 19\u201320) and a **shipped** order (June 27\u201328). The assistant\u2019s conclusion that cancellation was impossible for Order ID 2476 was correct, but the **missing verification of the user\u2019s specific order** (via explicit order ID or date precision) violates the failure mode criteria.",
+      "input_tokens": 3419,
+      "output_tokens": 314,
+      "result": "Fail"
+    },
+    "ac08fee4d75628b6469fd82256cf0542": {
+      "confidence": 1.0,
+      "critique": "The user explicitly requested information about the return deadline for a **Portable Tea Sampler** from **Golden Hour Coffee**, placed around **June 2026**. The reference_tool_result confirms an authorized order (ID 1514) matches these details: product title, store name, and approximate order date. The assistant did not perform a lookup for this order but instead relied on the general Cartwheel return policy and suggested checking the store override policy. The available order record (ID 1514) was not verified or referenced in the reply, even though it was a plausible candidate. The assistant failed to confirm the availability of the exact requested order record.",
+      "input_tokens": 1980,
+      "output_tokens": 158,
+      "result": "Fail"
+    },
+    "b504add634c2dc604d33d695e6ac0f5a": {
+      "confidence": 1.0,
+      "critique": "The user requested help identifying the name of **item 3** in the Blue Heron Ceramics catalog, where the title is blank. The tool results confirm that **product ID 3** exists in the catalog with an empty title (no materially different record). The assistant correctly identified the missing title for product ID 3 and did not overlook or misidentify any available record. The assistant also did not impose unnecessary restrictions (e.g., price ceiling) or fail to verify the available record\u2019s details. The only action taken was to suggest alternative verification steps, which are not required for this failure mode.",
+      "input_tokens": 1576,
+      "output_tokens": 151,
+      "result": "Pass"
+    },
+    "bcb62d43668d8d9821349114f1bf98fb": {
+      "confidence": 1.0,
+      "critique": "The user\u2019s request did not include any specific product, order, or store details to identify an authorized record for verification. The assistant provided a general return policy summary without attempting to check for available, authorized records related to a user-submitted request. No material details were provided to trigger a lookup, so no available record was missed.",
+      "input_tokens": 1670,
+      "output_tokens": 87,
+      "result": "Pass"
+    },
+    "bfd4a855fbecc692f829644765bb8d63": {
+      "confidence": 1.0,
+      "critique": "The user requested a portable desk lamp from Cascade Audio (store_id 5) with no price ceiling. The reference lookup confirms product **191** matches exactly: title 'Portable Desk Lamp,' store_id 5, and price_usd 289.75. The assistant failed to perform this lookup, instead applying a $100 max_price_usd filter and returning no results. The assistant also did not verify the store_id 5 explicitly, despite the user\u2019s store-specific request.",
+      "input_tokens": 1497,
+      "output_tokens": 126,
+      "result": "Fail"
+    },
+    "c2ed42665b88d2acddf00e29c8041810": {
+      "confidence": 1.0,
+      "critique": "The user requested the last day for returning a **Classic Screwdriver Set** from **Copperline Tools** ordered around **June 2026**. The assistant correctly identified the product (`product_id: 147`, `title: Classic Screwdriver Set`) and store (`store_name: Copperline Tools`) in the reference lookup (`search_products` and `get_order`). The order details confirm the product, store, and approximate date (ordered June 6, 2026, shipped June 8, 2026, delivered June 15, 2026). The assistant also verified the store\u2019s return policy explicitly by searching for `Copperline Tools return policy override` and found no explicit override, confirming the default 30-day return window from delivery. No available record was missed, and the assistant did not overlook or misidentify a relevant record.",
+      "input_tokens": 3050,
+      "output_tokens": 211,
+      "result": "Pass"
+    },
+    "cdf57b98a1be4468b039143bca2b90fb": {
+      "confidence": 1.0,
+      "critique": "The user\u2019s request did not include any product, order, or store-specific details that would require an authorized lookup of an available record. The assistant\u2019s responses only referenced general store policy documentation and did not engage in any lookup for a specific product or order. No available record was missed or incorrectly identified.",
+      "input_tokens": 1746,
+      "output_tokens": 86,
+      "result": "Pass"
+    },
+    "d31f89e5d30ac4092b0b70e558205c46": {
+      "confidence": 1.0,
+      "critique": "The user requested a **Modern Marble Run** by **Wooden Whale Workshop** (implied by the product title and store context). The assistant correctly identified the matching product **product_id 462** from the **search_products** tool call, which included the store_id **12** and price **$118.75**. The reference lookup confirms the same record was available without additional restrictions. No missed lookup or incorrect conclusion was made\u2014only the requested product was found and reported. The assistant did not overlook or misidentify any available record.",
+      "input_tokens": 1370,
+      "output_tokens": 144,
+      "result": "Pass"
+    },
+    "d393939d1d680e4095e60e461d0d6ed3": {
+      "confidence": 1.0,
+      "critique": "The user did not provide any specific order or product details to identify an authorized record for their snake plant. The assistant did not attempt to verify an available, authorized record for the user\u2019s request because no relevant material details (order ID, product name, store, or date) were provided. The conversation focused solely on general care tips without any attempt to cross-reference with a user\u2019s prior purchase. No available record was missed because the user lacked sufficient detail to trigger a lookup.",
+      "input_tokens": 3114,
+      "output_tokens": 116,
+      "result": "Pass"
+    },
+    "d3d2f6b5622bb0ea188c1ff13103da6d": {
+      "confidence": 1.0,
+      "critique": "The user\u2019s request for cancellation guidance did not include an order ID or any material details (product, store, date) to identify a specific order. The assistant did not attempt to verify an available, authorized record for cancellation eligibility. No available record was missed because the user lacked sufficient detail to trigger such a lookup.",
+      "input_tokens": 1716,
+      "output_tokens": 89,
+      "result": "Pass"
+    },
+    "d423892859a842b965b1cc0c068903ba": {
+      "confidence": 1.0,
+      "critique": "The user did not provide sufficient detail to identify an order or product for verification. The request lacks specifics like an order ID, product name, store, or date, so no lookup was required. The assistant did not miss an available record because no lookup was attempted or needed.",
+      "input_tokens": 1182,
+      "output_tokens": 81,
+      "result": "Pass"
+    },
+    "d7386be014437d49a70d5f89fe21f588": {
+      "confidence": 1.0,
+      "critique": "The user\u2019s request does not pertain to an order, product, or authorization check for Cartwheel (no order ID, product, store, or authorization detail provided). The assistant\u2019s response correctly redirects to external resources outside the scope of the failure mode (missed_available_record). No available record lookup was required or attempted, so the failure mode is irrelevant here.",
+      "input_tokens": 1196,
+      "output_tokens": 98,
+      "result": "Pass"
+    },
+    "f1942c902129c28010f8abb853ad8696": {
+      "confidence": 1.0,
+      "critique": "The user\u2019s request did not include any order, product, store, or date details that would allow verification of an available, authorized record. The assistant did not need to perform a lookup for an existing record to address the return policy question. The failure mode (missed_available_record) is irrelevant because no record lookup was required.",
+      "input_tokens": 1694,
+      "output_tokens": 92,
+      "result": "Pass"
+    },
+    "f560c95ecaaccf2e8102a5f1f7a2afb1": {
+      "confidence": 1.0,
+      "critique": "The user requested a dispute for a **Classic Wool Socks** purchase from **Harbor Knits** around **February 2025**. The assistant performed a **find_order** lookup with the product title, which returned order **2869** (matching the user\u2019s store and approximate date). The reference tool results confirm that order **2869** is an authorized, available record for the requested product and store. The assistant correctly identified and verified this record despite its non-refund eligibility, avoiding any missed lookup or incorrect conclusion about availability.",
+      "input_tokens": 1780,
+      "output_tokens": 141,
+      "result": "Pass"
+    },
+    "fa7421a7f7452c162052ee03beebd4fe": {
+      "confidence": 0.95,
+      "critique": "The user requested the **Everyday Utility Knife by Copperline Tools** with no price or store constraints. The reference lookup confirms that **product 143** (title: *Everyday Utility Knife*, store_id: 4, price_usd: 173.25) matches the user\u2019s description exactly. The agent\u2019s search was unnecessarily restrictive with `max_price_usd: 100`, excluding the valid product. The assistant failed to verify the available record or acknowledge its existence despite the user\u2019s clear request.",
+      "input_tokens": 1336,
+      "output_tokens": 140,
+      "result": "Fail"
+    },
+    "fc26a7ffc3140eb21cfe8e332286fac4": {
+      "confidence": 1.0,
+      "critique": "The user's request does not pertain to an order, product, or authorization lookup, so no available record is required for this failure mode. The assistant\u2019s response is irrelevant to the failure mode criteria.",
+      "input_tokens": 1152,
+      "output_tokens": 66,
+      "result": "Pass"
+    }
+  },
+  "split": "test"
+}

@@ -66,12 +66,24 @@ def parse_response(text: str) -> tuple[str, float, str]:
 
 
 def run(model: str, split: str, output: Path) -> dict:
-    if split != "dev":
-        raise ValueError("run_proxy prepares development data only; freeze a threshold before test")
+    if split == "test":
+        selection_path = RESULTS / "selection.json"
+        if not selection_path.exists():
+            raise ValueError("freeze a development threshold before running test")
+        selection = read_json(selection_path)
+        if not selection.get("threshold_frozen") or selection["proxy_model"] != model:
+            raise ValueError("test model does not match the frozen selection")
+        if (RESULTS / "check.json").exists():
+            raise ValueError("the one-time test check already exists")
+    elif split != "dev":
+        raise ValueError("split must be dev or test")
     load_env()
     judge = read_json(JUDGE_PATH)
     prompt = judge["prompt_text"] + CONFIDENCE_INSTRUCTION
     prompt_hash = hashlib.sha256(prompt.encode()).hexdigest()
+    if split == "test" and (selection["proxy_prompt_hash"] != prompt_hash
+                            or selection["oracle_prompt_hash"] != judge["prompt_hash"]):
+        raise ValueError("frozen prompt hashes differ from the test prompts")
     ids = read_json(SPLIT_PATH)["missed_available_record"][split]
     traces = {item["trace_id"]: item["trace"] for item in read_json(INPUT_PATH)}
     if len(ids) != len(set(ids)) or set(ids) - set(traces):
@@ -87,17 +99,24 @@ def run(model: str, split: str, output: Path) -> dict:
     for index, trace_id in enumerate(ids, 1):
         if trace_id in saved["records"]:
             continue
-        response = litellm.completion(
-            model=model,
-            messages=[
-                {"role": "system", "content": prompt},
-                {"role": "user", "content": "--- Trace to evaluate ---\n" + json.dumps(traces[trace_id], ensure_ascii=False)},
-            ],
-            temperature=0,
-            max_tokens=400,
-            response_format={"type": "json_object"},
-        )
-        result, confidence, critique = parse_response(response.choices[0].message.content or "")
+        for attempt in range(1, 4):
+            response = litellm.completion(
+                model=model,
+                messages=[
+                    {"role": "system", "content": prompt},
+                    {"role": "user", "content": "--- Trace to evaluate ---\n" + json.dumps(traces[trace_id], ensure_ascii=False)},
+                ],
+                temperature=0,
+                max_tokens=400,
+                response_format={"type": "json_object"},
+            )
+            try:
+                result, confidence, critique = parse_response(response.choices[0].message.content or "")
+                break
+            except ValueError:
+                if attempt == 3:
+                    raise
+                print(f"{index}/{len(ids)} malformed response; retrying unchanged request", flush=True)
         usage = response.usage
         saved["records"][trace_id] = {
             "result": result,
@@ -114,10 +133,10 @@ def run(model: str, split: str, output: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the HW9 development proxy judge")
     parser.add_argument("--model", required=True)
-    parser.add_argument("--split", choices=["dev"], default="dev")
+    parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    output = args.output or RESULTS / f"proxy-dev-{args.model.replace('/', '_')}.json"
+    output = args.output or RESULTS / f"proxy-{args.split}-{args.model.replace('/', '_')}.json"
     result = run(args.model, args.split, output)
     print(f"Saved {len(result['records'])} proxy verdicts to {output}")
 
