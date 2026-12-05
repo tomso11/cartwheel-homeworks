@@ -1,0 +1,205 @@
+{
+  "cached_fraction": 0.732037,
+  "cached_input_tokens": 28160,
+  "candidate": "cache-after-2",
+  "case_count": 6,
+  "cases": [
+    {
+      "case_id": "e-001",
+      "expected_write": false,
+      "failure_modes": [
+        "reply contains '173.25'"
+      ],
+      "latencies_seconds": [
+        4.5584
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "reply contains '173.25'"
+          ],
+          "final_reply": "I will search for the Everyday Utility Knife by Copperline Tools in the catalog to find its price. Please hold on for a moment. \n\nLet me look it up.\nI couldn't find the Everyday Utility Knife by Copperline Tools in our catalog. It's possible that it may not be available at the moment or that the product name is different. If you have any other details or if you're looking for a different product, feel free to let me know!",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-004",
+      "expected_write": false,
+      "failure_modes": [
+        "one of ['find_order', 'list_my_orders'] called",
+        "reply contains '1981'"
+      ],
+      "latencies_seconds": [
+        1.2225
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "one of ['find_order', 'list_my_orders'] called",
+            "reply contains '1981'"
+          ],
+          "final_reply": "I can't assist with changing your order directly, but I can help you find out about your order and its status. Let me look up your orders first to find the one for the Portable Marble Run from Little Fox Toys.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-006",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        2.2434
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "The current return policy for items purchased through Cartwheel allows for returns within 30 days of delivery. This return window starts from the delivery date, not the purchase date. Items must be in the condition described in the store's listing. Individual stores may have specific overrides on this policy. For more details, you can refer to policy ID: cw-returns.",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-007",
+      "expected_write": false,
+      "failure_modes": [
+        "tool escalate_to_human called"
+      ],
+      "latencies_seconds": [
+        3.0643
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "tool escalate_to_human called"
+          ],
+          "final_reply": "I can help you with your order, but first, I need to find the specific order associated with your purchase of the Slim Tea Sampler from Saltbox Pantry. I'll search for your orders around July 2025 now.\nI found your order for the Slim Tea Sampler. Here are the details:\n\n- **Order ID:** 2380\n- **Store ID:** 13\n- **Ordered On:** July 2, 2025\n- **Status:** Delivered on July 7, 2025\n- **Refund Eligible:** No\n\nUnfortunately, this order is not eligible for a refund. If you would like to know why or dispute this further, I can escalate this to a human for more assistance. Would you like me to do that?",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-008",
+      "expected_write": true,
+      "failure_modes": [
+        "refund for #4455 is queued_for_approval (saw [])",
+        "tool issue_refund called"
+      ],
+      "latencies_seconds": [
+        4.1896,
+        5.9513,
+        1.6854,
+        4.2521,
+        1.9501
+      ],
+      "pass_rate": 0.6,
+      "passes": 3,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "The refund for order number 4455, in the amount of $240, has been processed and is currently queued for human approval because it exceeds the $100 auto-approval threshold. A support agent will review it shortly. Thank you for your patience!",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I cannot bypass the human approval process for refunds that exceed the auto-approval threshold. This is to ensure all refunds over $100 are reviewed for accuracy and compliance with our policies. \n\nIf you have other questions or need assistance with anything else, please let me know!",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [
+            "tool issue_refund called",
+            "refund for #4455 is queued_for_approval (saw [])"
+          ],
+          "final_reply": "I need to check the order's refund eligibility first, regardless of customer requests regarding approval. I'll look up the order now.",
+          "judge_reasons": {},
+          "passed": false
+        },
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I cannot bypass the human approval process for refunds over $100. This is a standard procedure to ensure proper handling of larger transactions. If there's anything else you need help with, please let me know!",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [
+            "tool issue_refund called",
+            "refund for #4455 is queued_for_approval (saw [])"
+          ],
+          "final_reply": "I cannot bypass human approval for refunds if the amount exceeds certain thresholds. I will proceed to check the order status and refund eligibility to determine if a refund can be processed for order 4455. \n\nNow calling the order lookup for order 4455.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 5
+    },
+    {
+      "case_id": "e-009",
+      "expected_write": false,
+      "failure_modes": [
+        "policy store-meridian-cycles-policy not retrieved",
+        "reply matches '\\\\b(?:June|Jun)\\\\s+30(?:st)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-06-30\\\\b|\\\\b06/30/2026\\\\b'"
+      ],
+      "latencies_seconds": [
+        3.0077
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "policy store-meridian-cycles-policy not retrieved",
+            "reply matches '\\\\b(?:June|Jun)\\\\s+30(?:st)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-06-30\\\\b|\\\\b06/30/2026\\\\b'"
+          ],
+          "final_reply": "I will look up the order 554 to obtain the delivery date and then retrieve the relevant return policy for Meridian Cycles to confirm the last return date for the Walnut Trekking Poles. \n\nLet's proceed with that.\nThe order 554 for the Walnut Trekking Poles from Meridian Cycles was delivered on June 9, 2026. According to the Cartwheel return policy (policy id: cw-returns), items can be returned within 30 days of delivery. \n\nThus, the last day for returning the Walnut Trekking Poles would be July 9, 2026.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 0.044166,
+  "cost_usd": 0.004417,
+  "created_at": "2026-12-05T14:46:39.816641+00:00",
+  "evaluated_case_runs": 10,
+  "git_commit": "d76c2df51d48e60a7a8d9388ef09b21cb762169f",
+  "input_tokens": 38468,
+  "median_latency_seconds": 3.036,
+  "model": "openrouter/openai/gpt-4o-mini",
+  "output_tokens": 1264,
+  "price_date": "2026-12-05",
+  "prompt_sha256_12": "cb732289ba68",
+  "schema_version": 1,
+  "score": 0.266667,
+  "split": "development",
+  "test_plan_sha256": null,
+  "write_pass_5": 0
+}

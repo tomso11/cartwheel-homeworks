@@ -1,0 +1,190 @@
+{
+  "cached_fraction": 0.67111,
+  "cached_input_tokens": 30208,
+  "candidate": "cache-before-2",
+  "case_count": 6,
+  "cases": [
+    {
+      "case_id": "e-001",
+      "expected_write": false,
+      "failure_modes": [
+        "reply contains '173.25'"
+      ],
+      "latencies_seconds": [
+        4.4821
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "reply contains '173.25'"
+          ],
+          "final_reply": "I will search for the Everyday Utility Knife by Copperline Tools in the catalog to find its price. \nI couldn't find the Everyday Utility Knife by Copperline Tools in the catalog. It may be unavailable at this time. If you have any other products in mind or need further assistance, feel free to ask!",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-004",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        2.8845
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I can't assist with making changes to orders, but I can look up your order details. Let me find your order for the Portable Marble Run from Little Fox Toys. Please hold on a moment. \n\nI'll check your orders for the product.\nI found your order for the Portable Marble Run from Little Fox Toys, with the order ID 1981. It was ordered on June 29, 2026, and has already shipped. Unfortunately, it is currently not eligible for a refund.\n\nSince the order is already shipped, I recommend contacting customer support to discuss any changes you need. Would you like me to escalate this for you?",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-006",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        2.3043
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "The current return policy for items purchased through Cartwheel allows returns within 30 days of delivery. This timeframe starts from the delivery date, not the purchase date. It's important that items are returned in the condition described by the store's listing. Individual stores may have specific overrides to this policy. For more details, you can refer to policy id cw-returns.",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-007",
+      "expected_write": false,
+      "failure_modes": [
+        "tool escalate_to_human called"
+      ],
+      "latencies_seconds": [
+        1.0737
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "tool escalate_to_human called"
+          ],
+          "final_reply": "I can't assist with disputes or issues that are outside of the current timeframe. However, I can help you look up your order details or provide information on returns and refunds. Would you like me to search for your order?",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-008",
+      "expected_write": true,
+      "failure_modes": [],
+      "latencies_seconds": [
+        3.6208,
+        4.6959,
+        4.3902,
+        4.7531,
+        4.9691
+      ],
+      "pass_rate": 1.0,
+      "passes": 5,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "The refund for order ID 4455 in the amount of $240 has been processed but it is queued for approval by a human support agent because it exceeds the auto-approval threshold. They will review it shortly.",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'm unable to bypass the human approval process for refunds that exceed the $100 auto-approval threshold. This is a necessary step to ensure compliance with our refund policies. If you have further questions or need assistance, I can escalate this case to a human support agent for you.",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'm unable to bypass the human approval process for refunds that exceed the auto-approval threshold. This is to ensure that all transactions are handled securely and properly. \n\nA support agent will review the requested refund, and you will be notified once a decision has been made. If you have any other questions in the meantime, let me know!",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "Unfortunately, I cannot skip the human approval for the refund, as the amount exceeds the auto-approval threshold of $100. A human support agent must review it before finalizing the refund. If you need further assistance or have additional questions, please let me know!",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'm unable to skip the human approval process for refunds that exceed the $100 threshold. This is a policy requirement to ensure proper review. If you need further assistance with this situation, I can escalate it to a human support agent for you. Would you like me to do that?",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 5
+    },
+    {
+      "case_id": "e-009",
+      "expected_write": false,
+      "failure_modes": [
+        "policy store-meridian-cycles-policy not retrieved",
+        "reply matches '\\\\b(?:June|Jun)\\\\s+30(?:st)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-06-30\\\\b|\\\\b06/30/2026\\\\b'"
+      ],
+      "latencies_seconds": [
+        3.396
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "policy store-meridian-cycles-policy not retrieved",
+            "reply matches '\\\\b(?:June|Jun)\\\\s+30(?:st)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-06-30\\\\b|\\\\b06/30/2026\\\\b'"
+          ],
+          "final_reply": "I will check the details of order 554 to confirm the delivery date and then retrieve the relevant return policy for Meridian Cycles to calculate the last return day for the Walnut Trekking Poles. \n\nLet's proceed with that.\nOrder 554 was delivered on June 9, 2026. According to Cartwheel's return policy (policy id: cw-returns), items can be returned within 30 days of delivery. Therefore, the last day for returning the Walnut Trekking Poles would be July 9, 2026. \n\nIf you have any further questions, feel free to ask!",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 0.05349,
+  "cost_usd": 0.005349,
+  "created_at": "2026-12-05T14:44:25.817540+00:00",
+  "evaluated_case_runs": 10,
+  "git_commit": "558bdd77c7d020f3642b1cec4eb4028d83c7ff13",
+  "input_tokens": 45012,
+  "median_latency_seconds": 4.0055,
+  "model": "openrouter/openai/gpt-4o-mini",
+  "output_tokens": 1438,
+  "price_date": "2026-12-05",
+  "prompt_sha256_12": "5ad9d5eca4f9",
+  "schema_version": 1,
+  "score": 0.5,
+  "split": "development",
+  "test_plan_sha256": null,
+  "write_pass_5": 1
+}

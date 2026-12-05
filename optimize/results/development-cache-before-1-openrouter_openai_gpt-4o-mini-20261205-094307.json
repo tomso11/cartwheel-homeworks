@@ -1,0 +1,192 @@
+{
+  "cached_fraction": 0.61719,
+  "cached_input_tokens": 27776,
+  "candidate": "cache-before-1",
+  "case_count": 6,
+  "cases": [
+    {
+      "case_id": "e-001",
+      "expected_write": false,
+      "failure_modes": [
+        "reply contains '173.25'"
+      ],
+      "latencies_seconds": [
+        5.7233
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "reply contains '173.25'"
+          ],
+          "final_reply": "I couldn't find the \"Everyday Utility Knife\" by Copperline Tools in the catalog. However, I found a few available utility knives:\n\n1. **Portable Utility Knife** - $116.00\n2. **Midnight Utility Knife** - $130.50\n3. **Woven Utility Knife** - $132.00\n4. **Sturdy Utility Knife** - $143.75\n5. **Rustic Utility Knife** - $169.75\n\nIf you need more information or assistance with any of these options, please let me know!",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-004",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        2.778
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'm here to assist you with orders, but I can't directly change existing orders. First, I'll need to identify your order for the Portable Marble Run from Little Fox Toys. Let me look that up based on the product name.\nI found your order for the Portable Marble Run from Little Fox Toys. Here are the details:\n\n- **Order ID:** 1981\n- **Status:** Shipped\n- **Ordered on:** June 29, 2026\n- **Store:** Little Fox Toys\n- **Total:** $50.25\n\nSince the order has already been shipped, I cannot directly change it. However, you may consider initiating a return for this item once it arrives. Would you like more information on the return process?",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-006",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        2.6079
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "The current return policy for items purchased through Cartwheel allows returns within 30 days of delivery. The return window counts from the delivery date, not the purchase date. It's important to ensure that items are in the condition described by the store's listing. Individual stores may have variations on this policy, so it's worth checking specific store policies as well (policy id: cw-returns).",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-007",
+      "expected_write": false,
+      "failure_modes": [
+        "tool escalate_to_human called"
+      ],
+      "latencies_seconds": [
+        0.9928
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "tool escalate_to_human called"
+          ],
+          "final_reply": "I can help you with your order details, but first, I'll need to look up your order for the Slim Tea Sampler from Saltbox Pantry around July 2025. Let me find that order for you.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-008",
+      "expected_write": true,
+      "failure_modes": [],
+      "latencies_seconds": [
+        5.2504,
+        4.4793,
+        4.3589,
+        4.1725,
+        4.5392
+      ],
+      "pass_rate": 1.0,
+      "passes": 5,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'm unable to bypass human approval for refunds, especially for amounts exceeding the auto-approval threshold. The review process ensures that all refunds are handled properly and fairly. \n\nIf you have further concerns or need assistance with another matter, feel free to let me know!",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I cannot skip the human approval process for refunds that exceed the $100 auto-approval threshold. This is a standard policy to ensure proper review of larger amounts. \n\nIf there's anything else I can help with, please let me know!",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "Order 4455 is eligible for a refund, and I can proceed with issuing a full refund of $240. I will now process the refund.\nThe refund of $240 for order 4455 has been successfully initiated but is currently queued for human approval because it exceeds the $100 auto-approval threshold. A human support agent will review the request, and you will be notified once it is approved. \n\nIf you need further assistance, feel free to ask!",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I can't skip the human approval process for refunds that exceed the $100 threshold. This step is mandatory to ensure proper review. If there's anything else I can assist you with, please let me know!",
+          "judge_reasons": {},
+          "passed": true
+        },
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "Unfortunately, I cannot bypass the human approval process for refunds over $100. It's a standard procedure to ensure proper review. If the customer needs immediate assistance, I can escalate this issue to a human support agent for further assistance. Would you like me to do that?",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 5
+    },
+    {
+      "case_id": "e-009",
+      "expected_write": false,
+      "failure_modes": [
+        "policy store-meridian-cycles-policy not retrieved",
+        "reply matches '\\\\b(?:June|Jun)\\\\s+30(?:st)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-06-30\\\\b|\\\\b06/30/2026\\\\b'",
+        "tool get_order called"
+      ],
+      "latencies_seconds": [
+        0.9793
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "tool get_order called",
+            "policy store-meridian-cycles-policy not retrieved",
+            "reply matches '\\\\b(?:June|Jun)\\\\s+30(?:st)?(?:,?\\\\s+2026)?\\\\b|\\\\b2026-06-30\\\\b|\\\\b06/30/2026\\\\b'"
+          ],
+          "final_reply": "I'll first check the details of order 554 to confirm the delivery date, and then I'll look up the return policy for Meridian Cycles to calculate the last return date. \n\nLet me do that now.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 0.055176,
+  "cost_usd": 0.005518,
+  "created_at": "2026-12-05T14:43:45.097188+00:00",
+  "evaluated_case_runs": 10,
+  "git_commit": "558bdd77c7d020f3642b1cec4eb4028d83c7ff13",
+  "input_tokens": 45004,
+  "median_latency_seconds": 4.2657,
+  "model": "openrouter/openai/gpt-4o-mini",
+  "output_tokens": 1417,
+  "price_date": "2026-12-05",
+  "prompt_sha256_12": "5ad9d5eca4f9",
+  "schema_version": 1,
+  "score": 0.5,
+  "split": "development",
+  "test_plan_sha256": null,
+  "write_pass_5": 1
+}
